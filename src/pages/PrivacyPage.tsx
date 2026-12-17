@@ -80,12 +80,14 @@ export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
               You can ask to see, correct, or delete any personal information you have sent us at
-              any time. Contact us at{' '}
+              any time by using the contact form on our homepage or reaching out to{' '}
               <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
               >
-                {SITE_CONFIG.contactEmail}
+                Mentra Inc on LinkedIn
               </a>
               .
             </p>

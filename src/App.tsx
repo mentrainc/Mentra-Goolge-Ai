@@ -4,10 +4,8 @@
  * ============================================================================
  * PLACEHOLDERS TO REPLACE BEFORE LAUNCH (code/meta only — never visible in UI)
  * ============================================================================
- * 1. [FORM_ENDPOINT]  -> src/config/site.ts (SITE_CONFIG.formEndpoint)
- * 2. [SITE_URL]       -> index.html, public/sitemap.xml, & src/config/site.ts
- * 3. [OG_IMAGE]       -> index.html (og:image, twitter:image) & src/config/site.ts
- * 4. [ANALYTICS]      -> index.html (<head> placeholder comment; no cookie banner active)
+ * 1. [OG_IMAGE]       -> index.html (og:image, twitter:image) & src/config/site.ts
+ * 2. [ANALYTICS]      -> index.html (<head> placeholder comment; no cookie banner active)
  * ============================================================================
  */
 
