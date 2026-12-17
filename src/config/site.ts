@@ -18,9 +18,9 @@ export const SITE_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
   contactEmail: 'mentrainc@gmail.com',
 
-  // Delivers contact form submissions via FormSubmit AJAX directly to mentrainc@gmail.com
-  // (Can be swapped for a Formspree or custom backend endpoint anytime)
-  formEndpoint: 'https://formsubmit.co/ajax/mentrainc@gmail.com',
+  // Delivers contact form submissions via standard FormSubmit HTML POST to mentrainc@gmail.com
+  formEndpoint: 'https://formsubmit.co/mentrainc@gmail.com',
+  formNextUrl: 'https://mentrainc.ca/?sent=1#contact',
 
   siteUrl: 'https://mentrainc.ca/',
 

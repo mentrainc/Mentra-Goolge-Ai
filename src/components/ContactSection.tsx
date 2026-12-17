@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
@@ -25,13 +25,36 @@ const INITIAL_VALUES: FormValues = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function hasSentParam(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('sent') === '1';
+}
+
 export function ContactSection() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState<boolean>(hasSentParam);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      setSubmitted(true);
+      params.delete('sent');
+      const remainingQuery = params.toString();
+      const cleanUrl = `${window.location.pathname}${remainingQuery ? `?${remainingQuery}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', cleanUrl);
+    }
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setSubmitting(false);
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, []);
 
   const validate = (data: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -49,70 +72,20 @@ export function ContactSection() {
     return nextErrors;
   };
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSubmitError(null);
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
 
     const validationErrors = validate(values);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
+      event.preventDefault();
       return;
     }
 
     setSubmitting(true);
-
-    const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const response = await fetch(SITE_CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          company: values.company.trim() || '',
-          message: values.workflowStep.trim(),
-          _subject: 'Mentra Inc website enquiry',
-          _replyto: values.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honey,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Submission failed');
-      }
-
-      const result = (await response.json().catch(() => ({}))) as {
-        success?: boolean | string;
-      };
-      if (result.success === false || result.success === 'false') {
-        throw new Error('Submission rejected');
-      }
-
-      setSubmitted(true);
-      setValues(INITIAL_VALUES);
-      setHoney('');
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        setSubmitError(
-          'Sending timed out after 15 seconds. Please try again or email us directly.'
-        );
-      } else {
-        setSubmitError(
-          "We couldn't send your message right now. Please try again or email us directly."
-        );
-      }
-    } finally {
-      window.clearTimeout(timeoutId);
-      setSubmitting(false);
-    }
   };
 
   return (
@@ -203,7 +176,11 @@ export function ContactSection() {
                   onSubmit={handleSubmit}
                   className="space-y-5"
                 >
-                  {/* Hidden honeypot field to filter automated spam bots */}
+                  {/* FormSubmit configuration & honeypot fields */}
+                  <input type="hidden" name="_subject" value="Mentra Inc website enquiry" />
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_next" value={SITE_CONFIG.formNextUrl} />
                   <input
                     type="text"
                     name="_honey"
@@ -342,25 +319,7 @@ export function ContactSection() {
                     )}
                   </div>
 
-                  {submitError && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2 rounded-xl border border-[#20A4E2] bg-[#FFBF23] p-3.5 text-sm font-bold text-[#000000]"
-                    >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#000000]" aria-hidden="true" />
-                      <span>
-                        {submitError}{' '}
-                        <a
-                          href={`mailto:${SITE_CONFIG.contactEmail}`}
-                          className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
-                        >
-                          {SITE_CONFIG.contactEmail}
-                        </a>
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="pt-1">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
                     <button
                       type="submit"
                       disabled={submitting}
@@ -368,6 +327,15 @@ export function ContactSection() {
                     >
                       {submitting ? 'Sending...' : 'Start the conversation'}
                     </button>
+                    <p className="text-sm text-[#000000]">
+                      Or email{' '}
+                      <a
+                        href={`mailto:${SITE_CONFIG.contactEmail}`}
+                        className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                      >
+                        {SITE_CONFIG.contactEmail}
+                      </a>
+                    </p>
                   </div>
                 </form>
               )}
