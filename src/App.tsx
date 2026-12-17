@@ -4,8 +4,7 @@
  * ============================================================================
  * Remaining launch configuration (code/meta only — never visible in UI)
  * ============================================================================
- * 1. [FORM_ENDPOINT] -> src/config/site.ts (SITE_CONFIG.formEndpoint)
- * 2. [ANALYTICS]     -> index.html (<head> placeholder comment; no cookie banner active)
+ * 1. [ANALYTICS] -> index.html (<head> placeholder comment; no cookie banner active)
  * ============================================================================
  */
 

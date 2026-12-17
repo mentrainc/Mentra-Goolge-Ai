@@ -18,8 +18,9 @@ export const SITE_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
   contactEmail: 'mentrainc@gmail.com',
 
-  // PLACEHOLDER: Replace with your real form handler endpoint (e.g. Formspree, Netlify Forms, or your own API route)
-  formEndpoint: '[FORM_ENDPOINT]',
+  // Delivers contact form submissions via FormSubmit AJAX directly to mentrainc@gmail.com
+  // (Can be swapped for a Formspree or custom backend endpoint anytime)
+  formEndpoint: 'https://formsubmit.co/ajax/mentrainc@gmail.com',
 
   siteUrl: 'https://mentrainc.ca/',
 

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -27,6 +27,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ContactSection() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [honey, setHoney] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -61,16 +62,7 @@ export function ContactSection() {
     setSubmitting(true);
 
     try {
-      const endpoint = SITE_CONFIG.formEndpoint;
-
-      if (endpoint === '[FORM_ENDPOINT]') {
-        setSubmitError(
-          `The contact form is not configured yet. Please email us directly at ${SITE_CONFIG.contactEmail}.`
-        );
-        return;
-      }
-
-      const response = await fetch(endpoint, {
+      const response = await fetch(SITE_CONFIG.formEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -79,8 +71,12 @@ export function ContactSection() {
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
-          company: values.company.trim() || undefined,
-          workflowStep: values.workflowStep.trim(),
+          company: values.company.trim() || 'Not provided',
+          workflow: values.workflowStep.trim(),
+          _subject: `New Mentra Inc inquiry from ${values.name.trim()}`,
+          _replyto: values.email.trim(),
+          _template: 'table',
+          _honey: honey,
         }),
       });
 
@@ -88,11 +84,19 @@ export function ContactSection() {
         throw new Error('Submission failed');
       }
 
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean | string;
+      };
+      if (result.success === false || result.success === 'false') {
+        throw new Error('Submission rejected');
+      }
+
       setSubmitted(true);
       setValues(INITIAL_VALUES);
+      setHoney('');
     } catch {
       setSubmitError(
-        `We couldn't send your message right now. Please try again or email us directly at ${SITE_CONFIG.contactEmail}.`
+        "We couldn't send your message right now. Please try again or reach out to us on LinkedIn."
       );
     } finally {
       setSubmitting(false);
@@ -115,19 +119,6 @@ export function ContactSection() {
             </p>
 
             <dl className="space-y-4 border-t border-[#20A4E2] pt-8 text-base leading-[1.85]">
-              <div className="flex items-start gap-3">
-                <dt className="sr-only">Email</dt>
-                <Mail className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                <dd className="text-[#000000]">
-                  <a
-                    href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
-                  >
-                    {SITE_CONFIG.contactEmail}
-                  </a>
-                </dd>
-              </div>
-
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Location</dt>
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -188,6 +179,18 @@ export function ContactSection() {
                   onSubmit={handleSubmit}
                   className="space-y-5"
                 >
+                  {/* Hidden honeypot field to filter automated spam bots */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    value={honey}
+                    onChange={(e) => setHoney(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
