@@ -40,7 +40,8 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
             <p className="mb-5 last:mb-0 leading-[1.85]">
               When you fill out the contact form on this site, we receive only the information you
               choose to share: your name, your email address, your company or school (if provided),
-              and your message.
+              and your message. Contact form submissions are processed by Web3Forms solely to
+              deliver your message to Mentra Inc.
             </p>
           </div>
 

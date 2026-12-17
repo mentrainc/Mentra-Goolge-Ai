@@ -86,7 +86,7 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
       {/* Full-width brand-blue bottom bar with white copyright text */}
       <div className="bg-[#20A4E2] text-[#FFFFFF]">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© {SITE_CONFIG.copyrightYear} Mentra Inc. All rights reserved.</p>
+          <p>{`© ${SITE_CONFIG.copyrightYear} Mentra Inc. All rights reserved.`}</p>
           <div className="flex items-center gap-6">
             <a
               href={sitePath('/privacy')}
