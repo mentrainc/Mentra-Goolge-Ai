@@ -20,11 +20,11 @@ export const SITE_CONFIG = {
 
   // Delivers contact form submissions via standard FormSubmit HTML POST to mentrainc@gmail.com
   formEndpoint: 'https://formsubmit.co/mentrainc@gmail.com',
-  formNextUrl: 'https://mentrainc.ca/?sent=1#contact',
+  formNextUrl: 'https://www.mentrainc.ca/?sent=1#contact',
 
-  siteUrl: 'https://mentrainc.ca/',
+  siteUrl: 'https://www.mentrainc.ca/',
 
-  ogImage: 'https://mentrainc.ca/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg',
+  ogImage: 'https://www.mentrainc.ca/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg',
 
   copyrightYear: '2026',
 
