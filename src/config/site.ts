@@ -9,7 +9,7 @@ export function sitePath(path: string): string {
   return `${import.meta.env.BASE_URL}${relativePath}`;
 }
 
-export const WEB3FORMS_ACCESS_KEY = 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+export const WEB3FORMS_ACCESS_KEY = '6951fce6-d6af-4d5f-8028-c5f14a295fc3';
 
 export const SITE_CONFIG = {
   companyName: 'Mentra Inc',
