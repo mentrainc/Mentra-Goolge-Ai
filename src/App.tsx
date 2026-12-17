@@ -1,0 +1,201 @@
+/**
+ * Mentra Inc — Marketing Website
+ *
+ * ============================================================================
+ * PLACEHOLDERS TO REPLACE BEFORE LAUNCH (code/meta only — never visible in UI)
+ * ============================================================================
+ * 1. [FORM_ENDPOINT]  -> src/config/site.ts (SITE_CONFIG.formEndpoint)
+ * 2. [SITE_URL]       -> index.html, public/sitemap.xml, & src/config/site.ts
+ * 3. [OG_IMAGE]       -> index.html (og:image, twitter:image) & src/config/site.ts
+ * 4. [ANALYTICS]      -> index.html (<head> placeholder comment; no cookie banner active)
+ * ============================================================================
+ */
+
+import { useCallback, useEffect, useState } from 'react';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { NAV_ITEMS } from './config/site';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+
+const ROUTE_SEO = {
+  home: {
+    title: 'Mentra Inc — Practical AI, Explained Clearly',
+    description:
+      'Mentra Inc in Ottawa builds practical AI tools and agents, helps businesses adopt AI with clear guardrails, and mentors students and professionals.',
+  },
+  privacy: {
+    title: 'Privacy — Mentra Inc',
+    description:
+      'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle contact form messages, email inquiries, and external links.',
+  },
+  notFound: {
+    title: 'Page not found — Mentra Inc',
+    description:
+      'The page you requested could not be found on the Mentra Inc website. Return home or contact Mentra Inc in Ottawa.',
+  },
+} as const;
+
+function normalizePathname(rawPath: string): string {
+  const cleaned = rawPath.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
+
+export default function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    normalizePathname(window.location.pathname)
+  );
+  const [activeSection, setActiveSection] = useState<string>('home');
+
+  // Sync route state with browser back/forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(normalizePathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Track currently visible section on the landing page so the active nav item highlights in #20A4E2
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const handleScroll = () => {
+      if (window.scrollY < 120) {
+        setActiveSection('home');
+        return;
+      }
+
+      const sectionIds = NAV_ITEMS.map((item) => item.sectionId);
+      let current = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 140) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [pathname]);
+
+  // Update document title and meta description cleanly per view
+  useEffect(() => {
+    const meta =
+      pathname === '/'
+        ? ROUTE_SEO.home
+        : pathname === '/privacy'
+          ? ROUTE_SEO.privacy
+          : ROUTE_SEO.notFound;
+
+    document.title = meta.title;
+
+    const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (descriptionTag) {
+      descriptionTag.setAttribute('content', meta.description);
+    }
+  }, [pathname]);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+
+    setActiveSection(sectionId);
+
+    if (sectionId === 'home') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior, block: 'start' });
+    }
+  }, []);
+
+  const handleNavigateRoute = useCallback((nextPath: string) => {
+    const normalized = normalizePathname(nextPath);
+    if (window.location.pathname !== normalized || window.location.hash) {
+      window.history.pushState({}, '', normalized);
+    }
+    setPathname(normalized);
+    if (normalized === '/') {
+      setActiveSection('home');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleNavigateSection = useCallback(
+    (sectionId: string) => {
+      if (pathname !== '/') {
+        const nextUrl = sectionId === 'home' ? '/' : `/#${sectionId}`;
+        window.history.pushState({}, '', nextUrl);
+        setPathname('/');
+        setActiveSection(sectionId);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            scrollToSection(sectionId);
+          });
+        });
+        return;
+      }
+
+      const nextUrl = sectionId === 'home' ? '/' : `/#${sectionId}`;
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.replaceState({}, '', nextUrl);
+      }
+      scrollToSection(sectionId);
+    },
+    [pathname, scrollToSection]
+  );
+
+  // Respect initial hash anchor on direct load (e.g. /#services)
+  useEffect(() => {
+    if (pathname === '/' && window.location.hash) {
+      const id = window.location.hash.slice(1);
+      if (id) {
+        window.requestAnimationFrame(() => scrollToSection(id));
+      }
+    }
+  }, [pathname, scrollToSection]);
+
+  const isHome = pathname === '/';
+  const isPrivacy = pathname === '/privacy';
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000]">
+      <Header
+        currentPath={pathname}
+        activeSection={activeSection}
+        onNavigateSection={handleNavigateSection}
+        onNavigateRoute={handleNavigateRoute}
+      />
+
+      <main id="main-content" className="flex-1">
+        {isHome ? (
+          <HomePage onNavigateSection={handleNavigateSection} />
+        ) : isPrivacy ? (
+          <PrivacyPage onNavigateHome={() => handleNavigateRoute('/')} />
+        ) : (
+          <NotFoundPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateContact={() => handleNavigateSection('contact')}
+          />
+        )}
+      </main>
+
+      <Footer
+        currentPath={pathname}
+        onNavigateSection={handleNavigateSection}
+        onNavigateRoute={handleNavigateRoute}
+      />
+    </div>
+  );
+}

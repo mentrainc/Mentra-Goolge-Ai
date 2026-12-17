@@ -1,0 +1,6 @@
+{
+  "name": "Mentra Inc",
+  "description": "Practical AI, explained clearly — for business, students and professionals",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

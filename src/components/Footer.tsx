@@ -1,0 +1,116 @@
+import { ArrowUpRight } from 'lucide-react';
+import { NAV_ITEMS, SITE_CONFIG } from '../config/site';
+import { MentraLogo } from './MentraLogo';
+
+interface FooterProps {
+  currentPath: string;
+  onNavigateSection: (sectionId: string) => void;
+  onNavigateRoute: (path: string) => void;
+}
+
+export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: FooterProps) {
+  return (
+    <footer className="border-t border-[#20A4E2] bg-[#FFFFFF] text-[#000000]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Brand & Tagline */}
+          <div className="lg:col-span-5">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection('home');
+              }}
+              className="inline-block rounded-lg"
+              aria-label="Mentra Inc — back to top"
+            >
+              <MentraLogo />
+            </a>
+            <p className="mt-4 mb-5 max-w-md text-base leading-[1.85] text-[#000000]">
+              {SITE_CONFIG.tagline}
+            </p>
+            <p className="text-sm leading-[1.85] text-[#000000]">
+              {SITE_CONFIG.locationFull}
+            </p>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="lg:col-span-4">
+            <h2 className="mb-4 text-xs font-bold uppercase leading-[1.25] tracking-wider text-[#20A4E2]">
+              Navigation
+            </h2>
+            <nav
+              aria-label="Footer navigation"
+              className="grid grid-cols-2 gap-x-6 gap-y-2.5 leading-[1.85]"
+            >
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.sectionId}
+                  href={`/#${item.sectionId}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateSection(item.sectionId);
+                  }}
+                  className="text-sm font-normal text-[#000000] underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Follow / Connect */}
+          <div className="lg:col-span-3">
+            <h2 className="mb-4 text-xs font-bold uppercase leading-[1.25] tracking-wider text-[#20A4E2]">
+              Connect
+            </h2>
+            <div className="flex flex-col gap-3 text-sm leading-[1.85]">
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-bold text-[#000000] underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2]"
+              >
+                <span>Mentra Inc on LinkedIn</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
+              </a>
+              <p className="text-[#000000]">
+                Email:{' '}
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-10 border-t border-[#20A4E2]/30 pt-5 text-xs leading-[1.85] text-[#000000]">
+          About photo: LinkedIn Sales Solutions via Unsplash (Unsplash License).
+        </p>
+      </div>
+
+      {/* Full-width brand-blue bottom bar with white copyright text */}
+      <div className="bg-[#20A4E2] text-[#FFFFFF]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p>© {SITE_CONFIG.copyrightYear} Mentra Inc. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <a
+              href="/privacy"
+              aria-current={currentPath === '/privacy' ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateRoute('/privacy');
+              }}
+              className="font-normal text-[#FFFFFF] underline-offset-4 transition-opacity hover:underline decoration-[#FFFFFF]"
+            >
+              Privacy
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
