@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../config/site';
+import { NAV_ITEMS, sitePath } from '../config/site';
 import { MentraLogo } from './MentraLogo';
 
 interface HeaderProps {
@@ -55,7 +55,7 @@ export function Header({
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:h-[72px] sm:px-6 lg:px-8">
         {/* Zone 1: Transparent Logo Mark + Wordmark */}
         <a
-          href="/"
+          href={sitePath('/')}
           onClick={(e) => {
             e.preventDefault();
             setMobileMenuOpen(false);
@@ -81,7 +81,7 @@ export function Header({
             return (
               <a
                 key={item.sectionId}
-                href={`/#${item.sectionId}`}
+                href={sitePath(`/#${item.sectionId}`)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -100,7 +100,7 @@ export function Header({
         {/* Zone 3: Solid Brand Blue Pill CTA + Mobile Menu Button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/#contact"
+            href={sitePath('/#contact')}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('contact');
@@ -139,7 +139,7 @@ export function Header({
               return (
                 <a
                   key={item.sectionId}
-                  href={`/#${item.sectionId}`}
+                  href={sitePath(`/#${item.sectionId}`)}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
@@ -154,7 +154,7 @@ export function Header({
               );
             })}
             <a
-              href="/#contact"
+              href={sitePath('/#contact')}
               onClick={(e) => {
                 e.preventDefault();
                 handleLinkClick('contact');

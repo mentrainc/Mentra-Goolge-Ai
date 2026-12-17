@@ -63,12 +63,10 @@ export function ContactSection() {
     try {
       const endpoint = SITE_CONFIG.formEndpoint;
 
-      // PLACEHOLDER: [FORM_ENDPOINT] — When replaced with a real URL in src/config/site.ts,
-      // this submits JSON directly to your form handler (e.g. Formspree or custom API).
       if (endpoint === '[FORM_ENDPOINT]') {
-        await new Promise((resolve) => window.setTimeout(resolve, 300));
-        setSubmitted(true);
-        setValues(INITIAL_VALUES);
+        setSubmitError(
+          `The contact form is not configured yet. Please email us directly at ${SITE_CONFIG.contactEmail}.`
+        );
         return;
       }
 

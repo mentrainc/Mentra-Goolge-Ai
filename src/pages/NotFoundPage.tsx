@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { sitePath } from '../config/site';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface NotFoundPageProps {
@@ -29,7 +30,7 @@ export function NotFoundPage({
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href="/"
+              href={sitePath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateHome();
@@ -41,7 +42,7 @@ export function NotFoundPage({
             </a>
 
             <a
-              href="/#contact"
+              href={sitePath('/#contact')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateContact();

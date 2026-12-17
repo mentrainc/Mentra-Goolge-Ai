@@ -4,6 +4,11 @@
  * Synced with Mentra Inc LinkedIn page and StoryBrand SB7 messaging.
  */
 
+export function sitePath(path: string): string {
+  const relativePath = path.startsWith('/') ? path.slice(1) : path;
+  return `${import.meta.env.BASE_URL}${relativePath}`;
+}
+
 export const SITE_CONFIG = {
   companyName: 'Mentra Inc',
   tagline: 'Practical AI, explained clearly — for business, students and professionals',
@@ -16,11 +21,9 @@ export const SITE_CONFIG = {
   // PLACEHOLDER: Replace with your real form handler endpoint (e.g. Formspree, Netlify Forms, or your own API route)
   formEndpoint: '[FORM_ENDPOINT]',
 
-  // PLACEHOLDER: Replace with your production site URL (also update index.html)
-  siteUrl: '[SITE_URL]',
+  siteUrl: 'https://mentrainc.ca/',
 
-  // PLACEHOLDER: Replace with your Open Graph image URL (also update index.html)
-  ogImage: '[OG_IMAGE]',
+  ogImage: 'https://mentrainc.ca/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg',
 
   copyrightYear: '2026',
 
@@ -182,7 +185,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     title: 'Treat AI like a teammate, not an oracle.',
     topic: 'Working with AI',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538677391968157697',
-    imageSrc: '/assets/aistudio/post-teammate_cdc0aab7.webp',
+    imageSrc: sitePath('/assets/aistudio/post-teammate_cdc0aab7.webp'),
     imageAlt:
       'Faceted low-poly illustration of a person in a burgundy jacket and a turquoise robot exchanging a glowing gold crystal cube across a crystal table',
   },
@@ -190,7 +193,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     title: 'The AI licence is rarely the expensive part.',
     topic: 'Business adoption',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538963393374867456/?actorCompanyId=101736854',
-    imageSrc: '/assets/aistudio/post-licence_aef85c33.webp',
+    imageSrc: sitePath('/assets/aistudio/post-licence_aef85c33.webp'),
     imageAlt:
       'Faceted low-poly illustration of a person walking across stepping stones over turquoise water toward a crystalline city with glowing gold facets rising in the center',
   },
@@ -198,7 +201,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     title: 'Stop asking AI only for answers. Ask it to quiz you.',
     topic: 'Learning habit',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7539297713624952833?actorCompanyId=101736854',
-    imageSrc: '/assets/aistudio/post-quiz_88bd22aa.webp',
+    imageSrc: sitePath('/assets/aistudio/post-quiz_88bd22aa.webp'),
     imageAlt:
       'Faceted low-poly illustration of two hands tending a glowing gold seedling inside a terracotta pot surrounded by deep teal foliage',
   },

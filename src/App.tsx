@@ -2,19 +2,17 @@
  * Mentra Inc — Marketing Website
  *
  * ============================================================================
- * PLACEHOLDERS TO REPLACE BEFORE LAUNCH (code/meta only — never visible in UI)
+ * Remaining launch configuration (code/meta only — never visible in UI)
  * ============================================================================
- * 1. [FORM_ENDPOINT]  -> src/config/site.ts (SITE_CONFIG.formEndpoint)
- * 2. [SITE_URL]       -> index.html, public/sitemap.xml, & src/config/site.ts
- * 3. [OG_IMAGE]       -> index.html (og:image, twitter:image) & src/config/site.ts
- * 4. [ANALYTICS]      -> index.html (<head> placeholder comment; no cookie banner active)
+ * 1. [FORM_ENDPOINT] -> src/config/site.ts (SITE_CONFIG.formEndpoint)
+ * 2. [ANALYTICS]     -> index.html (<head> placeholder comment; no cookie banner active)
  * ============================================================================
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { NAV_ITEMS } from './config/site';
+import { NAV_ITEMS, sitePath } from './config/site';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -42,16 +40,24 @@ function normalizePathname(rawPath: string): string {
   return cleaned === '' ? '/' : cleaned;
 }
 
+function getRoutePathname(): string {
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const pathname = window.location.pathname;
+  const routePath =
+    basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+      ? pathname.slice(basePath.length) || '/'
+      : pathname;
+  return normalizePathname(routePath);
+}
+
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() =>
-    normalizePathname(window.location.pathname)
-  );
+  const [pathname, setPathname] = useState<string>(getRoutePathname);
   const [activeSection, setActiveSection] = useState<string>('home');
 
   // Sync route state with browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
-      setPathname(normalizePathname(window.location.pathname));
+      setPathname(getRoutePathname());
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -122,8 +128,9 @@ export default function App() {
 
   const handleNavigateRoute = useCallback((nextPath: string) => {
     const normalized = normalizePathname(nextPath);
-    if (window.location.pathname !== normalized || window.location.hash) {
-      window.history.pushState({}, '', normalized);
+    const nextUrl = sitePath(normalized);
+    if (window.location.pathname !== nextUrl || window.location.hash) {
+      window.history.pushState({}, '', nextUrl);
     }
     setPathname(normalized);
     if (normalized === '/') {
@@ -135,7 +142,7 @@ export default function App() {
   const handleNavigateSection = useCallback(
     (sectionId: string) => {
       if (pathname !== '/') {
-        const nextUrl = sectionId === 'home' ? '/' : `/#${sectionId}`;
+        const nextUrl = sitePath(sectionId === 'home' ? '/' : `/#${sectionId}`);
         window.history.pushState({}, '', nextUrl);
         setPathname('/');
         setActiveSection(sectionId);
@@ -147,7 +154,7 @@ export default function App() {
         return;
       }
 
-      const nextUrl = sectionId === 'home' ? '/' : `/#${sectionId}`;
+      const nextUrl = sitePath(sectionId === 'home' ? '/' : `/#${sectionId}`);
       if (window.location.pathname + window.location.hash !== nextUrl) {
         window.history.replaceState({}, '', nextUrl);
       }

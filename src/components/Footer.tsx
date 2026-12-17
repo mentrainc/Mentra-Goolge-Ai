@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { NAV_ITEMS, SITE_CONFIG } from '../config/site';
+import { NAV_ITEMS, SITE_CONFIG, sitePath } from '../config/site';
 import { MentraLogo } from './MentraLogo';
 
 interface FooterProps {
@@ -16,7 +16,7 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
           {/* Brand & Tagline */}
           <div className="lg:col-span-5">
             <a
-              href="/"
+              href={sitePath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateSection('home');
@@ -46,7 +46,7 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.sectionId}
-                  href={`/#${item.sectionId}`}
+                  href={sitePath(`/#${item.sectionId}`)}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigateSection(item.sectionId);
@@ -98,7 +98,7 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
           <p>© {SITE_CONFIG.copyrightYear} Mentra Inc. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a
-              href="/privacy"
+              href={sitePath('/privacy')}
               aria-current={currentPath === '/privacy' ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault();

@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, sitePath } from '../config/site';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface PrivacyPageProps {
@@ -12,7 +12,7 @@ export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
       <SectionBackdrop variant="on-white-right" />
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <a
-          href="/"
+          href={sitePath('/')}
           onClick={(e) => {
             e.preventDefault();
             onNavigateHome();
