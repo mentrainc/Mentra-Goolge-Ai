@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG, WEB3FORMS_ACCESS_KEY } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
 
 interface FormValues {
@@ -25,36 +25,13 @@ const INITIAL_VALUES: FormValues = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function hasSentParam(): boolean {
-  if (typeof window === 'undefined') return false;
-  return new URLSearchParams(window.location.search).get('sent') === '1';
-}
-
 export function ContactSection() {
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [honey, setHoney] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState<boolean>(hasSentParam);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('sent') === '1') {
-      setSubmitted(true);
-      params.delete('sent');
-      const remainingQuery = params.toString();
-      const cleanUrl = `${window.location.pathname}${remainingQuery ? `?${remainingQuery}` : ''}${window.location.hash}`;
-      window.history.replaceState({}, '', cleanUrl);
-    }
-
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        setSubmitting(false);
-      }
-    };
-    window.addEventListener('pageshow', handlePageShow);
-    return () => window.removeEventListener('pageshow', handlePageShow);
-  }, []);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const validate = (data: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -72,20 +49,70 @@ export function ContactSection() {
     return nextErrors;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     if (submitting) {
-      event.preventDefault();
       return;
     }
+
+    setSubmitError(null);
 
     const validationErrors = validate(values);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
-      event.preventDefault();
       return;
     }
 
     setSubmitting(true);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch(SITE_CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: 'Mentra Inc website enquiry',
+          from_name: 'Mentra Inc website',
+          name: values.name.trim(),
+          email: values.email.trim(),
+          company: values.company.trim(),
+          message: values.workflowStep.trim(),
+          botcheck,
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        success?: boolean;
+      };
+
+      if (!response.ok || result.success !== true) {
+        throw new Error('Submission failed');
+      }
+
+      setSubmitted(true);
+      setValues(INITIAL_VALUES);
+      setBotcheck(false);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setSubmitError(
+          'Sending timed out after 15 seconds. Please try again or email us directly at'
+        );
+      } else {
+        setSubmitError(
+          "We couldn't send your message right now. Please try again or email us directly at"
+        );
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -157,22 +184,16 @@ export function ContactSection() {
                 </div>
               ) : (
                 <form
-                  action={SITE_CONFIG.formEndpoint}
-                  method="POST"
                   noValidate
                   onSubmit={handleSubmit}
                   className="space-y-5"
                 >
-                  {/* FormSubmit configuration & honeypot fields */}
-                  <input type="hidden" name="_subject" value="Mentra Inc website enquiry" />
-                  <input type="hidden" name="_captcha" value="false" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_next" value={SITE_CONFIG.formNextUrl} />
+                  {/* Hidden Web3Forms botcheck honeypot field */}
                   <input
-                    type="text"
-                    name="_honey"
-                    value={honey}
-                    onChange={(e) => setHoney(e.target.value)}
+                    type="checkbox"
+                    name="botcheck"
+                    checked={botcheck}
+                    onChange={(e) => setBotcheck(e.target.checked)}
                     tabIndex={-1}
                     autoComplete="off"
                     aria-hidden="true"
@@ -305,6 +326,25 @@ export function ContactSection() {
                       </p>
                     )}
                   </div>
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-[#20A4E2] bg-[#FFBF23] p-3.5 text-sm font-bold text-[#000000]"
+                    >
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#000000]" aria-hidden="true" />
+                      <span>
+                        {submitError}{' '}
+                        <a
+                          href={`mailto:${SITE_CONFIG.contactEmail}`}
+                          className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
+                        >
+                          {SITE_CONFIG.contactEmail}
+                        </a>
+                        .
+                      </span>
+                    </div>
+                  )}
 
                   <div className="pt-1">
                     <button

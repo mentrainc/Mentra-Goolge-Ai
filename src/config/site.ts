@@ -9,6 +9,8 @@ export function sitePath(path: string): string {
   return `${import.meta.env.BASE_URL}${relativePath}`;
 }
 
+export const WEB3FORMS_ACCESS_KEY = 'REPLACE_WITH_WEB3FORMS_ACCESS_KEY';
+
 export const SITE_CONFIG = {
   companyName: 'Mentra Inc',
   tagline: 'Practical AI, explained clearly — for business, students and professionals',
@@ -18,9 +20,9 @@ export const SITE_CONFIG = {
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
   contactEmail: 'mentrainc@gmail.com',
 
-  // Delivers contact form submissions via standard FormSubmit HTML POST to mentrainc@gmail.com
-  formEndpoint: 'https://formsubmit.co/mentrainc@gmail.com',
-  formNextUrl: 'https://www.mentrainc.ca/?sent=1#contact',
+  // Delivers contact form submissions via Web3Forms JSON API
+  WEB3FORMS_ACCESS_KEY,
+  formEndpoint: 'https://api.web3forms.com/submit',
 
   siteUrl: 'https://www.mentrainc.ca/',
 
