@@ -6,6 +6,7 @@ import {
   PROCESS_STEPS,
   SERVICE_ITEMS,
   SITE_CONFIG,
+  sitePath,
 } from '../config/site';
 import { AboutIllustration } from '../components/AboutIllustration';
 import { ContactSection } from '../components/ContactSection';
@@ -19,7 +20,6 @@ import {
 } from '../components/GraphicIcons';
 import { Reveal } from '../components/Reveal';
 import { SectionBackdrop } from '../components/SectionBackdrop';
-import heroCutoutImg from '../assets/images/mentra_hero_workflow_cutout_1797539239541.jpg';
 
 interface HomePageProps {
   onNavigateSection: (sectionId: string) => void;
@@ -83,13 +83,15 @@ export function HomePage({ onNavigateSection }: HomePageProps) {
               </p>
             </div>
 
-            {/* Right Column: Clean white-background studio collaboration image */}
-            <div className="flex items-center justify-center lg:col-span-6 lg:justify-end">
-              <img
-                src={heroCutoutImg}
-                alt="Two colleagues collaborating over a laptop and notebook at a clean wooden desk"
-                className="block h-auto w-full max-w-[560px] object-contain"
-              />
+            {/* Right Column: Five colleagues collaborating around a laptop (Vitaly Gariev via Unsplash) */}
+            <div className="flex items-center justify-center lg:col-span-6">
+              <div className="w-full overflow-hidden rounded-[24px] bg-[#FFFFFF]">
+                <img
+                  src={sitePath('/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg')}
+                  alt="Five colleagues collaborating around a laptop and printed documents at a table in a bright office"
+                  className="block h-auto w-full object-cover object-center"
+                />
+              </div>
             </div>
           </div>
         </div>
