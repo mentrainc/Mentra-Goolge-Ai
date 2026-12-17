@@ -19,7 +19,6 @@ import {
 } from '../components/GraphicIcons';
 import { Reveal } from '../components/Reveal';
 import { SectionBackdrop } from '../components/SectionBackdrop';
-import heroCutoutImg from '../assets/images/mentra_hero_workflow_cutout_1797539239541.jpg';
 
 interface HomePageProps {
   onNavigateSection: (sectionId: string) => void;
@@ -83,14 +82,15 @@ export function HomePage({ onNavigateSection }: HomePageProps) {
               </p>
             </div>
 
-            {/* Right Column: Large centered uncropped hero cutout (expands rightward only on desktop so it never overlaps buttons) */}
-            <div className="-mx-2 flex items-center justify-center sm:mx-0 lg:col-span-6 lg:justify-start">
-              <img
-                src={heroCutoutImg}
-                alt="A mentor and a colleague smiling as they review a practical workflow together on a laptop at a clean desk"
-                referrerPolicy="no-referrer"
-                className="block h-auto w-full lg:w-[108%] lg:max-w-none xl:w-[114%]"
-              />
+            {/* Right Column: Five colleagues collaborating around a laptop (Vitaly Gariev via Unsplash) */}
+            <div className="flex items-center justify-center lg:col-span-6">
+              <div className="w-full overflow-hidden rounded-[24px] bg-[#FFFFFF]">
+                <img
+                  src="/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg"
+                  alt="Five colleagues collaborating around a laptop and printed documents at a table in a bright office"
+                  className="block h-auto w-full object-cover object-center"
+                />
+              </div>
             </div>
           </div>
         </div>

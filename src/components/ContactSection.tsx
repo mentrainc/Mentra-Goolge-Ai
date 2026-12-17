@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -61,6 +61,9 @@ export function ContactSection() {
 
     setSubmitting(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
     try {
       const response = await fetch(SITE_CONFIG.formEndpoint, {
         method: 'POST',
@@ -68,14 +71,16 @@ export function ContactSection() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
-          company: values.company.trim() || 'Not provided',
-          workflow: values.workflowStep.trim(),
-          _subject: `New Mentra Inc inquiry from ${values.name.trim()}`,
+          company: values.company.trim() || '',
+          message: values.workflowStep.trim(),
+          _subject: 'Mentra Inc website enquiry',
           _replyto: values.email.trim(),
           _template: 'table',
+          _captcha: 'false',
           _honey: honey,
         }),
       });
@@ -94,11 +99,18 @@ export function ContactSection() {
       setSubmitted(true);
       setValues(INITIAL_VALUES);
       setHoney('');
-    } catch {
-      setSubmitError(
-        "We couldn't send your message right now. Please try again or reach out to us on LinkedIn."
-      );
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        setSubmitError(
+          'Sending timed out after 15 seconds. Please try again or email us directly.'
+        );
+      } else {
+        setSubmitError(
+          "We couldn't send your message right now. Please try again or email us directly."
+        );
+      }
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
   };
@@ -119,6 +131,19 @@ export function ContactSection() {
             </p>
 
             <dl className="space-y-4 border-t border-[#20A4E2] pt-8 text-base leading-[1.85]">
+              <div className="flex items-start gap-3">
+                <dt className="sr-only">Email</dt>
+                <Mail className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
+                <dd className="text-[#000000]">
+                  <a
+                    href={`mailto:${SITE_CONFIG.contactEmail}`}
+                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                  >
+                    {SITE_CONFIG.contactEmail}
+                  </a>
+                </dd>
+              </div>
+
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Location</dt>
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -158,8 +183,7 @@ export function ContactSection() {
                         Message received — thank you
                       </h3>
                       <p className="mb-5 text-base leading-[1.85] text-[#000000]">
-                        We read every note personally and will reply with clear next steps — or let
-                        you know honestly if AI isn&apos;t the right tool for this problem.
+                        Thank you — your message has been sent. We will reply by email.
                       </p>
                       <button
                         type="button"
@@ -292,7 +316,7 @@ export function ContactSection() {
                     </label>
                     <textarea
                       id="contact-workflow"
-                      name="workflowStep"
+                      name="message"
                       rows={4}
                       required
                       value={values.workflowStep}
@@ -324,7 +348,15 @@ export function ContactSection() {
                       className="flex items-start gap-2 rounded-xl border border-[#20A4E2] bg-[#FFBF23] p-3.5 text-sm font-bold text-[#000000]"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#000000]" aria-hidden="true" />
-                      <span>{submitError}</span>
+                      <span>
+                        {submitError}{' '}
+                        <a
+                          href={`mailto:${SITE_CONFIG.contactEmail}`}
+                          className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
+                        >
+                          {SITE_CONFIG.contactEmail}
+                        </a>
+                      </span>
                     </div>
                   )}
 

@@ -28,6 +28,7 @@ export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
         </h1>
         <p className="mb-8 text-sm font-normal leading-[1.8] text-[#000000]">
           Mentra Inc <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">·</span> {SITE_CONFIG.locationFull}
+          <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">·</span> Effective December 17, 2026
         </p>
 
         <div className="space-y-8 border-t border-[#20A4E2] pt-8 text-base leading-[1.85] text-[#000000] sm:text-[17px]">
@@ -80,14 +81,12 @@ export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
               You can ask to see, correct, or delete any personal information you have sent us at
-              any time by using the contact form on our homepage or reaching out to{' '}
+              any time. Contact us at{' '}
               <a
-                href={SITE_CONFIG.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
               >
-                Mentra Inc on LinkedIn
+                {SITE_CONFIG.contactEmail}
               </a>
               .
             </p>
