@@ -4,9 +4,10 @@ import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface PrivacyPageProps {
   onNavigateHome: () => void;
+  onNavigateContact?: () => void;
 }
 
-export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
+export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPageProps) {
   return (
     <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-16 sm:pt-14 sm:pb-20">
       <SectionBackdrop variant="on-white-right" />
@@ -81,12 +82,18 @@ export function PrivacyPage({ onNavigateHome }: PrivacyPageProps) {
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
               You can ask to see, correct, or delete any personal information you have sent us at
-              any time. Contact us at{' '}
+              any time by reaching out through our{' '}
               <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                href={sitePath('/#contact')}
+                onClick={(e) => {
+                  if (onNavigateContact) {
+                    e.preventDefault();
+                    onNavigateContact();
+                  }
+                }}
                 className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
               >
-                {SITE_CONFIG.contactEmail}
+                contact form
               </a>
               .
             </p>

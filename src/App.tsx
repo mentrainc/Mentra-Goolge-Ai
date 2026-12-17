@@ -188,7 +188,10 @@ export default function App() {
         {isHome ? (
           <HomePage onNavigateSection={handleNavigateSection} />
         ) : isPrivacy ? (
-          <PrivacyPage onNavigateHome={() => handleNavigateRoute('/')} />
+          <PrivacyPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateContact={() => handleNavigateSection('contact')}
+          />
         ) : (
           <NotFoundPage
             onNavigateHome={() => handleNavigateRoute('/')}
