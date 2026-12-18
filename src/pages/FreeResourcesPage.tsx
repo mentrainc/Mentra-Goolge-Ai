@@ -94,17 +94,20 @@ export function FreeResourcesPage() {
           const kitController = new AbortController();
           const kitTimeoutId = window.setTimeout(() => kitController.abort(), 10000);
           try {
-            const kitFormData = new FormData();
-            kitFormData.append('email_address', trimmedEmail);
+            const kitParams = new URLSearchParams();
+            kitParams.append('email_address', trimmedEmail);
             if (trimmedName) {
-              kitFormData.append('fields[first_name]', trimmedName);
+              kitParams.append('fields[first_name]', trimmedName);
             }
 
             await fetch(KIT_SUBSCRIPTION_ENDPOINT, {
               method: 'POST',
               mode: 'no-cors',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+              },
               signal: kitController.signal,
-              body: kitFormData,
+              body: kitParams,
             });
           } catch {
             // Swallow Kit errors so Web3Forms submission and download reveal are never blocked
