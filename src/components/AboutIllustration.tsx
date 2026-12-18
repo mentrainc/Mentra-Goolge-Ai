@@ -1,17 +1,19 @@
 import { sitePath } from '../config/site';
 
 /**
- * AboutIllustration — Displays the attached real mentoring photo in a flat
- * rounded-corner frame with a thin brand-blue outline.
+ * AboutIllustration — Displays the transparent flat editorial mentoring cutout
+ * directly on the clean white section background, matching the hero treatment.
  */
 export function AboutIllustration() {
   return (
-    <div className="overflow-hidden rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF]">
+    <div className="flex items-center justify-center lg:justify-end">
       <img
-        src={sitePath('/assets/aistudio/mentra-about-photo-unsplash_2a6407b4.jpg')}
-        alt="A mentor sitting beside a professional and reviewing work together on a laptop in a bright office"
+        src={sitePath('/assets/aistudio/about-flat-editorial-cutout_ba9c9f5c.png')}
+        alt="Mentor guiding a student and professional with a checklist"
+        width={1792}
+        height={1344}
         loading="lazy"
-        className="block aspect-[4/3] w-full object-cover object-[50%_35%]"
+        className="block h-auto w-full max-w-[580px] object-contain"
       />
     </div>
   );

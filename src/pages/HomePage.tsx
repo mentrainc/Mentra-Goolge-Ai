@@ -83,15 +83,15 @@ export function HomePage({ onNavigateSection }: HomePageProps) {
               </p>
             </div>
 
-            {/* Right Column: Five colleagues collaborating around a laptop (Vitaly Gariev via Unsplash) */}
-            <div className="flex items-center justify-center lg:col-span-6">
-              <div className="w-full overflow-hidden rounded-[24px] bg-[#FFFFFF]">
-                <img
-                  src={sitePath('/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg')}
-                  alt="Five colleagues collaborating around a laptop and printed documents at a table in a bright office"
-                  className="block h-auto w-full object-cover object-center"
-                />
-              </div>
+            {/* Right Column: Flat editorial cutout illustration on pure white */}
+            <div className="flex items-center justify-center lg:col-span-6 lg:justify-end">
+              <img
+                src={sitePath('/assets/aistudio/2-flat-editorial-cutout.png')}
+                alt="Two professionals working with an AI assistant on a task checklist"
+                width={1274}
+                height={924}
+                className="block h-auto w-full max-w-[580px] object-contain"
+              />
             </div>
           </div>
         </div>

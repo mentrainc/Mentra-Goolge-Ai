@@ -77,10 +77,6 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
             </div>
           </div>
         </div>
-
-        <p className="mt-10 border-t border-[#20A4E2]/30 pt-5 text-xs leading-[1.85] text-[#000000]">
-          Photos: Vitaly Gariev and LinkedIn Sales Solutions via Unsplash (Unsplash License).
-        </p>
       </div>
 
       {/* Full-width brand-blue bottom bar with white copyright text */}
