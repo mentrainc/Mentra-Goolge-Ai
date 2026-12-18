@@ -43,19 +43,28 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
               aria-label="Footer navigation"
               className="grid grid-cols-2 gap-x-6 gap-y-2.5 leading-[1.85]"
             >
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.sectionId}
-                  href={sitePath(`/#${item.sectionId}`)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateSection(item.sectionId);
-                  }}
-                  className="text-sm font-normal text-[#000000] underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2]"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const href = item.routePath
+                  ? sitePath(item.routePath)
+                  : sitePath(`/#${item.sectionId}`);
+                return (
+                  <a
+                    key={item.routePath ?? item.sectionId}
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (item.routePath) {
+                        onNavigateRoute(item.routePath);
+                      } else if (item.sectionId) {
+                        onNavigateSection(item.sectionId);
+                      }
+                    }}
+                    className="text-sm font-normal text-[#000000] underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2]"
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </nav>
           </div>
 

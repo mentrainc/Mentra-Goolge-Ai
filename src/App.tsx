@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NAV_ITEMS, sitePath } from './config/site';
+import { FreeResourcesPage } from './pages/FreeResourcesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
@@ -21,16 +22,25 @@ const ROUTE_SEO = {
     title: 'Mentra Inc — Practical AI, Explained Clearly',
     description:
       'Mentra Inc in Ottawa builds practical AI tools and agents, helps businesses adopt AI with clear guardrails, and mentors students and professionals.',
+    canonical: 'https://www.mentrainc.ca/',
+  },
+  freeResources: {
+    title: 'Free AI Resources | Mentra Inc',
+    description:
+      'Download free practical AI checklists and guides from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, AI Guardrails One-Pager, and AI Study & Career Guide.',
+    canonical: 'https://www.mentrainc.ca/free-resources',
   },
   privacy: {
     title: 'Privacy — Mentra Inc',
     description:
       'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle contact form messages, email inquiries, and external links.',
+    canonical: 'https://www.mentrainc.ca/privacy',
   },
   notFound: {
     title: 'Page not found — Mentra Inc',
     description:
       'The page you requested could not be found on the Mentra Inc website. Return home or contact Mentra Inc in Ottawa.',
+    canonical: 'https://www.mentrainc.ca/',
   },
 } as const;
 
@@ -72,7 +82,7 @@ export default function App() {
         return;
       }
 
-      const sectionIds = NAV_ITEMS.map((item) => item.sectionId);
+      const sectionIds = NAV_ITEMS.flatMap((item) => (item.sectionId ? [item.sectionId] : []));
       let current = 'home';
 
       for (const id of sectionIds) {
@@ -91,20 +101,44 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
-  // Update document title and meta description cleanly per view
+  // Update document title, meta description, Open Graph tags, and canonical cleanly per view
   useEffect(() => {
     const meta =
       pathname === '/'
         ? ROUTE_SEO.home
-        : pathname === '/privacy'
-          ? ROUTE_SEO.privacy
-          : ROUTE_SEO.notFound;
+        : pathname === '/free-resources'
+          ? ROUTE_SEO.freeResources
+          : pathname === '/privacy'
+            ? ROUTE_SEO.privacy
+            : ROUTE_SEO.notFound;
 
     document.title = meta.title;
 
     const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (descriptionTag) {
       descriptionTag.setAttribute('content', meta.description);
+    }
+
+    const canonicalTag = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalTag) {
+      canonicalTag.setAttribute('href', meta.canonical);
+    }
+
+    const ogTitleTag = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    if (ogTitleTag) {
+      ogTitleTag.setAttribute('content', meta.title);
+    }
+
+    const ogDescriptionTag = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]'
+    );
+    if (ogDescriptionTag) {
+      ogDescriptionTag.setAttribute('content', meta.description);
+    }
+
+    const ogUrlTag = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlTag) {
+      ogUrlTag.setAttribute('content', meta.canonical);
     }
   }, [pathname]);
 
@@ -173,6 +207,7 @@ export default function App() {
   }, [pathname, scrollToSection]);
 
   const isHome = pathname === '/';
+  const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 
   return (
@@ -187,6 +222,8 @@ export default function App() {
       <main id="main-content" className="flex-1">
         {isHome ? (
           <HomePage onNavigateSection={handleNavigateSection} />
+        ) : isFreeResources ? (
+          <FreeResourcesPage />
         ) : isPrivacy ? (
           <PrivacyPage
             onNavigateHome={() => handleNavigateRoute('/')}

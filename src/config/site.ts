@@ -48,17 +48,92 @@ export const SITE_CONFIG = {
 
 export interface NavItem {
   label: string;
-  sectionId: string;
+  sectionId?: string;
+  routePath?: string;
 }
+
+export interface HeaderNavItem extends NavItem {
+  children?: readonly NavItem[];
+}
+
+export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
+  { label: 'Home', sectionId: 'home' },
+  {
+    label: 'Services',
+    sectionId: 'services',
+    children: [{ label: 'How we work', sectionId: 'how-we-work' }],
+  },
+  { label: 'Free resources', routePath: '/free-resources' },
+  { label: 'Insights', sectionId: 'insights' },
+  {
+    label: 'Contact',
+    sectionId: 'contact',
+    children: [
+      { label: 'About', sectionId: 'about' },
+      { label: 'FAQ', sectionId: 'faq' },
+    ],
+  },
+];
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', sectionId: 'home' },
   { label: 'Services', sectionId: 'services' },
   { label: 'How we work', sectionId: 'how-we-work' },
   { label: 'Insights', sectionId: 'insights' },
+  { label: 'Free resources', routePath: '/free-resources' },
   { label: 'About', sectionId: 'about' },
   { label: 'FAQ', sectionId: 'faq' },
   { label: 'Contact', sectionId: 'contact' },
+];
+
+export type ResourceIconKey = 'checklist' | 'prompts' | 'guardrails' | 'career';
+
+export interface FreeResourceItem {
+  id: string;
+  title: string;
+  description: string;
+  filename: string;
+  href: string;
+  icon: ResourceIconKey;
+}
+
+export const FREE_RESOURCES: readonly FreeResourceItem[] = [
+  {
+    id: 'workflow-audit-checklist',
+    title: 'AI Workflow Audit Checklist',
+    description:
+      'Find one step AI can remove from your week — before you buy another tool.',
+    filename: 'mentra-ai-workflow-audit-checklist.pdf',
+    href: sitePath('/assets/resources/mentra-ai-workflow-audit-checklist.pdf'),
+    icon: 'checklist',
+  },
+  {
+    id: 'practical-ai-prompts',
+    title: '25 Practical AI Prompts for Work',
+    description:
+      'Copy, paste, and adapt tested prompts for email, documents, planning, learning, and checks.',
+    filename: 'mentra-25-practical-ai-prompts.pdf',
+    href: sitePath('/assets/resources/mentra-25-practical-ai-prompts.pdf'),
+    icon: 'prompts',
+  },
+  {
+    id: 'ai-guardrails-one-pager',
+    title: 'AI Guardrails One-Pager',
+    description:
+      'A plain-language starting point for approvals, red lines, and using AI safely at work.',
+    filename: 'mentra-ai-guardrails-one-pager.pdf',
+    href: sitePath('/assets/resources/mentra-ai-guardrails-one-pager.pdf'),
+    icon: 'guardrails',
+  },
+  {
+    id: 'ai-study-career-guide',
+    title: 'AI Study & Career Guide',
+    description:
+      'Practical habits and proof-of-skill steps for students, recent graduates, and professionals.',
+    filename: 'mentra-ai-study-and-career-guide.pdf',
+    href: sitePath('/assets/resources/mentra-ai-study-and-career-guide.pdf'),
+    icon: 'career',
+  },
 ];
 
 export type ProblemIconKey = 'task' | 'feeling' | 'principle';

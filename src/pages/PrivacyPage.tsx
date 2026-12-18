@@ -40,8 +40,10 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
             <p className="mb-5 last:mb-0 leading-[1.85]">
               When you fill out the contact form on this site, we receive only the information you
               choose to share: your name, your email address, your company or school (if provided),
-              and your message. Contact form submissions are processed by Web3Forms solely to
-              deliver your message to Mentra Inc.
+              and your message. When you sign up on the Free AI resources page, we receive your
+              email address, your name (if provided), and whether you opted in to practical AI tips.
+              Contact form and free-resource signup submissions are processed by Web3Forms solely
+              to deliver them to Mentra Inc.
             </p>
           </div>
 
@@ -50,9 +52,20 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
               How we use it
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
-              We use that information solely to reply to your inquiry and follow up on the
-              conversation you started. We do not sell, rent, or trade your personal information,
-              and we do not add you to marketing mailing lists without your clear permission.
+              We use contact form information solely to reply to your inquiry and follow up on the
+              conversation you started. Free-resource signup emails are used to send practical AI
+              tips only if you give consent by checking the opt-in box. Every campaign email will
+              include an unsubscribe link once Kit is connected; until then, you can unsubscribe by
+              replying &ldquo;unsubscribe&rdquo; to any email or by emailing{' '}
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+              , and you will be removed within 10 business days with no further marketing. We do not
+              sell, rent, or trade your personal information, and we do not add you to marketing
+              mailing lists without your clear permission.
             </p>
           </div>
 
