@@ -15,11 +15,16 @@ import {
   WEB3FORMS_ACCESS_KEY,
   type ResourceIconKey,
 } from '../config/site';
+import { NewsletterSignup } from '../components/NewsletterSignup';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RESOURCE_PAGE_URL = 'https://www.mentrainc.ca/free-resources';
 const KIT_SUBSCRIPTION_ENDPOINT = 'https://app.kit.com/forms/10353023/subscriptions';
+
+interface FreeResourcesPageProps {
+  onNavigateRoute?: (path: string) => void;
+}
 
 function ResourceIcon({ kind }: { kind: ResourceIconKey }) {
   const iconClass = 'h-6 w-6 text-[#FFFFFF]';
@@ -36,7 +41,7 @@ function ResourceIcon({ kind }: { kind: ResourceIconKey }) {
   );
 }
 
-export function FreeResourcesPage() {
+export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
@@ -459,6 +464,16 @@ export function FreeResourcesPage() {
               </div>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* 4. WEEKLY NEWSLETTER — Separate signup block below the resource gate */}
+      <section className="relative overflow-hidden bg-[#EAF4FD] pt-12 pb-16 sm:pt-14 sm:pb-20">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <NewsletterSignup
+            variant="section"
+            onNavigatePrivacy={onNavigateRoute ? () => onNavigateRoute('/privacy') : undefined}
+          />
         </div>
       </section>
     </>

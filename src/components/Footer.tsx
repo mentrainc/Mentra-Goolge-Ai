@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { NAV_ITEMS, SITE_CONFIG, sitePath } from '../config/site';
 import { MentraLogo } from './MentraLogo';
+import { NewsletterSignup } from './NewsletterSignup';
 
 interface FooterProps {
   currentPath: string;
@@ -12,6 +13,14 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
   return (
     <footer className="border-t border-[#20A4E2] bg-[#FFFFFF] text-[#000000]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        {/* Newsletter block */}
+        <div className="mb-12">
+          <NewsletterSignup
+            variant="footer"
+            onNavigatePrivacy={() => onNavigateRoute('/privacy')}
+          />
+        </div>
+
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Brand & Tagline */}
           <div className="lg:col-span-5">

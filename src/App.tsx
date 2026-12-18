@@ -231,14 +231,17 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         {isHome ? (
-          <HomePage onNavigateSection={handleNavigateSection} />
+          <HomePage
+            onNavigateSection={handleNavigateSection}
+            onNavigateRoute={handleNavigateRoute}
+          />
         ) : isPilot ? (
           <PilotPage
             onNavigateContact={() => handleNavigateSection('contact')}
             onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
           />
         ) : isFreeResources ? (
-          <FreeResourcesPage />
+          <FreeResourcesPage onNavigateRoute={handleNavigateRoute} />
         ) : isPrivacy ? (
           <PrivacyPage
             onNavigateHome={() => handleNavigateRoute('/')}

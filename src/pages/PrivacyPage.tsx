@@ -43,7 +43,9 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
               and your message. When you sign up on the Free AI resources page, we receive your
               email address, your name (if provided), and whether you opted in to practical AI tips.
               Contact form and free-resource signup submissions are processed by Web3Forms solely
-              to deliver them to Mentra Inc.
+              to deliver them to Mentra Inc. When you subscribe to our weekly newsletter (in the
+              footer, on the home page, or on the Free AI resources page), your email address and
+              optional first name are sent to Kit only with your consent.
             </p>
           </div>
 
@@ -54,11 +56,12 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
             <p className="mb-5 last:mb-0 leading-[1.85]">
               We use contact form information solely to reply to your inquiry and follow up on the
               conversation you started. Free-resource signup emails are used to send practical AI
-              tips only if you give consent by checking the opt-in box. For visitors who consent,
-              Kit processes subscriber emails to send those tips, and every campaign email includes
-              an automated one-click unsubscribe link so you can opt out at any time. We do not
-              sell, rent, or trade your personal information, and we do not add you to marketing
-              mailing lists without your clear permission.
+              tips only if you give consent by checking the opt-in box. For visitors who consent —
+              including weekly newsletter subscribers — Kit processes subscriber emails to send
+              those tips and the weekly newsletter, and every email includes an automated one-click
+              unsubscribe link so you can opt out at any time. We do not sell, rent, or trade your
+              personal information, and we do not add you to marketing mailing lists without your
+              clear permission.
             </p>
           </div>
 

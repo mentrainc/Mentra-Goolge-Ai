@@ -18,11 +18,13 @@ import {
   ServiceFacetMotif,
   type AudienceIconKey,
 } from '../components/GraphicIcons';
+import { NewsletterSignup } from '../components/NewsletterSignup';
 import { Reveal } from '../components/Reveal';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface HomePageProps {
   onNavigateSection: (sectionId: string) => void;
+  onNavigateRoute?: (path: string) => void;
 }
 
 const AUDIENCE_ICON_KEYS: readonly AudienceIconKey[] = [
@@ -31,7 +33,7 @@ const AUDIENCE_ICON_KEYS: readonly AudienceIconKey[] = [
   'professionals',
 ];
 
-export function HomePage({ onNavigateSection }: HomePageProps) {
+export function HomePage({ onNavigateSection, onNavigateRoute }: HomePageProps) {
   return (
     <>
       {/* 1. HERO — Pure white (#FFFFFF) band with full uncropped subject cutout anchored cleanly to the hero baseline */}
@@ -365,6 +367,21 @@ export function HomePage({ onNavigateSection }: HomePageProps) {
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* NEWSLETTER — Full-bleed Light Blue Tint (#EAF4FD) band with flat white signup card */}
+      <section
+        id="newsletter"
+        className="relative overflow-hidden bg-[#EAF4FD] pt-12 pb-16 sm:pt-14 sm:pb-20"
+      >
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <NewsletterSignup
+              variant="section"
+              onNavigatePrivacy={onNavigateRoute ? () => onNavigateRoute('/privacy') : undefined}
+            />
           </Reveal>
         </div>
       </section>
