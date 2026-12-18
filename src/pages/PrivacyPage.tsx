@@ -54,16 +54,9 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
             <p className="mb-5 last:mb-0 leading-[1.85]">
               We use contact form information solely to reply to your inquiry and follow up on the
               conversation you started. Free-resource signup emails are used to send practical AI
-              tips only if you give consent by checking the opt-in box. Every campaign email will
-              include an unsubscribe link once Kit is connected; until then, you can unsubscribe by
-              replying &ldquo;unsubscribe&rdquo; to any email or by emailing{' '}
-              <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
-              >
-                {SITE_CONFIG.contactEmail}
-              </a>
-              , and you will be removed within 10 business days with no further marketing. We do not
+              tips only if you give consent by checking the opt-in box. For visitors who consent,
+              Kit processes subscriber emails to send those tips, and every campaign email includes
+              an automated one-click unsubscribe link so you can opt out at any time. We do not
               sell, rent, or trade your personal information, and we do not add you to marketing
               mailing lists without your clear permission.
             </p>

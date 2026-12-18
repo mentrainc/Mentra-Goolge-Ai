@@ -19,6 +19,7 @@ import { SectionBackdrop } from '../components/SectionBackdrop';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RESOURCE_PAGE_URL = 'https://www.mentrainc.ca/free-resources';
+const KIT_SUBSCRIPTION_ENDPOINT = 'https://app.kit.com/forms/10353023/subscriptions';
 
 function ResourceIcon({ kind }: { kind: ResourceIconKey }) {
   const iconClass = 'h-6 w-6 text-[#FFFFFF]';
@@ -79,20 +80,48 @@ export function FreeResourcesPage() {
       return;
     }
 
+    const trimmedName = name.trim();
+    const hasConsent = consent;
+
     setEmailError(null);
     setSubmitting(true);
 
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
+    const kitSubscriptionPromise = hasConsent
+      ? (async () => {
+          const kitController = new AbortController();
+          const kitTimeoutId = window.setTimeout(() => kitController.abort(), 10000);
+          try {
+            const kitFormData = new FormData();
+            kitFormData.append('email_address', trimmedEmail);
+            if (trimmedName) {
+              kitFormData.append('fields[first_name]', trimmedName);
+            }
+
+            await fetch(KIT_SUBSCRIPTION_ENDPOINT, {
+              method: 'POST',
+              mode: 'no-cors',
+              signal: kitController.signal,
+              body: kitFormData,
+            });
+          } catch {
+            // Swallow Kit errors so Web3Forms submission and download reveal are never blocked
+          } finally {
+            window.clearTimeout(kitTimeoutId);
+          }
+        })()
+      : Promise.resolve();
+
     try {
       const formData = new FormData();
       formData.append('access_key', WEB3FORMS_ACCESS_KEY);
       formData.append('subject', 'Mentra free resources signup');
       formData.append('from_name', 'Mentra Inc website');
-      formData.append('name', name.trim());
+      formData.append('name', trimmedName);
       formData.append('email', trimmedEmail);
-      formData.append('consent', consent ? 'yes' : 'no');
+      formData.append('consent', hasConsent ? 'yes' : 'no');
       formData.append('resource_page', RESOURCE_PAGE_URL);
       formData.append('botcheck', botcheck ? 'true' : '');
 
@@ -127,6 +156,8 @@ export function FreeResourcesPage() {
         }
         throw new Error(detailParts.length > 0 ? detailParts.join(' — ') : 'Unknown error');
       }
+
+      await kitSubscriptionPromise;
 
       setUnlocked(true);
       setName('');
@@ -395,7 +426,7 @@ export function FreeResourcesPage() {
                         onChange={(e) => setConsent(e.target.checked)}
                         className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#20A4E2]"
                       />
-                      <span>Email me practical AI tips. Unsubscribe anytime.</span>
+                      <span>Email me practical AI tips via Kit. Unsubscribe anytime with one click.</span>
                     </label>
                   </div>
 
