@@ -69,31 +69,46 @@ export function ContactSection() {
     const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      const formData = new FormData();
+      formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+      formData.append('subject', 'Mentra Inc website enquiry');
+      formData.append('from_name', 'Mentra Inc website');
+      formData.append('name', values.name.trim());
+      formData.append('email', values.email.trim());
+      formData.append('company', values.company.trim());
+      formData.append('message', values.workflowStep.trim());
+      formData.append('botcheck', botcheck ? 'true' : '');
+
       const response = await fetch(SITE_CONFIG.formEndpoint, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         signal: controller.signal,
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: 'Mentra Inc website enquiry',
-          from_name: 'Mentra Inc website',
-          name: values.name.trim(),
-          email: values.email.trim(),
-          company: values.company.trim(),
-          message: values.workflowStep.trim(),
-          botcheck,
-        }),
+        body: formData,
       });
 
-      const result = (await response.json().catch(() => ({}))) as {
-        success?: boolean;
-      };
+      const rawText = await response.text();
+      let result: { success?: boolean; message?: string } = {};
+      try {
+        result = rawText ? (JSON.parse(rawText) as { success?: boolean; message?: string }) : {};
+      } catch {
+        // Non-JSON response body
+      }
 
       if (!response.ok || result.success !== true) {
-        throw new Error('Submission failed');
+        const detailParts: string[] = [];
+        if (result.message) {
+          detailParts.push(result.message);
+        } else if (rawText && !rawText.trim().startsWith('<')) {
+          detailParts.push(rawText.trim().slice(0, 160));
+        }
+        if (!response.ok) {
+          detailParts.push(
+            `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`
+          );
+        }
+        throw new Error(detailParts.length > 0 ? detailParts.join(' — ') : 'Unknown error');
       }
 
       setSubmitted(true);
@@ -102,11 +117,13 @@ export function ContactSection() {
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         setSubmitError(
-          'Sending timed out after 15 seconds. Please try again or email us directly at'
+          'Sending timed out after 15 seconds (Error: Request timeout). Please try again or email us directly at'
         );
       } else {
+        const apiMessage =
+          error instanceof Error && error.message ? error.message : 'Network error';
         setSubmitError(
-          "We couldn't send your message right now. Please try again or email us directly at"
+          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or email us directly at`
         );
       }
     } finally {
