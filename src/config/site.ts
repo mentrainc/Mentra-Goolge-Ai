@@ -18,6 +18,7 @@ export const SITE_CONFIG = {
   locationFull: 'Ottawa, Ontario, Canada',
   foundedYear: '2023',
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
+  primaryContactEmail: 'hello@mentrainc.ca',
   contactEmail: 'mentrainc@gmail.com',
 
   // Delivers contact form submissions via Web3Forms JSON API
@@ -61,7 +62,10 @@ export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
   {
     label: 'Services',
     sectionId: 'services',
-    children: [{ label: 'How we work', sectionId: 'how-we-work' }],
+    children: [
+      { label: 'How we work', sectionId: 'how-we-work' },
+      { label: 'Pilot', routePath: '/pilot' },
+    ],
   },
   { label: 'Free resources', routePath: '/free-resources' },
   { label: 'Insights', sectionId: 'insights' },
@@ -79,6 +83,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', sectionId: 'home' },
   { label: 'Services', sectionId: 'services' },
   { label: 'How we work', sectionId: 'how-we-work' },
+  { label: 'Pilot', routePath: '/pilot' },
   { label: 'Insights', sectionId: 'insights' },
   { label: 'Free resources', routePath: '/free-resources' },
   { label: 'About', sectionId: 'about' },

@@ -15,6 +15,7 @@ import { NAV_ITEMS, sitePath } from './config/site';
 import { FreeResourcesPage } from './pages/FreeResourcesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PilotPage } from './pages/PilotPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 
 const ROUTE_SEO = {
@@ -23,6 +24,12 @@ const ROUTE_SEO = {
     description:
       'Mentra Inc in Ottawa builds practical AI tools and agents, helps businesses adopt AI with clear guardrails, and mentors students and professionals.',
     canonical: 'https://www.mentrainc.ca/',
+  },
+  pilot: {
+    title: 'One-Workflow AI Pilot | Mentra Inc',
+    description:
+      'A 4-week, fixed-price AI pilot focused on one real workflow — mapping, building with human approval points, testing, handover, and measuring the step removed.',
+    canonical: 'https://www.mentrainc.ca/pilot',
   },
   freeResources: {
     title: 'Free AI Resources | Mentra Inc',
@@ -106,11 +113,13 @@ export default function App() {
     const meta =
       pathname === '/'
         ? ROUTE_SEO.home
-        : pathname === '/free-resources'
-          ? ROUTE_SEO.freeResources
-          : pathname === '/privacy'
-            ? ROUTE_SEO.privacy
-            : ROUTE_SEO.notFound;
+        : pathname === '/pilot'
+          ? ROUTE_SEO.pilot
+          : pathname === '/free-resources'
+            ? ROUTE_SEO.freeResources
+            : pathname === '/privacy'
+              ? ROUTE_SEO.privacy
+              : ROUTE_SEO.notFound;
 
     document.title = meta.title;
 
@@ -207,6 +216,7 @@ export default function App() {
   }, [pathname, scrollToSection]);
 
   const isHome = pathname === '/';
+  const isPilot = pathname === '/pilot';
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 
@@ -222,6 +232,11 @@ export default function App() {
       <main id="main-content" className="flex-1">
         {isHome ? (
           <HomePage onNavigateSection={handleNavigateSection} />
+        ) : isPilot ? (
+          <PilotPage
+            onNavigateContact={() => handleNavigateSection('contact')}
+            onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
+          />
         ) : isFreeResources ? (
           <FreeResourcesPage />
         ) : isPrivacy ? (

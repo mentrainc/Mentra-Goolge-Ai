@@ -83,15 +83,25 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
                 <span>Mentra Inc on LinkedIn</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
               </a>
-              <p className="text-[#000000]">
-                Email:{' '}
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
-                >
-                  {SITE_CONFIG.contactEmail}
-                </a>
-              </p>
+              <div className="flex flex-col gap-1 text-[#000000]">
+                <p>
+                  Email:{' '}
+                  <a
+                    href={`mailto:${SITE_CONFIG.primaryContactEmail}`}
+                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                  >
+                    {SITE_CONFIG.primaryContactEmail}
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href={`mailto:${SITE_CONFIG.contactEmail}`}
+                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                  >
+                    {SITE_CONFIG.contactEmail}
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </div>

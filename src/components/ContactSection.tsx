@@ -151,10 +151,16 @@ export function ContactSection() {
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Email</dt>
                 <Mail className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                <dd className="text-[#000000]">
+                <dd className="flex flex-col gap-1 text-[#000000]">
+                  <a
+                    href={`mailto:${SITE_CONFIG.primaryContactEmail}`}
+                    className="w-fit font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                  >
+                    {SITE_CONFIG.primaryContactEmail}
+                  </a>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
+                    className="w-fit font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
                   >
                     {SITE_CONFIG.contactEmail}
                   </a>
