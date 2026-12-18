@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG, WEB3FORMS_ACCESS_KEY } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
 
@@ -117,13 +117,13 @@ export function ContactSection() {
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         setSubmitError(
-          'Sending timed out after 15 seconds (Error: Request timeout). Please try again or email us directly at'
+          'Sending timed out after 15 seconds (Error: Request timeout). Please try again or reach out on'
         );
       } else {
         const apiMessage =
           error instanceof Error && error.message ? error.message : 'Network error';
         setSubmitError(
-          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or email us directly at`
+          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or reach out on`
         );
       }
     } finally {
@@ -148,19 +148,6 @@ export function ContactSection() {
             </p>
 
             <dl className="space-y-4 border-t border-[#20A4E2] pt-8 text-base leading-[1.85]">
-              <div className="flex items-start gap-3">
-                <dt className="sr-only">Email</dt>
-                <Mail className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                <dd className="text-[#000000]">
-                  <a
-                    href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
-                  >
-                    {SITE_CONFIG.contactEmail}
-                  </a>
-                </dd>
-              </div>
-
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Location</dt>
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -366,10 +353,12 @@ export function ContactSection() {
                       <span>
                         {submitError}{' '}
                         <a
-                          href={`mailto:${SITE_CONFIG.contactEmail}`}
+                          href={SITE_CONFIG.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
                         >
-                          {SITE_CONFIG.contactEmail}
+                          LinkedIn
                         </a>
                         .
                       </span>
