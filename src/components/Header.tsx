@@ -51,7 +51,10 @@ export function Header({
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.routePath) {
-      return currentPath === item.routePath;
+      return (
+        currentPath === item.routePath ||
+        (item.routePath === '/demos' && currentPath.startsWith('/demos/'))
+      );
     }
     return currentPath === '/' && activeSection === item.sectionId;
   };

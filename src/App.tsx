@@ -12,6 +12,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NAV_ITEMS, sitePath } from './config/site';
+import { DEMO_BY_SLUG, getDemoSlugFromPath } from './data/demosContent';
+import { DemoDetailPage } from './pages/DemoDetailPage';
 import { DemosPage } from './pages/DemosPage';
 import { FreeResourcesPage } from './pages/FreeResourcesPage';
 import { HomePage } from './pages/HomePage';
@@ -117,8 +119,14 @@ export default function App() {
 
   // Update document title, meta description, Open Graph tags, and canonical cleanly per view
   useEffect(() => {
-    const meta =
-      pathname === '/'
+    const demoSlug = getDemoSlugFromPath(pathname);
+    const meta = demoSlug
+      ? {
+          title: DEMO_BY_SLUG[demoSlug].seoTitle,
+          description: DEMO_BY_SLUG[demoSlug].seoDescription,
+          canonical: DEMO_BY_SLUG[demoSlug].canonicalUrl,
+        }
+      : pathname === '/'
         ? ROUTE_SEO.home
         : pathname === '/pilot'
           ? ROUTE_SEO.pilot
@@ -227,6 +235,7 @@ export default function App() {
   const isHome = pathname === '/';
   const isPilot = pathname === '/pilot';
   const isDemos = pathname === '/demos';
+  const activeDemoSlug = getDemoSlugFromPath(pathname);
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 
@@ -252,8 +261,16 @@ export default function App() {
           />
         ) : isDemos ? (
           <DemosPage
+            onNavigateDemo={handleNavigateRoute}
             onNavigatePilot={() => handleNavigateRoute('/pilot')}
             onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
+          />
+        ) : activeDemoSlug ? (
+          <DemoDetailPage
+            slug={activeDemoSlug}
+            onNavigateDemos={() => handleNavigateRoute('/demos')}
+            onNavigateDemo={handleNavigateRoute}
+            onNavigatePilot={() => handleNavigateRoute('/pilot')}
           />
         ) : isFreeResources ? (
           <FreeResourcesPage onNavigateRoute={handleNavigateRoute} />

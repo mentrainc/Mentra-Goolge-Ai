@@ -36,11 +36,15 @@ jobs:
         run: npm run build
       - name: Prepare direct routes
         run: |
-          mkdir -p dist/privacy dist/free-resources dist/pilot dist/demos
+          mkdir -p dist/privacy dist/free-resources dist/pilot dist/demos dist/demos/inbox-to-action dist/demos/document-qa dist/demos/meeting-to-actions dist/demos/quote-draft
           cp dist/index.html dist/privacy/index.html
           cp dist/index.html dist/free-resources/index.html
           cp dist/index.html dist/pilot/index.html
           cp dist/index.html dist/demos/index.html
+          cp dist/index.html dist/demos/inbox-to-action/index.html
+          cp dist/index.html dist/demos/document-qa/index.html
+          cp dist/index.html dist/demos/meeting-to-actions/index.html
+          cp dist/index.html dist/demos/quote-draft/index.html
           cp dist/index.html dist/404.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
