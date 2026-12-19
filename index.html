@@ -79,7 +79,21 @@
       }
     </script>
 
-    <!-- [ANALYTICS]: Add privacy-friendly analytics script here later (e.g. Plausible, Fathom, or GA4). If you add cookie-based analytics, include a matching consent notice. -->
+    <!-- Google Search Console Verification -->
+    <meta
+      name="google-site-verification"
+      content="_MKuuppM7daPdF3SWw1sPFmd6QwL9hrXfcWLTx5v604"
+    />
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WWMLWKJ1EY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+      gtag('js', new Date());
+      gtag('config', 'G-WWMLWKJ1EY', {allow_google_signals:false, allow_ad_personalization_signals:false});
+    </script>
   </head>
   <body class="bg-[#FFFFFF] text-[#000000] antialiased selection:bg-[#FFBF23] selection:text-[#000000]">
     <div id="root"></div>
