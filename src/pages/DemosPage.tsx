@@ -28,8 +28,9 @@ export function DemosPage({
 
             <p className="mb-6 text-base font-normal leading-[1.85] text-[#000000] sm:text-[18px]">
               Good AI workflows do not replace your judgment — they remove one repetitive step from
-              your week. Open any demo below to walk through the problem, the working agreement, an
-              interactive browser demo, human approval guardrails, and what to measure in a pilot.
+              your week. Open any demo below to walk through the problem, the working agreement,
+              human approval guardrails, what to measure in a pilot, and an interactive browser
+              playground.
             </p>
 
             {/* Prominent browser-only & human-review disclaimer */}

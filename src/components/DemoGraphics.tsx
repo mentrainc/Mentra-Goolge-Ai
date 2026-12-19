@@ -341,28 +341,28 @@ const WORKFLOW_STEPS = [
     darkAccent: '#FFBF23',
   },
   {
-    id: 'setup',
-    label: 'Setup',
+    id: 'noticed',
+    label: 'Noticed',
     lightClass: 'bg-[#EAF4FD] text-[#000000]',
     darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
     lightAccent: '#20A4E2',
     darkAccent: '#20A4E2',
   },
   {
-    id: 'try',
-    label: 'Try',
-    lightClass: 'bg-[#20A4E2] text-[#FFFFFF]',
-    darkClass: 'bg-[#20A4E2] text-[#FFFFFF]',
-    lightAccent: '#FFFFFF',
-    darkAccent: '#FFFFFF',
+    id: 'solution',
+    label: 'Solution',
+    lightClass: 'bg-[#EAF4FD] text-[#000000]',
+    darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
+    lightAccent: '#20A4E2',
+    darkAccent: '#20A4E2',
   },
   {
     id: 'approval',
     label: 'Approval',
-    lightClass: 'bg-[#FFBF23] text-[#000000]',
-    darkClass: 'bg-[#FFBF23] text-[#000000]',
-    lightAccent: '#000000',
-    darkAccent: '#000000',
+    lightClass: 'bg-[#20A4E2] text-[#FFFFFF]',
+    darkClass: 'bg-[#20A4E2] text-[#FFFFFF]',
+    lightAccent: '#FFFFFF',
+    darkAccent: '#FFFFFF',
   },
   {
     id: 'result',
@@ -371,6 +371,14 @@ const WORKFLOW_STEPS = [
     darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
     lightAccent: '#20A4E2',
     darkAccent: '#FFBF23',
+  },
+  {
+    id: 'playground',
+    label: 'Playground',
+    lightClass: 'bg-[#FFBF23] text-[#000000]',
+    darkClass: 'bg-[#FFBF23] text-[#000000]',
+    lightAccent: '#000000',
+    darkAccent: '#000000',
   },
 ] as const;
 
@@ -384,25 +392,20 @@ function StepIcon({ id, color }: { id: (typeof WORKFLOW_STEPS)[number]['id']; co
           <circle cx="12" cy="16" r="1.2" fill={color} />
         </svg>
       );
-    case 'setup':
+    case 'noticed':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" stroke={color} strokeWidth="2.2" />
+          <path d="M16 16L20 20" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      );
+    case 'solution':
       return (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
           <path d="M5 7H19M5 12H19M5 17H19" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
           <circle cx="9" cy="7" r="2.2" fill={color} />
           <circle cx="15" cy="12" r="2.2" fill={color} />
           <circle cx="10" cy="17" r="2.2" fill={color} />
-        </svg>
-      );
-    case 'try':
-      return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <path
-            d="M8 6.5L17.5 12L8 17.5V6.5Z"
-            fill={color}
-            stroke={color}
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
         </svg>
       );
     case 'approval':
@@ -432,11 +435,23 @@ function StepIcon({ id, color }: { id: (typeof WORKFLOW_STEPS)[number]['id']; co
           <rect x="15.5" y="5.5" width="3" height="12.5" rx="1" fill={color} />
         </svg>
       );
+    case 'playground':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <path
+            d="M8 6.5L17.5 12L8 17.5V6.5Z"
+            fill={color}
+            stroke={color}
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
   }
 }
 
 /**
- * Simple visual workflow diagram (Problem -> Setup -> Try -> Approval -> Result)
+ * Simple visual workflow diagram (Problem -> Noticed -> Solution -> Approval -> Result -> Playground)
  * with accessible HTML caption and responsive layout (no overflow on mobile).
  */
 export function DemoWorkflowDiagram({ caption, theme = 'dark' }: DemoWorkflowDiagramProps) {
@@ -452,57 +467,39 @@ export function DemoWorkflowDiagram({ caption, theme = 'dark' }: DemoWorkflowDia
     >
       <div
         role="img"
-        aria-label="Five-step workflow diagram: Problem to Setup to Try to Human approval to Result"
-        className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5"
+        aria-label="Six-step workflow diagram: Problem to Noticed to Solution to Approval to Result to Playground"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between lg:gap-1"
       >
         {WORKFLOW_STEPS.map((step, index) => (
-          <div key={step.id} className="flex flex-col items-center sm:flex-1 sm:flex-row">
+          <div key={step.id} className="flex items-center lg:flex-1">
             <div
-              className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 sm:flex-1 sm:flex-col sm:gap-1.5 sm:py-3 ${
+              className={`flex w-full items-center justify-center gap-2 rounded-xl px-2.5 py-2.5 lg:flex-1 lg:flex-col lg:gap-1.5 lg:px-2 lg:py-3 ${
                 isDark ? step.darkClass : step.lightClass
               }`}
             >
               <StepIcon id={step.id} color={isDark ? step.darkAccent : step.lightAccent} />
-              <span className="whitespace-nowrap text-xs font-bold uppercase tracking-wider">
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-wider sm:text-xs">
                 {step.label}
               </span>
             </div>
 
             {index < WORKFLOW_STEPS.length - 1 && (
-              <>
-                <svg
-                  viewBox="0 0 20 18"
-                  className={`my-0.5 h-4 w-4 shrink-0 sm:hidden ${
-                    isDark ? 'text-[#FFBF23]' : 'text-[#20A4E2]'
-                  }`}
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M10 2V15M5.5 11L10 15.5L14.5 11"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <svg
-                  viewBox="0 0 24 20"
-                  className={`mx-1 hidden h-5 w-5 shrink-0 sm:block ${
-                    isDark ? 'text-[#FFBF23]' : 'text-[#20A4E2]'
-                  }`}
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 10H19M14 5.5L19 10L14 14.5"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </>
+              <svg
+                viewBox="0 0 20 20"
+                className={`mx-1 hidden h-4 w-4 shrink-0 lg:block ${
+                  isDark ? 'text-[#FFBF23]' : 'text-[#20A4E2]'
+                }`}
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10H16M11.5 5.5L16.5 10L11.5 14.5"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             )}
           </div>
         ))}

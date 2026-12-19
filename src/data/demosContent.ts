@@ -48,17 +48,17 @@ export interface DemoDefinition {
     intro: string;
     agreements: readonly DemoSetupGroup[];
   };
-  step4TryIntro: string;
-  step5Guardrails: {
+  step4Guardrails: {
     humanChecks: readonly string[];
     neverAutonomous: readonly string[];
     escalateWhen: readonly string[];
   };
-  step6Result: {
+  step5Result: {
     expectedOutcome: string;
     metricsNote: string;
     metrics: readonly string[];
   };
+  step6PlaygroundIntro: string;
   pilotCtaHeading: string;
   pilotCtaBody: string;
 }
@@ -81,7 +81,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     indexOutcome:
       'Measure minutes saved per email, first-response time, tasks captured, and edits needed before sending.',
     diagramCaption:
-      'Workflow overview: buried email requests, agreed reply boundaries, interactive draft demo, human review before sending, and response-time metrics to measure.',
+      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Important client and partner requests rarely arrive as neat tickets. They arrive as multi-paragraph emails mixed with background context, side questions, and tight deadlines.',
@@ -126,9 +126,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         },
       ],
     },
-    step4TryIntro:
-      'Edit the sample client email below or paste your own fictional note, then click Try it to see a summary, editable draft reply, and task list.',
-    step5Guardrails: {
+    step4Guardrails: {
       humanChecks: [
         'Verify recipient names, company details, dates, and times against the original message.',
         'Check tone and confirm that no unintended promise, price, or deadline was implied in the draft.',
@@ -145,7 +143,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Approval from a manager, legal, or finance contact is needed before answering.',
       ],
     },
-    step6Result: {
+    step5Result: {
       expectedOutcome:
         'Instead of staring at a blank reply or re-reading long threads, your team starts each response with a concise summary, a usable draft to edit, and a checklist of commitments.',
       metricsNote:
@@ -157,6 +155,8 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Amount of editing required on draft replies before a person approves and sends them.',
       ],
     },
+    step6PlaygroundIntro:
+      'Edit the sample client email below or paste your own fictional note, then click Try it to test how a summary, editable draft reply, and task checklist come together for human review.',
     pilotCtaHeading: 'Want to pilot this on your real inbox workflow?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we map one email triage or drafting workflow with your team, agree on strict data and approval rules, and measure the time saved before you expand.',
@@ -178,7 +178,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     indexOutcome:
       'Measure time-to-answer, share of answers with verified citations, and correct-answer vs. correct-refusal rates.',
     diagramCaption:
-      'Workflow overview: buried policy answers, approved-source setup, cited Q&A demo, human verification and escalation, and accuracy metrics to measure.',
+      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Policies, handbooks, and standard procedures exist to keep decisions consistent — yet people still spend twenty minutes hunting through folders or asking a colleague who might remember an older rule.',
@@ -223,9 +223,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         },
       ],
     },
-    step4TryIntro:
-      'Pick one of the three preset questions or type your own question about the sample policy below — including an out-of-scope topic like vacation days or parking to test the refusal guardrail.',
-    step5Guardrails: {
+    step4Guardrails: {
       humanChecks: [
         'Read the quoted source excerpt and confirm the cited section actually matches your situation.',
         'Verify that the referenced policy document is the current approved version before acting on it.',
@@ -242,7 +240,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'The question involves legal, disciplinary, privacy, or financial sign-off decisions.',
       ],
     },
-    step6Result: {
+    step5Result: {
       expectedOutcome:
         'Team members get consistent, verifiable policy answers in seconds with exact section citations — and policy owners spend time on genuine edge cases instead of repeating routine lookups.',
       metricsNote:
@@ -254,6 +252,8 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Correct-refusal and escalation rate on out-of-scope questions where the document does not apply.',
       ],
     },
+    step6PlaygroundIntro:
+      'Pick one of the three preset questions or type your own question about the sample policy below — including an out-of-scope topic like vacation days or parking to test the refusal guardrail.',
     pilotCtaHeading: 'Want cited Q&A on one approved internal document set?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we scope one approved handbook or reference library, verify citation and refusal accuracy on real questions, and hand it over with clear update ownership.',
@@ -275,7 +275,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     indexOutcome:
       'Measure minutes from meeting end to follow-up, share of actions with owner and date, and clarification rate.',
     diagramCaption:
-      'Workflow overview: lost meeting follow-ups, agreed note structure, transcript demo, human verification before sharing, and follow-up metrics to measure.',
+      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'A productive 30-minute meeting can lose half its value in the hour afterward when decisions and commitments stay buried in raw notes or everyone remembers a slightly different deadline.',
@@ -320,9 +320,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         },
       ],
     },
-    step4TryIntro:
-      'Use the sample meeting transcript below or edit speaker lines to test how decisions, owned action items, due dates, and open questions are separated for review.',
-    step5Guardrails: {
+    step4Guardrails: {
       humanChecks: [
         'Confirm that every decision reflects genuine agreement, not a tentative suggestion.',
         'Verify owner attribution and fill in any missing or approximate due dates before sharing.',
@@ -339,7 +337,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Transcript quality is poor or multiple speakers were misattributed.',
       ],
     },
-    step6Result: {
+    step5Result: {
       expectedOutcome:
         'Meetings end with a consistent, scannable recap ready for a quick two-minute review — so owners, dates, and unresolved questions are clear while the discussion is still fresh.',
       metricsNote:
@@ -351,6 +349,8 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Review time spent by the meeting host correcting attribution or missing items.',
       ],
     },
+    step6PlaygroundIntro:
+      'Use the sample meeting transcript below or edit speaker lines, then click Try it to test how decisions, owned action items with due dates, and open questions are organized for review.',
     pilotCtaHeading: 'Want cleaner follow-ups from one recurring meeting?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we tailor this workflow around one recurring team or client meeting, set clear privacy and review boundaries, and measure the time saved.',
@@ -372,7 +372,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     indexOutcome:
       'Measure draft creation time, revision cycles, missing-field rate, and brief-to-approved-draft turnaround.',
     diagramCaption:
-      'Workflow overview: blank-page drafting, agreed template setup, interactive draft demo, human sign-off on scope and pricing, and turnaround metrics to measure.',
+      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Writing a clear client quote or stakeholder report often stalls at the very start — hunting down last month’s file, copying sections over, and worrying a leftover client name or missing detail slipped through.',
@@ -417,9 +417,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         },
       ],
     },
-    step4TryIntro:
-      'Switch between Quote and Report, edit the sample brief below, and leave Price blank to see how the [Confirm price] guardrail prevents invented numbers.',
-    step5Guardrails: {
+    step4Guardrails: {
       humanChecks: [
         'Confirm or enter every price, fee structure, tax note, and payment milestone personally.',
         'Check scope items, exclusions, and timeline dates against what your team can realistically deliver.',
@@ -436,7 +434,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Source data for a report is incomplete, unverified, or still changing.',
       ],
     },
-    step6Result: {
+    step5Result: {
       expectedOutcome:
         'Your team moves from a short brief to a clean, consistently structured first draft in minutes — with missing commercial details clearly flagged for human sign-off.',
       metricsNote:
@@ -448,6 +446,8 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Missing-field rate (unresolved placeholders or omitted scope/timeline details caught before sending).',
       ],
     },
+    step6PlaygroundIntro:
+      'Switch between Quote and Report, edit the sample brief below, and leave Price blank to test how the [Confirm price] guardrail prevents invented numbers.',
     pilotCtaHeading: 'Want faster first drafts for your real quotes or reports?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we build around your real quote or report format, lock in strict pricing and approval guardrails, and measure turnaround time before expanding.',
