@@ -35,7 +35,6 @@ export interface DemoDefinition {
   heroPromise: string;
   indexProblem: string;
   indexOutcome: string;
-  diagramCaption: string;
   step1Problem: {
     intro: string;
     points: readonly string[];
@@ -80,8 +79,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
       'Client requests, deadlines, and questions sit buried inside long emails while replies start from a blank page.',
     indexOutcome:
       'Measure minutes saved per email, first-response time, tasks captured, and edits needed before sending.',
-    diagramCaption:
-      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Important client and partner requests rarely arrive as neat tickets. They arrive as multi-paragraph emails mixed with background context, side questions, and tight deadlines.',
@@ -177,8 +174,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
       'Everyday policy answers sit buried in long PDFs, leading to slow searches, old versions, and inconsistent advice.',
     indexOutcome:
       'Measure time-to-answer, share of answers with verified citations, and correct-answer vs. correct-refusal rates.',
-    diagramCaption:
-      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Policies, handbooks, and standard procedures exist to keep decisions consistent — yet people still spend twenty minutes hunting through folders or asking a colleague who might remember an older rule.',
@@ -274,8 +269,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
       'Decisions and commitments fade right after a call while someone spends half an hour rewriting notes into follow-ups.',
     indexOutcome:
       'Measure minutes from meeting end to follow-up, share of actions with owner and date, and clarification rate.',
-    diagramCaption:
-      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'A productive 30-minute meeting can lose half its value in the hour afterward when decisions and commitments stay buried in raw notes or everyone remembers a slightly different deadline.',
@@ -371,8 +364,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
       'Quotes and reports start from a blank page or old files, causing inconsistent layout and missed scope or price checks.',
     indexOutcome:
       'Measure draft creation time, revision cycles, missing-field rate, and brief-to-approved-draft turnaround.',
-    diagramCaption:
-      'Journey overview: Problem, What we noticed, Solution setup, Human approval & guardrails, Result to measure, and interactive Playground.',
     step1Problem: {
       intro:
         'Writing a clear client quote or stakeholder report often stalls at the very start — hunting down last month’s file, copying sections over, and worrying a leftover client name or missing detail slipped through.',

@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Info,
   Minus,
   ShieldCheck,
 } from 'lucide-react';
@@ -15,7 +14,7 @@ import {
   DEMO_LIST,
   type DemoSlug,
 } from '../data/demosContent';
-import { DemoArtwork, DemoWorkflowDiagram } from '../components/DemoGraphics';
+import { DemoHeroScene } from '../components/DemoHeroScenes';
 import { DemoInteractiveWidget } from '../components/DemoWidgets';
 
 interface DemoDetailPageProps {
@@ -218,7 +217,7 @@ export function DemoDetailPage({
   return (
     <div className="bg-[#0B1F3A]">
       {/* HERO — Dark navy (#0B1F3A) band with amber accents */}
-      <section className="border-b-4 border-[#FFBF23] bg-[#0B1F3A] pt-8 pb-12 text-[#FFFFFF] sm:pt-12 sm:pb-16">
+      <section className="overflow-x-clip border-b-4 border-[#FFBF23] bg-[#0B1F3A] pt-8 pb-10 text-[#FFFFFF] sm:pt-11 sm:pb-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
             <a
@@ -234,8 +233,8 @@ export function DemoDetailPage({
             </a>
           </div>
 
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
                 Demo {demo.order} of {DEMO_LIST.length} · Sample data only · Runs in your browser
               </p>
@@ -246,36 +245,27 @@ export function DemoDetailPage({
 
               <div className="mb-5 h-1 w-16 rounded-full bg-[#FFBF23]" aria-hidden="true" />
 
-              <p className="mb-5 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[18px]">
+              <p className="mb-4 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[18px]">
                 {demo.heroPromise}
               </p>
 
-              {/* Smaller, normal-weight hero disclaimer note with crisp contrast on navy */}
-              <div
+              {/* Subtle italic disclaimer line directly on the dark navy hero (no box) */}
+              <p
                 role="note"
                 aria-label="Demo privacy and human review notice"
-                className="rounded-xl border border-[#FFBF23]/45 bg-[#122B4D] px-3.5 py-2.5 text-[#EAF4FD]"
+                className="max-w-2xl text-xs font-normal italic leading-[1.65] text-[#EAF4FD]/90 sm:text-[13px]"
               >
-                <div className="flex items-start gap-2.5">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FFBF23]" aria-hidden="true" />
-                  <p className="text-xs font-normal leading-[1.6] text-[#EAF4FD] sm:text-[13px]">
-                    {DEMO_DISCLAIMER_FULL}
-                  </p>
-                </div>
-              </div>
+                {DEMO_DISCLAIMER_FULL}
+              </p>
             </div>
 
-            <div className="lg:col-span-5">
-              <DemoArtwork
+            <div className="lg:col-span-6">
+              <DemoHeroScene
                 slug={demo.slug}
-                theme="dark"
-                className="mx-auto h-auto w-full max-w-[420px]"
+                className="mx-auto h-auto w-full max-w-[480px] lg:max-w-[540px]"
               />
             </div>
           </div>
-
-          {/* Six-step visual workflow diagram */}
-          <DemoWorkflowDiagram caption={demo.diagramCaption} theme="dark" />
         </div>
       </section>
 
