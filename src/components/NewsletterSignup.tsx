@@ -276,23 +276,38 @@ export function NewsletterSignup({
                 </button>
               </div>
 
-              <p className="text-xs leading-[1.85] text-[#000000] sm:text-sm">
-                We use Kit to send the newsletter and never sell your email. Every email includes
-                an unsubscribe link. See our{' '}
-                <a
-                  href={sitePath('/privacy')}
-                  onClick={(e) => {
-                    if (onNavigatePrivacy) {
-                      e.preventDefault();
-                      onNavigatePrivacy();
-                    }
-                  }}
-                  className="font-bold text-[#20A4E2] underline underline-offset-4 transition-colors hover:text-[#000000] decoration-[#20A4E2]"
-                >
-                  Privacy page
-                </a>
-                .
-              </p>
+              <div className="space-y-1.5">
+                <p className="text-xs leading-[1.85] text-[#000000] sm:text-sm">
+                  We use Kit to send the newsletter and never sell your email. Every email includes
+                  an unsubscribe link. See our{' '}
+                  <a
+                    href={sitePath('/privacy')}
+                    onClick={(e) => {
+                      if (onNavigatePrivacy) {
+                        e.preventDefault();
+                        onNavigatePrivacy();
+                      }
+                    }}
+                    className="font-bold text-[#20A4E2] underline underline-offset-4 transition-colors hover:text-[#000000] decoration-[#20A4E2]"
+                  >
+                    Privacy page
+                  </a>
+                  .
+                </p>
+
+                <p className="text-xs leading-[1.85] text-[#000000] sm:text-sm">
+                  Prefer LinkedIn?{' '}
+                  <a
+                    href="https://www.linkedin.com/newsletters/practical-ai-explained-clearly-7539841887478939648/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold text-[#20A4E2] underline underline-offset-4 transition-colors hover:text-[#000000] decoration-[#20A4E2]"
+                  >
+                    Subscribe to Practical AI Explained Clearly on LinkedIn
+                  </a>
+                  .
+                </p>
+              </div>
             </form>
           )}
         </div>
