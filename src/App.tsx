@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { NAV_ITEMS, sitePath } from './config/site';
+import { DemosPage } from './pages/DemosPage';
 import { FreeResourcesPage } from './pages/FreeResourcesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -30,6 +31,12 @@ const ROUTE_SEO = {
     description:
       'A 4-week, fixed-price AI pilot focused on one real workflow — mapping, building with human approval points, testing, handover, and measuring the step removed.',
     canonical: 'https://www.mentrainc.ca/pilot',
+  },
+  demos: {
+    title: 'AI Demos | Mentra Inc',
+    description:
+      'Try four small, browser-only AI workflow demos from Mentra Inc: Inbox-to-Action, Document Q&A with citations, Meeting-to-Actions, and Quote or Report Drafting. Sample data only — nothing is stored or sent.',
+    canonical: 'https://www.mentrainc.ca/demos',
   },
   freeResources: {
     title: 'Free AI Resources | Mentra Inc',
@@ -115,11 +122,13 @@ export default function App() {
         ? ROUTE_SEO.home
         : pathname === '/pilot'
           ? ROUTE_SEO.pilot
-          : pathname === '/free-resources'
-            ? ROUTE_SEO.freeResources
-            : pathname === '/privacy'
-              ? ROUTE_SEO.privacy
-              : ROUTE_SEO.notFound;
+          : pathname === '/demos'
+            ? ROUTE_SEO.demos
+            : pathname === '/free-resources'
+              ? ROUTE_SEO.freeResources
+              : pathname === '/privacy'
+                ? ROUTE_SEO.privacy
+                : ROUTE_SEO.notFound;
 
     document.title = meta.title;
 
@@ -217,6 +226,7 @@ export default function App() {
 
   const isHome = pathname === '/';
   const isPilot = pathname === '/pilot';
+  const isDemos = pathname === '/demos';
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 
@@ -238,6 +248,11 @@ export default function App() {
         ) : isPilot ? (
           <PilotPage
             onNavigateContact={() => handleNavigateSection('contact')}
+            onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
+          />
+        ) : isDemos ? (
+          <DemosPage
+            onNavigatePilot={() => handleNavigateRoute('/pilot')}
             onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
           />
         ) : isFreeResources ? (
