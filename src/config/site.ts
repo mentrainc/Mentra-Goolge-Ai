@@ -18,8 +18,7 @@ export const SITE_CONFIG = {
   locationFull: 'Ottawa, Ontario, Canada',
   foundedYear: '2023',
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
-  primaryContactEmail: 'hello@mentrainc.ca',
-  contactEmail: 'mentrainc@gmail.com',
+  contactEmail: 'hello@mentrainc.ca',
 
   // Delivers contact form submissions via Web3Forms JSON API
   WEB3FORMS_ACCESS_KEY,

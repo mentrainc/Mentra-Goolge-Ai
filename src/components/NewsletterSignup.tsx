@@ -256,10 +256,10 @@ export function NewsletterSignup({
                   <span>
                     {submitError}{' '}
                     <a
-                      href={`mailto:${SITE_CONFIG.primaryContactEmail}`}
+                      href={`mailto:${SITE_CONFIG.contactEmail}`}
                       className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
                     >
-                      {SITE_CONFIG.primaryContactEmail}
+                      {SITE_CONFIG.contactEmail}
                     </a>
                     .
                   </span>
