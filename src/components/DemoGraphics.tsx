@@ -2,15 +2,26 @@ import type { DemoSlug } from '../data/demosContent';
 
 interface DemoArtworkProps {
   slug: DemoSlug;
+  theme?: 'light' | 'dark';
   className?: string;
 }
 
 /**
- * Distinct flat editorial SVG illustrations strictly in the Mentra palette:
- * #20A4E2 (sky blue), #FFBF23 (amber), #FFFFFF, #000000, #EAF4FD (light blue tint).
+ * Distinct flat editorial SVG illustrations strictly in the Mentra palette
+ * (plus deep navy #122B4D when rendered on the dark-navy demo sub-page hero).
  * Always decorative (aria-hidden) alongside accessible HTML headings and text.
  */
-export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkProps) {
+export function DemoArtwork({
+  slug,
+  theme = 'light',
+  className = 'w-full h-auto',
+}: DemoArtworkProps) {
+  const isDark = theme === 'dark';
+  const canvasFill = isDark ? '#122B4D' : '#EAF4FD';
+  const canvasStroke = isDark ? '#20A4E2' : 'none';
+  const canvasStrokeOpacity = isDark ? 0.35 : 0;
+  const arrowStroke = isDark ? '#FFBF23' : '#20A4E2';
+
   if (slug === 'inbox-to-action') {
     return (
       <svg
@@ -20,7 +31,17 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         aria-hidden="true"
         className={className}
       >
-        <rect width="360" height="200" rx="20" fill="#EAF4FD" />
+        <rect
+          x="1"
+          y="1"
+          width="358"
+          height="198"
+          rx="20"
+          fill={canvasFill}
+          stroke={canvasStroke}
+          strokeOpacity={canvasStrokeOpacity}
+          strokeWidth={isDark ? 1.5 : 0}
+        />
 
         {/* Left: Incoming email card */}
         <rect x="20" y="34" width="122" height="132" rx="14" fill="#FFFFFF" />
@@ -40,7 +61,7 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         {/* Flow arrow */}
         <path
           d="M154 100H184M177 92L186 100L177 108"
-          stroke="#20A4E2"
+          stroke={arrowStroke}
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -81,7 +102,17 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         aria-hidden="true"
         className={className}
       >
-        <rect width="360" height="200" rx="20" fill="#EAF4FD" />
+        <rect
+          x="1"
+          y="1"
+          width="358"
+          height="198"
+          rx="20"
+          fill={canvasFill}
+          stroke={canvasStroke}
+          strokeOpacity={canvasStrokeOpacity}
+          strokeWidth={isDark ? 1.5 : 0}
+        />
 
         {/* Left: Numbered policy document */}
         <rect x="22" y="24" width="134" height="152" rx="14" fill="#FFFFFF" />
@@ -102,7 +133,7 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         {/* Connector arrow from highlighted section */}
         <path
           d="M156 101H186M179 93L188 101L179 109"
-          stroke="#20A4E2"
+          stroke={arrowStroke}
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -150,7 +181,17 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         aria-hidden="true"
         className={className}
       >
-        <rect width="360" height="200" rx="20" fill="#EAF4FD" />
+        <rect
+          x="1"
+          y="1"
+          width="358"
+          height="198"
+          rx="20"
+          fill={canvasFill}
+          stroke={canvasStroke}
+          strokeOpacity={canvasStrokeOpacity}
+          strokeWidth={isDark ? 1.5 : 0}
+        />
 
         {/* Left: Speaker transcript bubbles */}
         <rect x="20" y="28" width="120" height="38" rx="12" fill="#FFFFFF" />
@@ -164,14 +205,14 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
         <rect x="66" y="103" width="60" height="5" rx="2.5" fill="#20A4E2" fillOpacity="0.45" />
 
         <rect x="20" y="132" width="120" height="38" rx="12" fill="#FFFFFF" />
-        <circle cx="38" cy="151" r="9" fill="#000000" />
+        <circle cx="38" cy="151" r="9" fill="#0B1F3A" />
         <rect x="54" y="144" width="70" height="6" rx="3" fill="#000000" />
         <rect x="54" y="155" width="48" height="5" rx="2.5" fill="#20A4E2" fillOpacity="0.45" />
 
         {/* Flow arrow */}
         <path
           d="M160 100H188M181 92L190 100L181 108"
-          stroke="#20A4E2"
+          stroke={arrowStroke}
           strokeWidth="3.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -222,7 +263,17 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
       aria-hidden="true"
       className={className}
     >
-      <rect width="360" height="200" rx="20" fill="#EAF4FD" />
+      <rect
+        x="1"
+        y="1"
+        width="358"
+        height="198"
+        rx="20"
+        fill={canvasFill}
+        stroke={canvasStroke}
+        strokeOpacity={canvasStrokeOpacity}
+        strokeWidth={isDark ? 1.5 : 0}
+      />
 
       {/* Left: Short brief inputs */}
       <rect x="20" y="36" width="118" height="128" rx="14" fill="#FFFFFF" />
@@ -235,7 +286,7 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
       {/* Flow arrow */}
       <path
         d="M150 100H180M173 92L182 100L173 108"
-        stroke="#20A4E2"
+        stroke={arrowStroke}
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -277,38 +328,49 @@ export function DemoArtwork({ slug, className = 'w-full h-auto' }: DemoArtworkPr
 
 interface DemoWorkflowDiagramProps {
   caption: string;
+  theme?: 'light' | 'dark';
 }
 
 const WORKFLOW_STEPS = [
   {
     id: 'problem',
     label: 'Problem',
-    cardClass: 'bg-[#EAF4FD] text-[#000000]',
-    accent: '#20A4E2',
+    lightClass: 'bg-[#EAF4FD] text-[#000000]',
+    darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
+    lightAccent: '#20A4E2',
+    darkAccent: '#FFBF23',
   },
   {
     id: 'setup',
     label: 'Setup',
-    cardClass: 'bg-[#EAF4FD] text-[#000000]',
-    accent: '#20A4E2',
+    lightClass: 'bg-[#EAF4FD] text-[#000000]',
+    darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
+    lightAccent: '#20A4E2',
+    darkAccent: '#20A4E2',
   },
   {
     id: 'try',
     label: 'Try',
-    cardClass: 'bg-[#20A4E2] text-[#FFFFFF]',
-    accent: '#FFFFFF',
+    lightClass: 'bg-[#20A4E2] text-[#FFFFFF]',
+    darkClass: 'bg-[#20A4E2] text-[#FFFFFF]',
+    lightAccent: '#FFFFFF',
+    darkAccent: '#FFFFFF',
   },
   {
     id: 'approval',
     label: 'Approval',
-    cardClass: 'bg-[#FFBF23] text-[#000000]',
-    accent: '#000000',
+    lightClass: 'bg-[#FFBF23] text-[#000000]',
+    darkClass: 'bg-[#FFBF23] text-[#000000]',
+    lightAccent: '#000000',
+    darkAccent: '#000000',
   },
   {
     id: 'result',
     label: 'Result',
-    cardClass: 'bg-[#EAF4FD] text-[#000000]',
-    accent: '#20A4E2',
+    lightClass: 'bg-[#EAF4FD] text-[#000000]',
+    darkClass: 'bg-[#0B1F3A] text-[#FFFFFF] border border-[#20A4E2]/40',
+    lightAccent: '#20A4E2',
+    darkAccent: '#FFBF23',
   },
 ] as const;
 
@@ -377,23 +439,30 @@ function StepIcon({ id, color }: { id: (typeof WORKFLOW_STEPS)[number]['id']; co
  * Simple visual workflow diagram (Problem -> Setup -> Try -> Approval -> Result)
  * with accessible HTML caption and responsive layout (no overflow on mobile).
  */
-export function DemoWorkflowDiagram({ caption }: DemoWorkflowDiagramProps) {
+export function DemoWorkflowDiagram({ caption, theme = 'dark' }: DemoWorkflowDiagramProps) {
+  const isDark = theme === 'dark';
+
   return (
-    <figure className="mt-8 rounded-2xl border border-[#20A4E2]/25 bg-[#FFFFFF] p-4 sm:p-5">
+    <figure
+      className={`mt-8 rounded-2xl p-4 sm:p-5 ${
+        isDark
+          ? 'border border-[#20A4E2]/40 bg-[#122B4D]'
+          : 'border border-[#20A4E2]/25 bg-[#FFFFFF]'
+      }`}
+    >
       <div
         role="img"
         aria-label="Five-step workflow diagram: Problem to Setup to Try to Human approval to Result"
         className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-1.5"
       >
         {WORKFLOW_STEPS.map((step, index) => (
-          <div
-            key={step.id}
-            className="flex flex-col items-center sm:flex-1 sm:flex-row"
-          >
+          <div key={step.id} className="flex flex-col items-center sm:flex-1 sm:flex-row">
             <div
-              className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 sm:flex-1 sm:flex-col sm:gap-1.5 sm:py-3 ${step.cardClass}`}
+              className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 sm:flex-1 sm:flex-col sm:gap-1.5 sm:py-3 ${
+                isDark ? step.darkClass : step.lightClass
+              }`}
             >
-              <StepIcon id={step.id} color={step.accent} />
+              <StepIcon id={step.id} color={isDark ? step.darkAccent : step.lightAccent} />
               <span className="whitespace-nowrap text-xs font-bold uppercase tracking-wider">
                 {step.label}
               </span>
@@ -401,10 +470,11 @@ export function DemoWorkflowDiagram({ caption }: DemoWorkflowDiagramProps) {
 
             {index < WORKFLOW_STEPS.length - 1 && (
               <>
-                {/* Vertical arrow on mobile */}
                 <svg
                   viewBox="0 0 20 18"
-                  className="my-0.5 h-4 w-4 shrink-0 text-[#20A4E2] sm:hidden"
+                  className={`my-0.5 h-4 w-4 shrink-0 sm:hidden ${
+                    isDark ? 'text-[#FFBF23]' : 'text-[#20A4E2]'
+                  }`}
                   fill="none"
                   aria-hidden="true"
                 >
@@ -416,10 +486,11 @@ export function DemoWorkflowDiagram({ caption }: DemoWorkflowDiagramProps) {
                     strokeLinejoin="round"
                   />
                 </svg>
-                {/* Horizontal arrow on tablet/desktop */}
                 <svg
                   viewBox="0 0 24 20"
-                  className="mx-1 hidden h-5 w-5 shrink-0 text-[#20A4E2] sm:block"
+                  className={`mx-1 hidden h-5 w-5 shrink-0 sm:block ${
+                    isDark ? 'text-[#FFBF23]' : 'text-[#20A4E2]'
+                  }`}
                   fill="none"
                   aria-hidden="true"
                 >
@@ -437,7 +508,11 @@ export function DemoWorkflowDiagram({ caption }: DemoWorkflowDiagramProps) {
         ))}
       </div>
 
-      <figcaption className="mt-3 text-center text-xs leading-[1.6] text-[#000000]">
+      <figcaption
+        className={`mt-3 text-center text-xs leading-[1.6] ${
+          isDark ? 'text-[#EAF4FD]' : 'text-[#000000]'
+        }`}
+      >
         {caption}
       </figcaption>
     </figure>

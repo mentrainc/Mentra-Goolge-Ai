@@ -8,10 +8,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
-import {
-  DEMO_APPROVAL_NOTE,
-  type DemoSlug,
-} from '../data/demosContent';
+import { DEMO_APPROVAL_NOTE, type DemoSlug } from '../data/demosContent';
 import {
   analyzeEmailDraft,
   answerPolicyQuestion,
@@ -31,12 +28,48 @@ import {
   type StructuredDraftOutput,
 } from '../utils/demoEngines';
 
+export type DemoWidgetVariant = 'guided' | 'playground';
+
+interface WidgetProps {
+  variant?: DemoWidgetVariant;
+}
+
+function getWidgetClasses(variant: DemoWidgetVariant) {
+  const isPlayground = variant === 'playground';
+  return {
+    isPlayground,
+    wrapper: isPlayground
+      ? 'rounded-[20px] bg-[#0B1F3A] p-5 text-[#FFFFFF] sm:p-7'
+      : 'rounded-[20px] bg-[#EAF4FD]/60 p-5 text-[#000000] sm:p-7',
+    introText: isPlayground ? 'text-[#EAF4FD]' : 'text-[#000000]',
+    labelText: isPlayground ? 'text-[#FFBF23]' : 'text-[#000000]',
+    helperText: isPlayground ? 'text-[#EAF4FD]' : 'text-[#000000]',
+    fieldClass: isPlayground
+      ? 'border border-[#20A4E2]/50 bg-[#FFFFFF] text-[#000000] placeholder:text-[#000000]/50 focus:border-[#FFBF23] focus-visible:outline-[#FFBF23]'
+      : 'border border-[#20A4E2]/30 bg-[#FFFFFF] text-[#000000] placeholder:text-[#000000]/50 focus:border-[#20A4E2]',
+    primaryBtn: isPlayground
+      ? 'bg-[#FFBF23] text-[#000000] hover:bg-[#FFFFFF] focus-visible:outline-[#FFBF23]'
+      : 'bg-[#20A4E2] text-[#FFFFFF] hover:bg-[#0B1F3A]',
+    sampleBtn: isPlayground
+      ? 'bg-[#20A4E2] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] focus-visible:outline-[#FFBF23]'
+      : 'bg-[#FFBF23] text-[#000000] hover:bg-[#0B1F3A] hover:text-[#FFFFFF]',
+    clearBtn: isPlayground
+      ? 'border border-[#FFFFFF]/40 bg-transparent text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000] focus-visible:outline-[#FFBF23]'
+      : 'border border-[#0B1F3A]/25 bg-[#FFFFFF] text-[#000000] hover:bg-[#EAF4FD]',
+    outputPanel: isPlayground
+      ? 'rounded-2xl border border-[#20A4E2]/40 bg-[#FFFFFF] text-[#000000]'
+      : 'rounded-2xl bg-[#FFFFFF] text-[#000000]',
+    subCard: 'bg-[#EAF4FD]',
+  };
+}
+
 /* -------------------------------------------------------------------------- */
 /* 1. Inbox-to-Action Agent Demo                                              */
 /* -------------------------------------------------------------------------- */
 
-export function InboxToActionDemo() {
+export function InboxToActionDemo({ variant = 'guided' }: WidgetProps) {
   const idPrefix = useId();
+  const styles = getWidgetClasses(variant);
   const [emailInput, setEmailInput] = useState(SAMPLE_EMAIL);
   const [emailResult, setEmailResult] = useState<InboxActionResult | null>(null);
   const [editableReply, setEditableReply] = useState('');
@@ -73,8 +106,8 @@ export function InboxToActionDemo() {
   };
 
   return (
-    <div className="rounded-[24px] bg-[#FFFFFF] p-6 sm:p-8">
-      <p className="mb-5 text-sm leading-[1.7] text-[#000000]">
+    <div className={styles.wrapper}>
+      <p className={`mb-5 text-sm leading-[1.7] ${styles.introText}`}>
         <strong className="font-bold">Demo only — sample data:</strong> everything runs locally in
         your browser. Nothing you paste is stored or sent.
       </p>
@@ -83,7 +116,7 @@ export function InboxToActionDemo() {
         <div className="lg:col-span-5">
           <label
             htmlFor={`${idPrefix}-email-input`}
-            className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+            className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
           >
             Incoming email (editable)
           </label>
@@ -96,14 +129,14 @@ export function InboxToActionDemo() {
               if (emailEmptyNotice) setEmailEmptyNotice(null);
             }}
             placeholder="Paste a client or team email here, or click Use sample email..."
-            className="mt-2 block w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-3 text-sm leading-[1.7] text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+            className={`mt-2 block w-full rounded-xl px-4 py-3 text-sm leading-[1.7] transition-colors ${styles.fieldClass}`}
           />
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleRun}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.primaryBtn}`}
             >
               <span>Try it</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -112,7 +145,7 @@ export function InboxToActionDemo() {
             <button
               type="button"
               onClick={handleLoadSample}
-              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-[#FFBF23] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
+              className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.sampleBtn}`}
             >
               Use sample email
             </button>
@@ -120,7 +153,7 @@ export function InboxToActionDemo() {
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#000000]/25 bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#EAF4FD]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.clearBtn}`}
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Clear</span>
@@ -130,8 +163,10 @@ export function InboxToActionDemo() {
 
         <div
           aria-live="polite"
-          aria-label="Inbox-to-Action output"
-          className="flex flex-col justify-between rounded-2xl bg-[#EAF4FD] p-5 sm:p-6 lg:col-span-7"
+          aria-label={
+            styles.isPlayground ? 'Playground Inbox-to-Action output' : 'Inbox-to-Action output'
+          }
+          className={`flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 ${styles.outputPanel}`}
         >
           {emailEmptyNotice ? (
             <div role="status" className="flex items-start gap-2.5 text-sm font-bold text-[#000000]">
@@ -169,7 +204,7 @@ export function InboxToActionDemo() {
                   rows={8}
                   value={editableReply}
                   onChange={(e) => setEditableReply(e.target.value)}
-                  className="block w-full rounded-xl border border-[#20A4E2]/30 bg-[#FFFFFF] px-4 py-3 text-sm leading-[1.7] text-[#000000] focus:border-[#20A4E2]"
+                  className="block w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-3 text-sm leading-[1.7] text-[#000000] focus:border-[#20A4E2]"
                 />
               </div>
 
@@ -223,8 +258,9 @@ export function InboxToActionDemo() {
 /* 2. Document Q&A with Citations Demo                                        */
 /* -------------------------------------------------------------------------- */
 
-export function DocumentQaDemo() {
+export function DocumentQaDemo({ variant = 'guided' }: WidgetProps) {
   const idPrefix = useId();
+  const styles = getWidgetClasses(variant);
   const [qaQuestion, setQaQuestion] = useState<string>(SAMPLE_QA_QUESTIONS[0]);
   const [qaResult, setQaResult] = useState<PolicyQaResult | null>(null);
   const [qaEmptyNotice, setQaEmptyNotice] = useState<string | null>(null);
@@ -255,22 +291,22 @@ export function DocumentQaDemo() {
   };
 
   return (
-    <div className="rounded-[24px] bg-[#FFFFFF] p-6 sm:p-8">
-      <p className="mb-6 text-sm leading-[1.7] text-[#000000]">
+    <div className={styles.wrapper}>
+      <p className={`mb-6 text-sm leading-[1.7] ${styles.introText}`}>
         <strong className="font-bold">Demo only — sample data:</strong> answers come strictly from
         the fictional policy below, right in your browser. Nothing is stored or sent.
       </p>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        <div className="rounded-2xl bg-[#EAF4FD] p-5 sm:p-6 lg:col-span-6">
-          <h3 className="mb-4 text-base font-bold leading-[1.35] text-[#000000]">
+        <div className="rounded-2xl bg-[#FFFFFF] p-5 text-[#000000] sm:p-6 lg:col-span-6">
+          <h3 className="mb-4 text-base font-bold leading-[1.35] text-[#0B1F3A]">
             {SAMPLE_POLICY_TITLE}
           </h3>
           <ol className="space-y-4 text-sm leading-[1.75] text-[#000000]">
             {SAMPLE_POLICY_SECTIONS.map((section) => (
               <li
                 key={section.number}
-                className="border-b border-[#20A4E2]/20 pb-3.5 last:border-b-0 last:pb-0"
+                className="border-b border-[#EAF4FD] pb-3.5 last:border-b-0 last:pb-0"
               >
                 <p className="font-bold text-[#20A4E2]">
                   Section {section.number} — {section.title}
@@ -285,7 +321,7 @@ export function DocumentQaDemo() {
           <div>
             <label
               htmlFor={`${idPrefix}-qa-input`}
-              className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
             >
               Ask a question about this sample policy
             </label>
@@ -304,11 +340,13 @@ export function DocumentQaDemo() {
                 }
               }}
               placeholder="Ask about remote hours, equipment allowance, travel meals, or expense deadlines..."
-              className="mt-2 block min-h-[46px] w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+              className={`mt-2 block min-h-[46px] w-full rounded-xl px-4 py-2.5 text-base transition-colors ${styles.fieldClass}`}
             />
 
             <div className="mt-3">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#000000]">
+              <p
+                className={`mb-2 text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
+              >
                 Preset sample questions
               </p>
               <div className="flex flex-col gap-2">
@@ -317,7 +355,11 @@ export function DocumentQaDemo() {
                     key={preset}
                     type="button"
                     onClick={() => handleSelectPreset(preset)}
-                    className="min-h-[40px] rounded-xl bg-[#EAF4FD] px-3.5 py-2 text-left text-sm font-normal leading-[1.5] text-[#000000] transition-colors duration-150 hover:bg-[#FFBF23]"
+                    className={`min-h-[40px] rounded-xl px-3.5 py-2 text-left text-sm font-normal leading-[1.5] transition-colors duration-150 ${
+                      styles.isPlayground
+                        ? 'border border-[#20A4E2]/40 bg-[#122B4D] text-[#FFFFFF] hover:bg-[#FFBF23] hover:text-[#000000] focus-visible:outline-[#FFBF23]'
+                        : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#FFBF23]'
+                    }`}
                   >
                     {preset}
                   </button>
@@ -325,7 +367,7 @@ export function DocumentQaDemo() {
               </div>
             </div>
 
-            <p className="mt-3 text-xs leading-[1.6] text-[#000000]">
+            <p className={`mt-3 text-xs leading-[1.6] ${styles.helperText}`}>
               Tip: try asking about something outside this document (such as vacation days or
               parking) to see how it declines to guess.
             </p>
@@ -334,7 +376,7 @@ export function DocumentQaDemo() {
               <button
                 type="button"
                 onClick={() => handleRun()}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.primaryBtn}`}
               >
                 <span>Try it</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -343,7 +385,7 @@ export function DocumentQaDemo() {
               <button
                 type="button"
                 onClick={() => handleSelectPreset(SAMPLE_QA_QUESTIONS[0])}
-                className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-[#FFBF23] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
+                className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.sampleBtn}`}
               >
                 Use sample
               </button>
@@ -351,7 +393,7 @@ export function DocumentQaDemo() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#000000]/25 bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#EAF4FD]"
+                className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.clearBtn}`}
               >
                 <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Clear</span>
@@ -361,8 +403,12 @@ export function DocumentQaDemo() {
 
           <div
             aria-live="polite"
-            aria-label="Document Q&A answer and citations"
-            className="flex flex-1 flex-col justify-between rounded-2xl bg-[#EAF4FD] p-5 sm:p-6"
+            aria-label={
+              styles.isPlayground
+                ? 'Playground Document Q&A answer and citations'
+                : 'Document Q&A answer and citations'
+            }
+            className={`flex flex-1 flex-col justify-between p-5 sm:p-6 ${styles.outputPanel}`}
           >
             {qaEmptyNotice ? (
               <div role="status" className="flex items-start gap-2.5 text-sm font-bold text-[#000000]">
@@ -389,7 +435,7 @@ export function DocumentQaDemo() {
                       {qaResult.citations.map((citation) => (
                         <blockquote
                           key={citation.sectionNumber}
-                          className="rounded-xl bg-[#FFFFFF] p-4 text-sm leading-[1.75] text-[#000000]"
+                          className={`rounded-xl p-4 text-sm leading-[1.75] text-[#000000] ${styles.subCard}`}
                         >
                           <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
                             [Section {citation.sectionNumber}] {citation.sectionTitle}
@@ -426,8 +472,9 @@ export function DocumentQaDemo() {
 /* 3. Meeting-to-Actions Demo                                                 */
 /* -------------------------------------------------------------------------- */
 
-export function MeetingToActionsDemo() {
+export function MeetingToActionsDemo({ variant = 'guided' }: WidgetProps) {
   const idPrefix = useId();
+  const styles = getWidgetClasses(variant);
   const [transcriptInput, setTranscriptInput] = useState(SAMPLE_TRANSCRIPT);
   const [meetingResult, setMeetingResult] = useState<MeetingExtractionResult | null>(null);
   const [meetingEmptyNotice, setMeetingEmptyNotice] = useState<string | null>(null);
@@ -457,8 +504,8 @@ export function MeetingToActionsDemo() {
   };
 
   return (
-    <div className="rounded-[24px] bg-[#FFFFFF] p-6 sm:p-8">
-      <p className="mb-5 text-sm leading-[1.7] text-[#000000]">
+    <div className={styles.wrapper}>
+      <p className={`mb-5 text-sm leading-[1.7] ${styles.introText}`}>
         <strong className="font-bold">Demo only — sample data:</strong> everything runs locally in
         your browser. Nothing is recorded, stored, or sent.
       </p>
@@ -467,7 +514,7 @@ export function MeetingToActionsDemo() {
         <div className="lg:col-span-5">
           <label
             htmlFor={`${idPrefix}-transcript-input`}
-            className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+            className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
           >
             Meeting transcript (editable)
           </label>
@@ -480,14 +527,14 @@ export function MeetingToActionsDemo() {
               if (meetingEmptyNotice) setMeetingEmptyNotice(null);
             }}
             placeholder="Paste speaker lines like 'Maya: I will send the draft by Friday.' or click Use sample transcript..."
-            className="mt-2 block w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-3 text-sm leading-[1.7] text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+            className={`mt-2 block w-full rounded-xl px-4 py-3 text-sm leading-[1.7] transition-colors ${styles.fieldClass}`}
           />
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleRun}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.primaryBtn}`}
             >
               <span>Try it</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -496,7 +543,7 @@ export function MeetingToActionsDemo() {
             <button
               type="button"
               onClick={handleLoadSample}
-              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-[#FFBF23] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
+              className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.sampleBtn}`}
             >
               Use sample transcript
             </button>
@@ -504,7 +551,7 @@ export function MeetingToActionsDemo() {
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#000000]/25 bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#EAF4FD]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.clearBtn}`}
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Clear</span>
@@ -514,8 +561,12 @@ export function MeetingToActionsDemo() {
 
         <div
           aria-live="polite"
-          aria-label="Meeting-to-Actions extracted notes"
-          className="flex flex-col justify-between rounded-2xl bg-[#EAF4FD] p-5 sm:p-6 lg:col-span-7"
+          aria-label={
+            styles.isPlayground
+              ? 'Playground Meeting-to-Actions extracted notes'
+              : 'Meeting-to-Actions extracted notes'
+          }
+          className={`flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 ${styles.outputPanel}`}
         >
           {meetingEmptyNotice ? (
             <div role="status" className="flex items-start gap-2.5 text-sm font-bold text-[#000000]">
@@ -558,7 +609,7 @@ export function MeetingToActionsDemo() {
                     {meetingResult.actionItems.map((item, idx) => (
                       <li
                         key={idx}
-                        className="rounded-xl bg-[#FFFFFF] px-4 py-3 text-sm leading-[1.65] text-[#000000]"
+                        className={`rounded-xl px-4 py-3 text-sm leading-[1.65] text-[#000000] ${styles.subCard}`}
                       >
                         <p className="font-bold">{item.task}</p>
                         <p className="mt-1 text-xs text-[#000000]">
@@ -588,7 +639,7 @@ export function MeetingToActionsDemo() {
                     {meetingResult.openQuestions.map((question, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#000000]"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B1F3A]"
                           aria-hidden="true"
                         />
                         <span>{question}</span>
@@ -628,8 +679,9 @@ export function MeetingToActionsDemo() {
 /* 4. Quote / Report Draft Assistant Demo                                     */
 /* -------------------------------------------------------------------------- */
 
-export function QuoteDraftDemo() {
+export function QuoteDraftDemo({ variant = 'guided' }: WidgetProps) {
   const idPrefix = useId();
+  const styles = getWidgetClasses(variant);
   const [draftInput, setDraftInput] = useState<DraftInput>(SAMPLE_DRAFT_INPUT);
   const [draftResult, setDraftResult] = useState<StructuredDraftOutput | null>(null);
   const [draftEmptyNotice, setDraftEmptyNotice] = useState<string | null>(null);
@@ -690,8 +742,8 @@ export function QuoteDraftDemo() {
   };
 
   return (
-    <div className="rounded-[24px] bg-[#FFFFFF] p-6 sm:p-8">
-      <p className="mb-5 text-sm leading-[1.7] text-[#000000]">
+    <div className={styles.wrapper}>
+      <p className={`mb-5 text-sm leading-[1.7] ${styles.introText}`}>
         <strong className="font-bold">Demo only — sample data:</strong> drafts are built locally in
         your browser and never invent numbers you did not enter. Nothing is stored or sent.
       </p>
@@ -701,7 +753,7 @@ export function QuoteDraftDemo() {
           <div>
             <label
               htmlFor={`${idPrefix}-draft-client`}
-              className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
             >
               Client or project name
             </label>
@@ -711,12 +763,14 @@ export function QuoteDraftDemo() {
               value={draftInput.clientOrProject}
               onChange={(e) => updateField('clientOrProject', e.target.value)}
               placeholder="e.g. Rideau Engineering — Weekly Status Workflow"
-              className="mt-1.5 block min-h-[44px] w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-2.5 text-sm text-[#000000] placeholder:text-[#000000]/50 focus:border-[#20A4E2]"
+              className={`mt-1.5 block min-h-[44px] w-full rounded-xl px-4 py-2.5 text-sm transition-colors ${styles.fieldClass}`}
             />
           </div>
 
           <fieldset>
-            <legend className="block text-xs font-bold uppercase tracking-wider text-[#000000]">
+            <legend
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
+            >
               Draft type
             </legend>
             <div className="mt-1.5 grid grid-cols-2 gap-2.5">
@@ -730,8 +784,12 @@ export function QuoteDraftDemo() {
                     onClick={() => updateField('draftType', kind)}
                     className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-bold transition-colors duration-150 ${
                       active
-                        ? 'bg-[#20A4E2] text-[#FFFFFF]'
-                        : 'border border-[#20A4E2]/30 bg-[#EAF4FD] text-[#000000] hover:bg-[#FFBF23]'
+                        ? styles.isPlayground
+                          ? 'bg-[#FFBF23] text-[#000000] focus-visible:outline-[#FFBF23]'
+                          : 'bg-[#20A4E2] text-[#FFFFFF]'
+                        : styles.isPlayground
+                          ? 'border border-[#20A4E2]/50 bg-[#122B4D] text-[#FFFFFF] hover:bg-[#20A4E2] focus-visible:outline-[#FFBF23]'
+                          : 'border border-[#20A4E2]/30 bg-[#FFFFFF] text-[#000000] hover:bg-[#FFBF23]'
                     }`}
                   >
                     {kind === 'quote' ? 'Quote' : 'Report'}
@@ -744,7 +802,7 @@ export function QuoteDraftDemo() {
           <div>
             <label
               htmlFor={`${idPrefix}-draft-scope`}
-              className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
             >
               Scope or key details (one item per line)
             </label>
@@ -754,14 +812,14 @@ export function QuoteDraftDemo() {
               value={draftInput.scopeDetails}
               onChange={(e) => updateField('scopeDetails', e.target.value)}
               placeholder="List the main deliverables or findings, one per line..."
-              className="mt-1.5 block w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-2.5 text-sm leading-[1.65] text-[#000000] placeholder:text-[#000000]/50 focus:border-[#20A4E2]"
+              className={`mt-1.5 block w-full rounded-xl px-4 py-2.5 text-sm leading-[1.65] transition-colors ${styles.fieldClass}`}
             />
           </div>
 
           <div>
             <label
               htmlFor={`${idPrefix}-draft-timeline`}
-              className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
             >
               Timeline
             </label>
@@ -771,14 +829,14 @@ export function QuoteDraftDemo() {
               value={draftInput.timeline}
               onChange={(e) => updateField('timeline', e.target.value)}
               placeholder="e.g. 4 weeks"
-              className="mt-1.5 block min-h-[44px] w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-2.5 text-sm text-[#000000] placeholder:text-[#000000]/50 focus:border-[#20A4E2]"
+              className={`mt-1.5 block min-h-[44px] w-full rounded-xl px-4 py-2.5 text-sm transition-colors ${styles.fieldClass}`}
             />
           </div>
 
           <div>
             <label
               htmlFor={`${idPrefix}-draft-price`}
-              className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+              className={`block text-xs font-bold uppercase tracking-wider ${styles.labelText}`}
             >
               Price or budget{' '}
               <span className="font-normal normal-case tracking-normal">(optional)</span>
@@ -789,9 +847,9 @@ export function QuoteDraftDemo() {
               value={draftInput.priceBudget}
               onChange={(e) => updateField('priceBudget', e.target.value)}
               placeholder="Leave blank to insert [Confirm price]"
-              className="mt-1.5 block min-h-[44px] w-full rounded-xl border border-[#20A4E2]/30 bg-[#EAF4FD] px-4 py-2.5 text-sm text-[#000000] placeholder:text-[#000000]/50 focus:border-[#20A4E2]"
+              className={`mt-1.5 block min-h-[44px] w-full rounded-xl px-4 py-2.5 text-sm transition-colors ${styles.fieldClass}`}
             />
-            <p className="mt-1 text-xs leading-[1.55] text-[#000000]">
+            <p className={`mt-1 text-xs leading-[1.55] ${styles.helperText}`}>
               Leave blank to insert a clear [Confirm price] placeholder — this demo never invents a
               price.
             </p>
@@ -801,7 +859,7 @@ export function QuoteDraftDemo() {
             <button
               type="button"
               onClick={handleRun}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.primaryBtn}`}
             >
               <span>Try it</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -810,7 +868,7 @@ export function QuoteDraftDemo() {
             <button
               type="button"
               onClick={handleLoadSample}
-              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-[#FFBF23] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
+              className={`inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.sampleBtn}`}
             >
               Use sample
             </button>
@@ -818,7 +876,7 @@ export function QuoteDraftDemo() {
             <button
               type="button"
               onClick={handleClear}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#000000]/25 bg-[#FFFFFF] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#EAF4FD]"
+              className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${styles.clearBtn}`}
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Clear</span>
@@ -828,8 +886,12 @@ export function QuoteDraftDemo() {
 
         <div
           aria-live="polite"
-          aria-label="Generated quote or report draft"
-          className="flex flex-col justify-between rounded-2xl bg-[#EAF4FD] p-5 sm:p-6 lg:col-span-7"
+          aria-label={
+            styles.isPlayground
+              ? 'Playground generated quote or report draft'
+              : 'Generated quote or report draft'
+          }
+          className={`flex flex-col justify-between p-5 sm:p-6 lg:col-span-7 ${styles.outputPanel}`}
         >
           {draftEmptyNotice ? (
             <div role="status" className="flex items-start gap-2.5 text-sm font-bold text-[#000000]">
@@ -838,7 +900,7 @@ export function QuoteDraftDemo() {
             </div>
           ) : draftResult ? (
             <div className="space-y-5 text-sm leading-[1.75] text-[#000000] sm:text-base">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#20A4E2]/20 pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EAF4FD] pb-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
                     Structured draft for review
@@ -851,7 +913,7 @@ export function QuoteDraftDemo() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFFFFF] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#FFBF23]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#EAF4FD] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#FFBF23]"
                 >
                   <ClipboardCopy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{copiedDraft ? 'Copied' : 'Copy draft'}</span>
@@ -878,7 +940,7 @@ export function QuoteDraftDemo() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#FFFFFF] p-4">
+                <div className={`rounded-xl p-4 ${styles.subCard}`}>
                   <h4 className="mb-1 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
                     Timeline
                   </h4>
@@ -887,7 +949,7 @@ export function QuoteDraftDemo() {
 
                 <div
                   className={`rounded-xl p-4 ${
-                    draftResult.priceMissing ? 'bg-[#FFBF23]' : 'bg-[#FFFFFF]'
+                    draftResult.priceMissing ? 'bg-[#FFBF23]' : styles.subCard
                   }`}
                 >
                   <h4
@@ -914,7 +976,7 @@ export function QuoteDraftDemo() {
                 </ol>
               </div>
 
-              <div className="border-t border-[#20A4E2]/20 pt-4 text-sm leading-[1.65]">
+              <div className="border-t border-[#EAF4FD] pt-4 text-sm leading-[1.65]">
                 {draftResult.signOffLines.map((line) => (
                   <p
                     key={line}
@@ -948,15 +1010,21 @@ export function QuoteDraftDemo() {
   );
 }
 
-export function DemoInteractiveWidget({ slug }: { slug: DemoSlug }) {
+export function DemoInteractiveWidget({
+  slug,
+  variant = 'guided',
+}: {
+  slug: DemoSlug;
+  variant?: DemoWidgetVariant;
+}) {
   switch (slug) {
     case 'inbox-to-action':
-      return <InboxToActionDemo />;
+      return <InboxToActionDemo variant={variant} />;
     case 'document-qa':
-      return <DocumentQaDemo />;
+      return <DocumentQaDemo variant={variant} />;
     case 'meeting-to-actions':
-      return <MeetingToActionsDemo />;
+      return <MeetingToActionsDemo variant={variant} />;
     case 'quote-draft':
-      return <QuoteDraftDemo />;
+      return <QuoteDraftDemo variant={variant} />;
   }
 }
