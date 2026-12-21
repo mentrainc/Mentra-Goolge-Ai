@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { PAGE_BANNERS } from '../config/banners';
 import {
@@ -21,6 +20,7 @@ interface PilotPageProps {
   onNavigateHome: () => void;
   onNavigateRoute: (path: string) => void;
   initialPackage?: PackageOptionValue;
+  initialPackageSeq?: number;
 }
 
 const AFTER_INTAKE_STEPS = [
@@ -48,28 +48,14 @@ export function PilotPage({
   onNavigateHome,
   onNavigateRoute,
   initialPackage,
+  initialPackageSeq = 0,
 }: PilotPageProps) {
-  const [selectedPackage, setSelectedPackage] = useState<PackageOptionValue | undefined>(
-    initialPackage
-  );
-
-  useEffect(() => {
-    if (initialPackage) {
-      setSelectedPackage(initialPackage);
-    }
-  }, [initialPackage]);
-
-  const scrollToIntakeForm = () => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const target = document.getElementById('intake-form');
-    if (target) {
-      target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
-    }
+  const handleJumpToIntakeForm = () => {
+    onNavigateRoute('/pilot#intake-form');
   };
 
   const handleSelectPackage = (pkg: McpPackageId) => {
-    setSelectedPackage(pkg);
-    scrollToIntakeForm();
+    onNavigateRoute(`/pilot?package=${pkg}#intake-form`);
   };
 
   return (
@@ -124,10 +110,10 @@ export function PilotPage({
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
-              href="#intake-form"
+              href={sitePath('/pilot#intake-form')}
               onClick={(e) => {
                 e.preventDefault();
-                scrollToIntakeForm();
+                handleJumpToIntakeForm();
               }}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
             >
@@ -174,7 +160,8 @@ export function PilotPage({
           intro="Fill in your API docs URL, auth type, target AI clients, and top 3 use cases. We will review asynchronously and reply with a written scope, timeline, and fixed price."
           submitLabel="Submit intake"
           subject="Mentra Inc — MCP server intake"
-          initialPackage={selectedPackage}
+          initialPackage={initialPackage}
+          initialPackageSeq={initialPackageSeq}
         />
       </div>
 

@@ -56,10 +56,11 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
                 const href = item.routePath
                   ? sitePath(item.routePath)
                   : sitePath(`/#${item.sectionId}`);
+                const [itemPath = '', itemHash = ''] = (item.routePath ?? '').split('#');
                 const isActive =
                   Boolean(item.routePath) &&
-                  !item.routePath?.includes('#') &&
-                  currentPath === item.routePath;
+                  currentPath === itemPath &&
+                  (!itemHash || itemPath === '/pilot');
                 return (
                   <a
                     key={item.routePath ?? item.sectionId}

@@ -44,7 +44,7 @@ export function FaqPage({ onNavigateHome, onNavigateIntake }: FaqPageProps) {
               . If an MCP build is not the right fit yet, we will say so plainly.
             </p>
             <a
-              href={sitePath('/pilot')}
+              href={sitePath('/pilot#intake-form')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateIntake();

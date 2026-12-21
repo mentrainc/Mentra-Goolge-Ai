@@ -41,10 +41,10 @@ export function AboutPage({ onNavigateHome, onNavigateRoute }: AboutPageProps) {
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
-                  href={sitePath('/pilot')}
+                  href={sitePath('/pilot#intake-form')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateRoute('/pilot');
+                    onNavigateRoute('/pilot#intake-form');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >

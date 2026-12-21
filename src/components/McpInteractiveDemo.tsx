@@ -233,12 +233,23 @@ export function McpInteractiveDemo() {
   const [selectedClient, setSelectedClient] = useState<ClientId>('claude');
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [writeDecision, setWriteDecision] = useState<WriteDecision>('pending');
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   const clientMeta = CLIENTS.find((c) => c.id === selectedClient) ?? CLIENTS[0];
   const currentStep = STEPS[stepIndex];
   const effectiveDecision: 'approved' | 'declined' =
     writeDecision === 'declined' ? 'declined' : 'approved';
+
+  const handleClientTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const currentIndex = CLIENTS.findIndex((c) => c.id === selectedClient);
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setSelectedClient(CLIENTS[(currentIndex + 1) % CLIENTS.length].id);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setSelectedClient(CLIENTS[(currentIndex - 1 + CLIENTS.length) % CLIENTS.length].id);
+    }
+  };
 
   const handleStepKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
@@ -264,13 +275,36 @@ export function McpInteractiveDemo() {
   };
 
   const handleCopySnippet = async () => {
-    try {
-      await navigator.clipboard.writeText(MCP_SNIPPET);
-      setCopiedSnippet(true);
-      window.setTimeout(() => setCopiedSnippet(false), 2000);
-    } catch {
-      // Clipboard API unavailable
+    let success = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(MCP_SNIPPET);
+        success = true;
+      } catch {
+        success = false;
+      }
     }
+
+    if (!success) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = MCP_SNIPPET;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        success = false;
+      }
+    }
+
+    setCopyState(success ? 'copied' : 'failed');
+    window.setTimeout(() => setCopyState('idle'), 2500);
   };
 
   const auditLogJson = JSON.stringify(
@@ -298,6 +332,12 @@ export function McpInteractiveDemo() {
       : stepIndex === 4
         ? ` Showing ${effectiveDecision} outcome and audit log.`
         : ''
+  }${
+    copyState === 'copied'
+      ? ' MCP TypeScript snippet copied to clipboard.'
+      : copyState === 'failed'
+        ? ' Clipboard copy unavailable; please select and copy the code snippet manually.'
+        : ''
   }`;
 
   return (
@@ -324,6 +364,7 @@ export function McpInteractiveDemo() {
               <div
                 role="tablist"
                 aria-label="Simulated AI assistant client"
+                onKeyDown={handleClientTabKeyDown}
                 className="inline-flex flex-wrap gap-2"
               >
                 {CLIENTS.map((client) => {
@@ -331,9 +372,11 @@ export function McpInteractiveDemo() {
                   return (
                     <button
                       key={client.id}
+                      id={`mcp-client-tab-${client.id}`}
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      aria-controls="mcp-demo-panel"
                       onClick={() => setSelectedClient(client.id)}
                       className={`min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBF23] ${
                         active
@@ -399,7 +442,12 @@ export function McpInteractiveDemo() {
         </div>
 
         {/* Active Step Canvas */}
-        <div className="p-5 sm:p-8">
+        <div
+          id="mcp-demo-panel"
+          role="tabpanel"
+          aria-labelledby={`mcp-client-tab-${selectedClient}`}
+          className="p-5 sm:p-8"
+        >
           <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[#EAF4FD] pb-5">
             <div className="max-w-3xl">
               <p className="mb-1 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
@@ -901,10 +949,15 @@ export function McpInteractiveDemo() {
                 onClick={handleCopySnippet}
                 className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[#20A4E2]/60 bg-[#122B4D] px-3.5 py-1 text-xs font-bold text-[#EAF4FD] transition-colors hover:border-[#FFBF23] hover:text-[#FFBF23]"
               >
-                {copiedSnippet ? (
+                {copyState === 'copied' ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#FFBF23]" aria-hidden="true" />
                     <span>Copied</span>
+                  </>
+                ) : copyState === 'failed' ? (
+                  <>
+                    <Copy className="h-3.5 w-3.5 text-[#FFBF23]" aria-hidden="true" />
+                    <span>Select &amp; press Ctrl/Cmd+C</span>
                   </>
                 ) : (
                   <>

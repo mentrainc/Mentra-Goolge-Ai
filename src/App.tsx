@@ -8,7 +8,7 @@
  * ============================================================================
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { sitePath, type PackageOptionValue } from './config/site';
@@ -136,23 +136,72 @@ function getInitialPackage(): PackageOptionValue | undefined {
   return parsePackageParam(window.location.search);
 }
 
+interface ScrollRequest {
+  id: string;
+  seq: number;
+}
+
 export default function App() {
+  const seqRef = useRef(1);
   const [pathname, setPathname] = useState<string>(getRoutePathname);
   const [activeHash, setActiveHash] = useState<string>(getRouteHash);
   const [selectedPackage, setSelectedPackage] = useState<PackageOptionValue | undefined>(
     getInitialPackage
   );
+  const [packageSeq, setPackageSeq] = useState<number>(0);
+  const [scrollRequest, setScrollRequest] = useState<ScrollRequest | null>(() => {
+    const initialHash = getRouteHash();
+    return initialHash ? { id: initialHash, seq: 1 } : null;
+  });
   const [activeSection, setActiveSection] = useState<string>('home');
+
+  const scrollToElementId = useCallback((elementId: string) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+
+    if (elementId === 'home') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const target = document.getElementById(elementId);
+    if (!target) return;
+
+    const headerEl = document.querySelector<HTMLElement>('header');
+    const headerOffset = Math.max(88, (headerEl?.getBoundingClientRect().height ?? 72) + 16);
+    const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
+    window.scrollTo({ top: targetTop, behavior });
+  }, []);
 
   // Sync route, query param, and hash state with browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
-      setPathname(getRoutePathname());
-      setActiveHash(getRouteHash());
-      setSelectedPackage(getInitialPackage());
+      const nextPath = getRoutePathname();
+      const nextHash = getRouteHash();
+      const nextPkg = getInitialPackage();
+      setPathname(nextPath);
+      setActiveHash(nextHash);
+      if (nextPkg) {
+        setSelectedPackage(nextPkg);
+        setPackageSeq((prev) => prev + 1);
+      } else {
+        setSelectedPackage(undefined);
+      }
+      if (nextHash) {
+        seqRef.current += 1;
+        setScrollRequest({ id: nextHash, seq: seqRef.current });
+      } else {
+        setScrollRequest(null);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
     const handleHashChange = () => {
-      setActiveHash(getRouteHash());
+      const nextHash = getRouteHash();
+      setActiveHash(nextHash);
+      if (nextHash) {
+        seqRef.current += 1;
+        setScrollRequest({ id: nextHash, seq: seqRef.current });
+      }
     };
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('hashchange', handleHashChange);
@@ -198,6 +247,7 @@ export default function App() {
       }
       setPathname('/demos');
       setActiveHash('');
+      setScrollRequest(null);
     }
   }, [pathname]);
 
@@ -268,63 +318,62 @@ export default function App() {
     }
   }, [pathname]);
 
-  const scrollToElementId = useCallback((elementId: string) => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
+  // Execute hash scroll strictly AFTER React has committed the target page DOM
+  useEffect(() => {
+    if (!scrollRequest) return;
+    let cancelled = false;
+    const raf1 = window.requestAnimationFrame(() => {
+      const raf2 = window.requestAnimationFrame(() => {
+        if (!cancelled) {
+          scrollToElementId(scrollRequest.id);
+        }
+      });
+      return () => window.cancelAnimationFrame(raf2);
+    });
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf1);
+    };
+  }, [pathname, scrollRequest, scrollToElementId]);
 
-    if (elementId === 'home') {
-      window.scrollTo({ top: 0, behavior });
-      return;
+  const handleNavigateRoute = useCallback((nextPath: string) => {
+    const [pathAndQuery, hashFragment = ''] = nextPath.split('#');
+    const [rawPath, queryString = ''] = pathAndQuery.split('?');
+    let normalized = normalizePathname(rawPath);
+    if (normalized.startsWith('/demos/')) {
+      normalized = '/demos';
+    }
+    const queryPart = queryString ? `?${queryString}` : '';
+    const hashPart = hashFragment ? `#${hashFragment}` : '';
+    const nextUrl = sitePath(`${normalized}${queryPart}${hashPart}`);
+
+    if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
     }
 
-    const target = document.getElementById(elementId);
-    if (target) {
-      target.scrollIntoView({ behavior, block: 'start' });
+    const parsedPackage = parsePackageParam(queryString ? `?${queryString}` : '');
+    if (parsedPackage) {
+      setSelectedPackage(parsedPackage);
+      setPackageSeq((prev) => prev + 1);
+    } else if (normalized !== '/pilot' && normalized !== '/contact') {
+      setSelectedPackage(undefined);
+    }
+
+    setPathname(normalized);
+    setActiveHash(hashFragment);
+
+    if (normalized === '/' && !hashFragment) {
+      setActiveSection('home');
+    }
+
+    if (hashFragment) {
+      seqRef.current += 1;
+      setScrollRequest({ id: hashFragment, seq: seqRef.current });
+    } else {
+      setScrollRequest(null);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, []);
-
-  const handleNavigateRoute = useCallback(
-    (nextPath: string) => {
-      const [pathAndQuery, hashFragment = ''] = nextPath.split('#');
-      const [rawPath, queryString = ''] = pathAndQuery.split('?');
-      let normalized = normalizePathname(rawPath);
-      if (normalized.startsWith('/demos/')) {
-        normalized = '/demos';
-      }
-      const queryPart = queryString ? `?${queryString}` : '';
-      const hashPart = hashFragment ? `#${hashFragment}` : '';
-      const nextUrl = sitePath(`${normalized}${queryPart}${hashPart}`);
-
-      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
-        window.history.pushState({}, '', nextUrl);
-      }
-
-      const parsedPackage = parsePackageParam(queryString ? `?${queryString}` : '');
-      if (parsedPackage) {
-        setSelectedPackage(parsedPackage);
-      } else if (normalized !== '/pilot' && normalized !== '/contact') {
-        setSelectedPackage(undefined);
-      }
-
-      setPathname(normalized);
-      setActiveHash(hashFragment);
-
-      if (normalized === '/' && !hashFragment) {
-        setActiveSection('home');
-      }
-
-      if (hashFragment) {
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            scrollToElementId(hashFragment);
-          });
-        });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-    },
-    [scrollToElementId]
-  );
 
   const handleNavigateSection = useCallback(
     (sectionId: string) => {
@@ -334,11 +383,8 @@ export default function App() {
         setPathname('/');
         setActiveHash(sectionId === 'home' ? '' : sectionId);
         setActiveSection(sectionId);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            scrollToElementId(sectionId);
-          });
-        });
+        seqRef.current += 1;
+        setScrollRequest({ id: sectionId, seq: seqRef.current });
         return;
       }
 
@@ -352,15 +398,6 @@ export default function App() {
     },
     [pathname, scrollToElementId]
   );
-
-  // Respect initial or popped hash anchors on any route (e.g. /services#packages or /pilot#intake-form)
-  useEffect(() => {
-    if (activeHash) {
-      window.requestAnimationFrame(() => {
-        scrollToElementId(activeHash);
-      });
-    }
-  }, [pathname, activeHash, scrollToElementId]);
 
   const isHome = pathname === '/';
   const isServices = pathname === '/services';
@@ -383,7 +420,7 @@ export default function App() {
         onNavigateRoute={handleNavigateRoute}
       />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {isHome ? (
           <HomePage
             onNavigateSection={handleNavigateSection}
@@ -407,18 +444,20 @@ export default function App() {
         ) : isFaq ? (
           <FaqPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateIntake={() => handleNavigateRoute('/pilot')}
+            onNavigateIntake={() => handleNavigateRoute('/pilot#intake-form')}
           />
         ) : isContact ? (
           <ContactPage
             onNavigateHome={() => handleNavigateRoute('/')}
             initialPackage={selectedPackage}
+            initialPackageSeq={packageSeq}
           />
         ) : isPilot ? (
           <PilotPage
             onNavigateHome={() => handleNavigateRoute('/')}
             onNavigateRoute={handleNavigateRoute}
             initialPackage={selectedPackage}
+            initialPackageSeq={packageSeq}
           />
         ) : isDemos ? (
           <DemosPage
@@ -435,7 +474,7 @@ export default function App() {
         ) : (
           <NotFoundPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateRoute('/pilot')}
+            onNavigateContact={() => handleNavigateRoute('/pilot#intake-form')}
           />
         )}
       </main>

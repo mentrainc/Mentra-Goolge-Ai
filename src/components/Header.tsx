@@ -55,6 +55,9 @@ export function Header({
     if (item.routePath) {
       const [itemPathWithQuery, itemHash] = item.routePath.split('#');
       const [itemPath] = itemPathWithQuery.split('?');
+      if (itemPath === '/pilot' && currentPath === '/pilot') {
+        return true;
+      }
       if (itemHash) {
         return currentPath === itemPath && activeHash === itemHash;
       }
@@ -234,12 +237,12 @@ export function Header({
         {/* Zone 3: Solid Brand Blue Pill CTA + Mobile Menu Button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={sitePath('/pilot')}
+            href={sitePath('/pilot#intake-form')}
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
               setOpenDesktopMenu(null);
-              onNavigateRoute('/pilot');
+              onNavigateRoute('/pilot#intake-form');
             }}
             className="hidden whitespace-nowrap shrink-0 rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] sm:inline-flex"
           >
@@ -366,11 +369,11 @@ export function Header({
             })}
 
             <a
-              href={sitePath('/pilot')}
+              href={sitePath('/pilot#intake-form')}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
-                onNavigateRoute('/pilot');
+                onNavigateRoute('/pilot#intake-form');
               }}
               className="mt-3 flex min-h-[44px] items-center justify-center rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
             >

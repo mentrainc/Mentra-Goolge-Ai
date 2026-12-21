@@ -72,7 +72,7 @@ export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
     children: [
       { label: 'Packages', routePath: '/services#packages' },
       { label: 'How we work', routePath: '/services#how-we-work' },
-      { label: 'Intake', routePath: '/pilot' },
+      { label: 'Intake', routePath: '/pilot#intake-form' },
     ],
   },
   { label: 'Demo', routePath: '/demos' },
@@ -92,7 +92,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Services', routePath: '/services' },
   { label: 'Packages', routePath: '/services#packages' },
   { label: 'How we work', routePath: '/services#how-we-work' },
-  { label: 'Intake', routePath: '/pilot' },
+  { label: 'Intake', routePath: '/pilot#intake-form' },
   { label: 'Demo', routePath: '/demos' },
   { label: 'Insights', routePath: '/insights' },
   { label: 'Free resources', routePath: '/free-resources' },

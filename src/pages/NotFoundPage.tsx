@@ -52,7 +52,7 @@ export function NotFoundPage({
             </a>
 
             <a
-              href={sitePath('/pilot')}
+              href={sitePath('/pilot#intake-form')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateContact();

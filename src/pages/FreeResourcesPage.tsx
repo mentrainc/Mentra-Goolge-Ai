@@ -296,7 +296,7 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
         ref={gateSectionRef}
         id="download-resources"
         aria-labelledby="download-gate-heading"
-        className="relative overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
+        className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
       >
         <SectionBackdrop variant="on-white-left" />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

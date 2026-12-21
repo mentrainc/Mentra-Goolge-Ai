@@ -64,6 +64,7 @@ interface ContactSectionProps {
   submitLabel?: string;
   subject?: string;
   initialPackage?: PackageOptionValue;
+  initialPackageSeq?: number;
 }
 
 export function ContactSection({
@@ -73,6 +74,7 @@ export function ContactSection({
   submitLabel = 'Submit intake',
   subject = 'Mentra Inc — MCP server intake',
   initialPackage,
+  initialPackageSeq = 0,
 }: ContactSectionProps) {
   const idPrefix = useId();
   const nameId = `${idPrefix}-name`;
@@ -100,7 +102,7 @@ export function ContactSection({
       setValues((prev) => ({ ...prev, packageInterest: initialPackage }));
       setSubmitted(false);
     }
-  }, [initialPackage]);
+  }, [initialPackage, initialPackageSeq]);
 
   const toggleClient = (client: TargetClient) => {
     setValues((prev) => {

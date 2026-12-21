@@ -6,9 +6,14 @@ import { PageBanner } from '../components/PageBanner';
 interface ContactPageProps {
   onNavigateHome: () => void;
   initialPackage?: PackageOptionValue;
+  initialPackageSeq?: number;
 }
 
-export function ContactPage({ onNavigateHome, initialPackage }: ContactPageProps) {
+export function ContactPage({
+  onNavigateHome,
+  initialPackage,
+  initialPackageSeq = 0,
+}: ContactPageProps) {
   return (
     <>
       <PageBanner
@@ -21,7 +26,7 @@ export function ContactPage({ onNavigateHome, initialPackage }: ContactPageProps
         subtitle="Start an async MCP server intake or reach our team directly at hello@mentrainc.ca."
       />
 
-      <ContactSection initialPackage={initialPackage} />
+      <ContactSection initialPackage={initialPackage} initialPackageSeq={initialPackageSeq} />
     </>
   );
 }
