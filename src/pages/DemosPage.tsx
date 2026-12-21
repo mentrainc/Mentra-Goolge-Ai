@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { PAGE_BANNERS } from '../config/banners';
 import { MCP_PACKAGES, SITE_CONFIG, sitePath } from '../config/site';
 import { McpInteractiveDemo } from '../components/McpInteractiveDemo';
@@ -65,22 +65,37 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
       >
         <SectionBackdrop variant="on-white-right" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-4xl">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-              End-to-end protocol walkthrough · Browser-only simulation
-            </p>
-            <h2
-              id="mcp-demo-heading"
-              className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl"
-            >
-              Step through a live-style MCP tool call
-            </h2>
-            <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              Follow one customer request from prompt to audit log for a fictional B2B SaaS
-              helpdesk API (<strong className="font-bold">Northstar Desk</strong>). Everything runs
-              locally in your browser with sample data — no API keys, no backend, nothing sent or
-              stored.
-            </p>
+          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+                End-to-end protocol walkthrough · Browser-only simulation
+              </p>
+              <h2
+                id="mcp-demo-heading"
+                className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl"
+              >
+                Step through a live-style MCP tool call
+              </h2>
+              <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
+                Follow one customer request from prompt to audit log for a fictional B2B SaaS
+                helpdesk API (<strong className="font-bold">Northstar Desk</strong>). Everything runs
+                locally in your browser with sample data — no API keys, no backend, nothing sent or
+                stored.
+              </p>
+            </div>
+
+            <div className="shrink-0">
+              <a
+                href="https://mentra-demos.pages.dev/mcp-server"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open full interactive demo (opens in a new tab)"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3A] sm:w-auto"
+              >
+                <span>Open full interactive demo</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <McpInteractiveDemo />
