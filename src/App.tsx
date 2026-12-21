@@ -12,10 +12,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { sitePath, type PackageOptionValue } from './config/site';
-import { DEMO_BY_SLUG, getDemoSlugFromPath } from './data/demosContent';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { DemoDetailPage } from './pages/DemoDetailPage';
 import { DemosPage } from './pages/DemosPage';
 import { FaqPage } from './pages/FaqPage';
 import { FreeResourcesPage } from './pages/FreeResourcesPage';
@@ -70,9 +68,9 @@ const ROUTE_SEO = {
     canonical: 'https://www.mentrainc.ca/pilot',
   },
   demos: {
-    title: 'AI Workflow Demos | Mentra Inc',
+    title: 'MCP Demo — See a B2B SaaS API Work Inside AI Assistants | Mentra Inc',
     description:
-      'Secondary workflow examples from Mentra Inc showing human-approved AI tools in action: Café Prep & Ordering, Tire Store Service & Quote, Dental Patient Intake, and Property Maintenance Triage.',
+      'Interactive sample-data MCP walkthrough showing how a Mentra-built MCP server exposes a B2B SaaS API inside Claude, ChatGPT, and Cursor with scoped auth, human confirmation, and audit logging.',
     canonical: 'https://www.mentrainc.ca/demos',
   },
   freeResources: {
@@ -191,9 +189,9 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
-  // Redirect any retired or unknown /demos/* sub-route cleanly back to /demos
+  // Cleanly redirect any retired /demos/* sub-route back to /demos
   useEffect(() => {
-    if (pathname.startsWith('/demos/') && !getDemoSlugFromPath(pathname)) {
+    if (pathname.startsWith('/demos/')) {
       const targetUrl = sitePath('/demos');
       if (window.location.pathname !== targetUrl) {
         window.history.replaceState({}, '', targetUrl);
@@ -205,15 +203,8 @@ export default function App() {
 
   // Update document title, meta description, Open Graph, Twitter, and canonical cleanly per view
   useEffect(() => {
-    const demoSlug = getDemoSlugFromPath(pathname);
-    const isUnknownDemoSubpath = pathname.startsWith('/demos/') && !demoSlug;
-    const meta = demoSlug
-      ? {
-          title: DEMO_BY_SLUG[demoSlug].seoTitle,
-          description: DEMO_BY_SLUG[demoSlug].seoDescription,
-          canonical: DEMO_BY_SLUG[demoSlug].canonicalUrl,
-        }
-      : pathname === '/'
+    const meta =
+      pathname === '/'
         ? ROUTE_SEO.home
         : pathname === '/services'
           ? ROUTE_SEO.services
@@ -227,7 +218,7 @@ export default function App() {
                   ? ROUTE_SEO.contact
                   : pathname === '/pilot'
                     ? ROUTE_SEO.pilot
-                    : pathname === '/demos' || isUnknownDemoSubpath
+                    : pathname === '/demos' || pathname.startsWith('/demos/')
                       ? ROUTE_SEO.demos
                       : pathname === '/free-resources'
                         ? ROUTE_SEO.freeResources
@@ -296,7 +287,10 @@ export default function App() {
     (nextPath: string) => {
       const [pathAndQuery, hashFragment = ''] = nextPath.split('#');
       const [rawPath, queryString = ''] = pathAndQuery.split('?');
-      const normalized = normalizePathname(rawPath);
+      let normalized = normalizePathname(rawPath);
+      if (normalized.startsWith('/demos/')) {
+        normalized = '/demos';
+      }
       const queryPart = queryString ? `?${queryString}` : '';
       const hashPart = hashFragment ? `#${hashFragment}` : '';
       const nextUrl = sitePath(`${normalized}${queryPart}${hashPart}`);
@@ -375,15 +369,14 @@ export default function App() {
   const isFaq = pathname === '/faq';
   const isContact = pathname === '/contact';
   const isPilot = pathname === '/pilot';
-  const activeDemoSlug = getDemoSlugFromPath(pathname);
-  const isDemos = pathname === '/demos' || (pathname.startsWith('/demos/') && !activeDemoSlug);
+  const isDemos = pathname === '/demos' || pathname.startsWith('/demos/');
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000]">
       <Header
-        currentPath={pathname}
+        currentPath={isDemos ? '/demos' : pathname}
         activeSection={activeSection}
         activeHash={activeHash}
         onNavigateSection={handleNavigateSection}
@@ -430,17 +423,7 @@ export default function App() {
         ) : isDemos ? (
           <DemosPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateDemo={handleNavigateRoute}
-            onNavigatePilot={() => handleNavigateRoute('/pilot')}
-            onNavigatePackages={() => handleNavigateRoute('/services#packages')}
-          />
-        ) : activeDemoSlug ? (
-          <DemoDetailPage
-            slug={activeDemoSlug}
-            onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateDemos={() => handleNavigateRoute('/demos')}
-            onNavigateDemo={handleNavigateRoute}
-            onNavigatePilot={() => handleNavigateRoute('/pilot')}
+            onNavigateRoute={handleNavigateRoute}
           />
         ) : isFreeResources ? (
           <FreeResourcesPage onNavigateRoute={handleNavigateRoute} />
@@ -458,7 +441,7 @@ export default function App() {
       </main>
 
       <Footer
-        currentPath={pathname}
+        currentPath={isDemos ? '/demos' : pathname}
         onNavigateSection={handleNavigateSection}
         onNavigateRoute={handleNavigateRoute}
       />

@@ -1,5 +1,4 @@
 import { sitePath } from './site';
-import type { DemoSlug } from '../data/demosContent';
 
 export interface BannerAsset {
   readonly src: string;
@@ -29,7 +28,7 @@ export const PAGE_BANNERS = {
     src: sitePath('/assets/banners/banner-demos.webp'),
     width: 1600,
     height: 686,
-    objectPosition: 'object-center',
+    objectPosition: 'object-[82%_45%] sm:object-center',
   },
   freeResources: {
     src: sitePath('/assets/banners/banner-free-resources.webp'),
@@ -74,30 +73,3 @@ export const PAGE_BANNERS = {
     objectPosition: 'object-[80%_45%] sm:object-center',
   },
 } as const satisfies Record<string, BannerAsset>;
-
-export const DEMO_PAGE_BANNERS: Record<DemoSlug, BannerAsset> = {
-  'cafe-prep': {
-    src: sitePath('/assets/banners/banner-cafe-prep.webp'),
-    width: 1600,
-    height: 686,
-    objectPosition: 'object-[76%_25%] sm:object-center',
-  },
-  'tire-store': {
-    src: sitePath('/assets/banners/banner-tire-store.webp'),
-    width: 1600,
-    height: 686,
-    objectPosition: 'object-[72%_25%] sm:object-center',
-  },
-  'dental-intake': {
-    src: sitePath('/assets/banners/banner-dental-intake.webp'),
-    width: 1600,
-    height: 686,
-    objectPosition: 'object-[72%_30%] sm:object-center',
-  },
-  'property-maintenance': {
-    src: sitePath('/assets/banners/banner-property-maintenance.webp'),
-    width: 1600,
-    height: 686,
-    objectPosition: 'object-[74%_35%] sm:object-center',
-  },
-};

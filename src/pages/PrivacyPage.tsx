@@ -103,12 +103,13 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
 
             <div>
               <h2 className="mb-4 text-xl font-black leading-[1.25] text-[#20A4E2]">
-                External links
+                External links &amp; local demo
               </h2>
               <p className="mb-5 last:mb-0 leading-[1.85]">
-                This site links to Mentra Inc&apos;s LinkedIn page and to standalone workflow demo
-                examples. Once you leave this site, the destination site&apos;s own privacy policy
-                applies.
+                The interactive MCP Demo on this site runs entirely in your browser using fictional
+                sample data — no prompts, tool calls, or inputs are transmitted or stored. This site
+                also links to Mentra Inc&apos;s LinkedIn page; once you leave this site,
+                LinkedIn&apos;s own privacy policy applies.
               </p>
             </div>
 

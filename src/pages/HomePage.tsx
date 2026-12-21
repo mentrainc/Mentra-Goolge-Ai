@@ -77,6 +77,18 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
                   <span>See packages</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
+
+                <a
+                  href={sitePath('/demos')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo('/demos');
+                  }}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#20A4E2] bg-[#FFFFFF] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] transition-colors duration-150 hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF]"
+                >
+                  <span>Try the MCP demo</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
               </div>
 
               <p className="mt-6 text-sm font-normal leading-[1.85] text-[#000000]">
