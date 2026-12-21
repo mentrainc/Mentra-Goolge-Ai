@@ -52,14 +52,14 @@ export function NotFoundPage({
             </a>
 
             <a
-              href={sitePath('/contact')}
+              href={sitePath('/pilot')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateContact();
               }}
               className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#FFBF23] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors hover:bg-[#000000] hover:text-[#FFFFFF]"
             >
-              Book a conversation
+              Start intake
             </a>
           </div>
         </div>

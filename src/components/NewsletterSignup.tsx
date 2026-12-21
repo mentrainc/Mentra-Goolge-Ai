@@ -123,9 +123,8 @@ export function NewsletterSignup({
             Practical AI, explained clearly
           </h2>
           <p className="text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-            One practical AI note each week — workflow guardrails, document-review prompts, and
-            human approval habits for bid leaders, partners, and professional-services teams. No
-            spam.
+            One practical AI note each week — tool design, permission guardrails, and verification
+            habits for B2B SaaS product, engineering, and API leaders. No spam.
           </p>
         </div>
 

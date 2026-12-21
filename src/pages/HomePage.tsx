@@ -1,8 +1,7 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
-  BID_DESK_STAGES,
-  PILOT_PREVIEW_HIGHLIGHTS,
   PROBLEM_CARDS,
+  WHAT_WE_BUILD_ITEMS,
   sitePath,
 } from '../config/site';
 import { ContactSection } from '../components/ContactSection';
@@ -11,8 +10,10 @@ import { Reveal } from '../components/Reveal';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 import {
   FaqSection,
-  PrivacyConfidentialitySection,
+  McpPackagesSection,
   QualificationFitSection,
+  SecurityPrivacySection,
+  SevenDayTimelineSection,
 } from '../components/SiteSections';
 
 interface HomePageProps {
@@ -29,28 +30,27 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
 
   return (
     <>
-      {/* 1. HERO — Pure white (#FFFFFF) band, no PageBanner, bid-desk positioning */}
+      {/* 1. HERO — Pure white (#FFFFFF) band, NO PageBanner */}
       <section
         id="home"
         className="relative overflow-hidden bg-[#FFFFFF] text-[#000000]"
       >
         <div className="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 sm:pt-10 sm:pb-16 lg:px-8 lg:pt-12 lg:pb-16">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-            {/* Left Column: Headline, Subhead & Pill CTAs */}
+            {/* Left Column: Headline, Subhead, Pill CTAs & Trust Line */}
             <div className="relative z-10 lg:col-span-6">
               <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-                Private AI Bid Desk · Ottawa Government RFP Teams
+                MCP Servers · B2B SaaS APIs
               </p>
 
-              <h1 className="mb-4 text-3xl font-black leading-[1.2] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.6rem] xl:text-[2.9rem]">
-                Win back senior hours from every RFP response
+              <h1 className="mb-4 text-3xl font-black leading-[1.18] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.55rem] xl:text-[2.85rem]">
+                Your product inside Claude, ChatGPT, and Cursor — in 7 days
               </h1>
 
               <p className="mb-8 max-w-2xl text-base leading-[1.75] text-[#000000] sm:text-[18px]">
-                A private AI bid desk for Ottawa professional-services firms bidding on federal,
-                provincial, and municipal RFPs — handling RFP intake, compliance matrices,
-                amendment tracking, your past-performance library, and first drafts from your own
-                materials, while your seniors keep judgment, pricing, and final approval.
+                Mentra builds production-ready MCP servers for B2B SaaS APIs — scoped tools, your
+                existing auth and permissions, tested in the AI clients your customers use. Fixed
+                price, async delivery, no meetings required.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -62,26 +62,33 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
-                  <span>See if your firm qualifies</span>
+                  <span>Start intake</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
-                  href={sitePath('/services')}
+                  href={sitePath('/services#packages')}
                   onClick={(e) => {
                     e.preventDefault();
-                    goTo('/services');
+                    goTo('/services#packages');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
                 >
-                  <span>How the bid desk works</span>
+                  <span>See packages</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>
 
               <p className="mt-6 text-sm font-normal leading-[1.85] text-[#000000]">
-                Based in Ottawa <span aria-hidden="true" className="mx-1.5">·</span> Serving
-                consulting, IT, engineering &amp; advisory firms bidding on government work
+                Fixed price agreed up front{' '}
+                <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">
+                  ·
+                </span>{' '}
+                Async, written updates{' '}
+                <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">
+                  ·
+                </span>{' '}
+                Your repo, your cloud, your keys
               </p>
             </div>
 
@@ -89,7 +96,7 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
             <div className="flex items-center justify-center lg:col-span-6 lg:justify-end">
               <img
                 src={sitePath('/assets/aistudio/2-flat-editorial-cutout.png')}
-                alt="Two senior professionals reviewing an RFP compliance checklist with a private AI bid assistant"
+                alt="Two product engineers connecting a B2B SaaS API to an AI assistant through an MCP server"
                 width={1274}
                 height={924}
                 className="block h-auto w-full max-w-[580px] object-contain"
@@ -114,12 +121,12 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
                 id="problem-heading"
                 className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
               >
-                Senior hours are disappearing into RFP admin
+                Your customers ask AI to do the work — but your product isn&apos;t there
               </h2>
               <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                Your most experienced principals and delivery leads should spend bid weeks on
-                solution design, pricing, and review — not shredding solicitation PDFs and hunting
-                through old folders.
+                Having a REST or GraphQL API is not enough on its own. Turning an API into safe,
+                dependable AI tools takes deliberate tool design, auth wiring, and testing in real
+                clients.
               </p>
             </div>
           </Reveal>
@@ -142,43 +149,46 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. HOW THE PRIVATE BID DESK WORKS — Full-bleed White (#FFFFFF) band */}
+      {/* 3. WHAT WE BUILD — Full-bleed White (#FFFFFF) band */}
       <section
-        id="services"
-        aria-labelledby="bid-desk-heading"
+        id="what-we-build"
+        aria-labelledby="what-we-build-heading"
         className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
       >
-        <div id="how-we-work" className="scroll-mt-24" aria-hidden="true" />
         <SectionBackdrop variant="on-white-left" />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 max-w-4xl">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+                Production-ready deliverables
+              </p>
               <h2
-                id="bid-desk-heading"
+                id="what-we-build-heading"
                 className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.6rem]"
               >
-                How the private bid desk works
+                What we build for your API
               </h2>
               <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                Five clear stages from solicitation intake to senior sign-off — grounded strictly
-                in your firm&apos;s own materials, with nothing submitted automatically.
+                An MCP server engineered for real customer usage — clean schemas, least-privilege
+                auth, confirmation gates, structured errors, client testing, and full handover in
+                your own repo.
               </p>
             </div>
           </Reveal>
 
-          <ol className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
-            {BID_DESK_STAGES.map((stage, index) => (
-              <Reveal key={stage.number} delayMs={index * 45}>
-                <li className="flex h-full flex-col rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-6 transition-transform duration-200 hover:-translate-y-0.5">
+          <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {WHAT_WE_BUILD_ITEMS.map((item, index) => (
+              <Reveal key={item.number} delayMs={index * 45}>
+                <li className="flex h-full flex-col rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-7 transition-transform duration-200 hover:-translate-y-0.5">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#20A4E2] font-display text-sm font-black tabular-nums text-[#FFFFFF]">
-                    {stage.number}
+                    {item.number}
                   </span>
                   <h3 className="mt-4 mb-3 text-lg font-bold leading-[1.3] tracking-tight text-[#000000]">
-                    {stage.title}
+                    {item.title}
                   </h3>
                   <p className="text-sm leading-[1.75] text-[#000000] sm:text-[15px]">
-                    {stage.description}
+                    {item.description}
                   </p>
                 </li>
               </Reveal>
@@ -187,84 +197,26 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. PILOT PREVIEW — Full-bleed Light Blue (#EAF4FD) band */}
-      <section
-        id="pilot-preview"
-        aria-labelledby="pilot-preview-heading"
-        className="relative scroll-mt-24 overflow-hidden bg-[#EAF4FD] pt-12 pb-16 sm:pt-14 sm:pb-20"
-      >
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-7 sm:p-10 lg:p-12">
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-6">
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
-                    4-week fixed-price pilot
-                  </p>
-                  <h2
-                    id="pilot-preview-heading"
-                    className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl"
-                  >
-                    Start with the Private Bid Desk Pilot
-                  </h2>
-                  <p className="mb-6 text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-                    A 4-week pilot at a fixed price agreed before we start — configured around your
-                    firm&apos;s own RFP workflow and past bid documents, with a closing readout
-                    measuring senior hours and cycle time against your starting baseline.
-                  </p>
-                  <a
-                    href={sitePath('/pilot')}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goTo('/pilot');
-                    }}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
-                  >
-                    <span>Explore the Private Bid Desk Pilot</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                </div>
+      {/* 4. HOW IT WORKS ASYNC IN 7 DAYS — Full-bleed Light Blue (#EAF4FD) band */}
+      <SevenDayTimelineSection bgVariant="tint" />
 
-                <div className="lg:col-span-6">
-                  <div className="rounded-2xl bg-[#FFBF23] p-6 sm:p-7">
-                    <h3 className="mb-4 text-lg font-black leading-[1.3] text-[#000000]">
-                      What the pilot delivers
-                    </h3>
-                    <ul className="space-y-3 text-sm font-bold leading-[1.7] text-[#000000] sm:text-base">
-                      {PILOT_PREVIEW_HIGHLIGHTS.map((item) => (
-                        <li key={item} className="flex items-start gap-3">
-                          <span
-                            className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#000000] text-[#FFFFFF]"
-                            aria-hidden="true"
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      {/* 5. PACKAGES PREVIEW (STARTER / STANDARD / CARE) — Full-bleed White (#FFFFFF) band */}
+      <McpPackagesSection mode="preview" bgVariant="white" onNavigateRoute={onNavigateRoute} />
 
-      {/* 5. PRIVACY & CONFIDENTIALITY STRIP — Deep Navy (#0B1F3A) band */}
-      <PrivacyConfidentialitySection />
+      {/* 6. SECURITY & PRIVACY STRIP — Deep Navy (#0B1F3A) band */}
+      <SecurityPrivacySection />
 
-      {/* 6. QUALIFICATION — Who it is for / Not for */}
+      {/* 7. QUALIFICATION — Good fit / Not a fit */}
       <QualificationFitSection
-        ctaLabel="See if your firm qualifies"
-        ctaHref="/pilot#qualify"
-        onCtaClick={() => goTo('/pilot#qualify')}
+        ctaLabel="Start intake"
+        ctaHref="/pilot"
+        onCtaClick={() => goTo('/pilot')}
       />
 
-      {/* 7. NICHE FAQ — Full-bleed Amber Yellow (#FFBF23) band */}
+      {/* 8. MCP FAQ — Full-bleed Amber Yellow (#FFBF23) band */}
       <FaqSection />
 
-      {/* 8. FINAL QUALIFICATION / CONTACT CTA — Full-bleed White (#FFFFFF) band */}
+      {/* 9. FINAL INTAKE CTA / FORM — Full-bleed White (#FFFFFF) band */}
       <ContactSection />
     </>
   );

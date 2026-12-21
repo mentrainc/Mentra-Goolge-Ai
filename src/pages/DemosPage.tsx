@@ -10,14 +10,14 @@ interface DemosPageProps {
   onNavigateHome: () => void;
   onNavigateDemo: (routePath: string) => void;
   onNavigatePilot: () => void;
-  onNavigateFreeResources: () => void;
+  onNavigatePackages: () => void;
 }
 
 export function DemosPage({
   onNavigateHome,
   onNavigateDemo,
   onNavigatePilot,
-  onNavigateFreeResources,
+  onNavigatePackages,
 }: DemosPageProps) {
   return (
     <>
@@ -173,11 +173,12 @@ export function DemosPage({
               id="demos-cta-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl"
             >
-              Ready to test this on one real workflow?
+              Building a B2B SaaS API? Ship an MCP server in 7 days.
             </h2>
             <p className="mb-8 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-              Start with our 4-week One-Workflow AI Pilot — built around your data rules, tested on
-              real cases, and kept under human approval from day one.
+              These workflow demos are secondary examples of human-approved AI tools. Mentra&apos;s
+              core focus is building production-ready MCP servers for B2B SaaS APIs — tested in
+              Claude, ChatGPT, and Cursor, at a fixed price agreed up front.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -189,25 +190,25 @@ export function DemosPage({
                 }}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
               >
-                <span>Explore the One-Workflow AI Pilot</span>
+                <span>Start MCP intake</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
 
               <a
-                href={sitePath('/free-resources')}
+                href={sitePath('/services#packages')}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigateFreeResources();
+                  onNavigatePackages();
                 }}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
               >
-                <span>See free resources</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>See MCP packages</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
 
             <p className="mt-6 text-base leading-[1.85] text-[#000000]">
-              Have a specific workflow in mind? Email us directly at{' '}
+              Have a SaaS API you want inside Claude, ChatGPT, or Cursor? Email us directly at{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-bold text-[#20A4E2] underline decoration-2 underline-offset-4 transition-colors hover:text-[#000000] hover:decoration-[#000000]"

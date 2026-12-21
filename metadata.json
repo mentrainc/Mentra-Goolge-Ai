@@ -1,6 +1,6 @@
 {
   "name": "Mentra Inc",
-  "description": "Private AI bid desks for Ottawa professional-services firms bidding on government RFPs",
+  "description": "Production-ready MCP servers for B2B SaaS APIs — tested in Claude, ChatGPT, and Cursor. Fixed price, async delivery.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

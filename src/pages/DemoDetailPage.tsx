@@ -618,16 +618,18 @@ export function DemoDetailPage({
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
-              Next step · 4-week fixed-price pilot
+              Mentra MCP Servers · Fixed-price &amp; async
             </p>
             <h2
               id="demo-detail-cta-heading"
               className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-4xl"
             >
-              {demo.pilotCtaHeading}
+              Building a B2B SaaS API? Put your product inside Claude, ChatGPT, and Cursor.
             </h2>
             <p className="mb-8 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[17px]">
-              {demo.pilotCtaBody}
+              This walkthrough is a secondary workflow example. Mentra builds production-ready MCP
+              servers for B2B SaaS APIs with your existing auth, scoped permissions, confirmation
+              guardrails, and full handover in your own repo.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -639,7 +641,7 @@ export function DemoDetailPage({
                 }}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#FFFFFF] focus-visible:outline-[#FFBF23]"
               >
-                <span>Explore the One-Workflow AI Pilot</span>
+                <span>Start MCP intake</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
 
@@ -657,7 +659,7 @@ export function DemoDetailPage({
             </div>
 
             <p className="mt-6 text-base leading-[1.85] text-[#EAF4FD]">
-              Want to talk through your own workflow? Email us at{' '}
+              Want to scope an MCP server for your API? Email us at{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-bold text-[#FFBF23] underline decoration-[#FFBF23] decoration-2 underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:decoration-[#FFFFFF] focus-visible:outline-[#FFBF23]"

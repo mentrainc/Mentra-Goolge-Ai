@@ -4,14 +4,14 @@
  * ============================================================================
  * Remaining launch configuration (code/meta only — never visible in UI)
  * ============================================================================
- * 1. [ANALYTICS] -> index.html (<head> placeholder comment; no cookie banner active)
+ * 1. [ANALYTICS] -> index.html (<head> GA4 G-WWMLWKJ1EY; no cookie banner active)
  * ============================================================================
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { sitePath } from './config/site';
+import { sitePath, type PackageOptionValue } from './config/site';
 import { DEMO_BY_SLUG, getDemoSlugFromPath } from './data/demosContent';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -28,80 +28,82 @@ import { ServicesPage } from './pages/ServicesPage';
 
 const ROUTE_SEO = {
   home: {
-    title: 'Mentra Inc — Private AI Bid Desk for Ottawa Government RFP Teams',
+    title: 'Mentra Inc — MCP Servers for B2B SaaS APIs',
     description:
-      'Mentra Inc builds private AI bid desks for Ottawa professional-services firms bidding on federal, provincial, and municipal RFPs — handling compliance matrices, amendments, past performance, and grounded first drafts with senior approval.',
+      'Mentra Inc builds production-ready MCP servers for B2B SaaS APIs — scoped tools, your existing auth and permissions, tested in Claude, ChatGPT, and Cursor. Fixed price, async delivery.',
     canonical: 'https://www.mentrainc.ca/',
   },
   services: {
-    title: 'Private AI Bid Desk Services | Mentra Inc',
+    title: 'MCP Server Packages & Services | Mentra Inc',
     description:
-      'RFP qualification and compliance matrices, past-performance evidence libraries, grounded proposal drafting support, and private bid-process guardrails for Ottawa professional-services firms.',
+      'Starter (7-day sprint), Standard, and Care MCP server packages for B2B SaaS APIs — fixed price confirmed in writing after intake, fully async delivery, your repo and cloud.',
     canonical: 'https://www.mentrainc.ca/services',
   },
   insights: {
     title: 'Insights | Mentra Inc',
     description:
-      'Practical AI notes on workflow guardrails, document-review prompts, and adoption for bid leaders, partners, and professional-services teams from Mentra Inc in Ottawa.',
+      'Practical notes on AI tool design, guardrails, product adoption, and verification habits for B2B SaaS product and API leaders from Mentra Inc.',
     canonical: 'https://www.mentrainc.ca/insights',
   },
   about: {
     title: 'About | Mentra Inc',
     description:
-      'About Mentra Inc in Ottawa, Canada — founded in 2023 to help professional-services firms win back senior hours on government RFP responses with private AI bid desks.',
+      'About Mentra Inc — founded in 2023 in Ottawa, Canada, building production-ready MCP servers for B2B SaaS APIs with fixed-price async delivery.',
     canonical: 'https://www.mentrainc.ca/about',
   },
   faq: {
-    title: 'FAQ | Mentra Inc',
+    title: 'MCP Server FAQ | Mentra Inc',
     description:
-      'Frequently asked questions about Mentra Inc’s Private Bid Desk Pilot — required firm materials, confidential bid handling, human approval, win guarantees, bilingual EN/FR RFPs, and post-pilot options.',
+      'Frequently asked questions about Mentra Inc’s MCP server builds — supported AI clients, auth and permissions, 7-day timeline, fixed pricing, code ownership, destructive actions, and Care plans.',
     canonical: 'https://www.mentrainc.ca/faq',
   },
   contact: {
-    title: 'Contact | Mentra Inc',
+    title: 'Contact & Intake | Mentra Inc',
     description:
-      'Request a qualification call with Mentra Inc in Ottawa for your firm’s government RFP workflow — reach us via our qualification form or hello@mentrainc.ca.',
+      'Start an async MCP server intake or message Mentra Inc at hello@mentrainc.ca — share your API docs URL, auth type, target AI clients, and top use cases for a written fixed-price scope.',
     canonical: 'https://www.mentrainc.ca/contact',
   },
   pilot: {
-    title: 'Private Bid Desk Pilot | Mentra Inc',
+    title: 'MCP Server Intake | Mentra Inc',
     description:
-      'A 4-week, fixed-price Private Bid Desk Pilot for Ottawa professional-services firms bidding on government RFPs — compliance matrix, amendment tracking, past-performance library, grounded first drafts, and senior approval.',
+      'Start your 7-day Starter MCP server sprint or scope a Standard build or Care plan — fixed price confirmed in writing after intake, fully async delivery, no meetings required.',
     canonical: 'https://www.mentrainc.ca/pilot',
   },
   demos: {
-    title: 'AI Demos | Mentra Inc',
+    title: 'AI Workflow Demos | Mentra Inc',
     description:
-      'Explore four industry AI workflow demos from Mentra Inc: Café Prep & Ordering, Tire Store Service & Quote, Dental Patient Intake, and Property Maintenance Triage. Sample data only — outputs are drafts for human review.',
+      'Secondary workflow examples from Mentra Inc showing human-approved AI tools in action: Café Prep & Ordering, Tire Store Service & Quote, Dental Patient Intake, and Property Maintenance Triage.',
     canonical: 'https://www.mentrainc.ca/demos',
   },
   freeResources: {
     title: 'Free AI Resources | Mentra Inc',
     description:
-      'Download free practical AI checklists and guides from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, and AI Guardrails One-Pager.',
+      'Download practical AI checklists and guardrails from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, and AI Guardrails One-Pager.',
     canonical: 'https://www.mentrainc.ca/free-resources',
   },
   privacy: {
     title: 'Privacy — Mentra Inc',
     description:
-      'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle qualification inquiries, private bid desk engagement materials, and external links.',
+      'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle MCP intake submissions, credentials, least-privilege tokens, client-owned repos, and analytics.',
     canonical: 'https://www.mentrainc.ca/privacy',
   },
   notFound: {
     title: 'Page not found — Mentra Inc',
     description:
-      'The page you requested could not be found on the Mentra Inc website. Return home or contact Mentra Inc in Ottawa.',
+      'The page you requested could not be found on the Mentra Inc website. Return home or start an MCP server intake.',
     canonical: 'https://www.mentrainc.ca/',
   },
 } as const;
 
 const HOME_SECTION_IDS = [
-  'services',
-  'how-we-work',
-  'insights',
-  'about',
+  'problem',
+  'what-we-build',
+  'how-it-works',
+  'packages',
+  'security',
+  'qualification',
   'faq',
-  'contact',
+  'intake-form',
 ] as const;
 
 function normalizePathname(rawPath: string): string {
@@ -123,16 +125,33 @@ function getRouteHash(): string {
   return window.location.hash ? window.location.hash.slice(1) : '';
 }
 
+function parsePackageParam(searchString: string): PackageOptionValue | undefined {
+  const params = new URLSearchParams(searchString);
+  const pkg = params.get('package');
+  if (pkg === 'starter' || pkg === 'standard' || pkg === 'care' || pkg === 'unsure') {
+    return pkg;
+  }
+  return undefined;
+}
+
+function getInitialPackage(): PackageOptionValue | undefined {
+  return parsePackageParam(window.location.search);
+}
+
 export default function App() {
   const [pathname, setPathname] = useState<string>(getRoutePathname);
   const [activeHash, setActiveHash] = useState<string>(getRouteHash);
+  const [selectedPackage, setSelectedPackage] = useState<PackageOptionValue | undefined>(
+    getInitialPackage
+  );
   const [activeSection, setActiveSection] = useState<string>('home');
 
-  // Sync route and hash state with browser back/forward navigation
+  // Sync route, query param, and hash state with browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
       setPathname(getRoutePathname());
       setActiveHash(getRouteHash());
+      setSelectedPackage(getInitialPackage());
     };
     const handleHashChange = () => {
       setActiveHash(getRouteHash());
@@ -275,12 +294,22 @@ export default function App() {
 
   const handleNavigateRoute = useCallback(
     (nextPath: string) => {
-      const [rawPath, hashFragment = ''] = nextPath.split('#');
+      const [pathAndQuery, hashFragment = ''] = nextPath.split('#');
+      const [rawPath, queryString = ''] = pathAndQuery.split('?');
       const normalized = normalizePathname(rawPath);
-      const nextUrl = sitePath(hashFragment ? `${normalized}#${hashFragment}` : normalized);
+      const queryPart = queryString ? `?${queryString}` : '';
+      const hashPart = hashFragment ? `#${hashFragment}` : '';
+      const nextUrl = sitePath(`${normalized}${queryPart}${hashPart}`);
 
-      if (window.location.pathname + window.location.hash !== nextUrl) {
+      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
         window.history.pushState({}, '', nextUrl);
+      }
+
+      const parsedPackage = parsePackageParam(queryString ? `?${queryString}` : '');
+      if (parsedPackage) {
+        setSelectedPackage(parsedPackage);
+      } else if (normalized !== '/pilot' && normalized !== '/contact') {
+        setSelectedPackage(undefined);
       }
 
       setPathname(normalized);
@@ -330,7 +359,7 @@ export default function App() {
     [pathname, scrollToElementId]
   );
 
-  // Respect initial or popped hash anchors on any route (e.g. /#services or /services#how-we-work)
+  // Respect initial or popped hash anchors on any route (e.g. /services#packages or /pilot#intake-form)
   useEffect(() => {
     if (activeHash) {
       window.requestAnimationFrame(() => {
@@ -385,22 +414,25 @@ export default function App() {
         ) : isFaq ? (
           <FaqPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateRoute('/contact')}
+            onNavigateIntake={() => handleNavigateRoute('/pilot')}
           />
         ) : isContact ? (
-          <ContactPage onNavigateHome={() => handleNavigateRoute('/')} />
+          <ContactPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            initialPackage={selectedPackage}
+          />
         ) : isPilot ? (
           <PilotPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateRoute('/contact')}
-            onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
+            onNavigateRoute={handleNavigateRoute}
+            initialPackage={selectedPackage}
           />
         ) : isDemos ? (
           <DemosPage
             onNavigateHome={() => handleNavigateRoute('/')}
             onNavigateDemo={handleNavigateRoute}
             onNavigatePilot={() => handleNavigateRoute('/pilot')}
-            onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
+            onNavigatePackages={() => handleNavigateRoute('/services#packages')}
           />
         ) : activeDemoSlug ? (
           <DemoDetailPage
@@ -420,7 +452,7 @@ export default function App() {
         ) : (
           <NotFoundPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateRoute('/contact')}
+            onNavigateContact={() => handleNavigateRoute('/pilot')}
           />
         )}
       </main>

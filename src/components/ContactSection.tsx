@@ -1,33 +1,59 @@
-import { useId, useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
-import { SITE_CONFIG, WEB3FORMS_ACCESS_KEY } from '../config/site';
+import { useEffect, useId, useState, type FormEvent } from 'react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  ShieldAlert,
+} from 'lucide-react';
+import {
+  PACKAGE_SELECT_OPTIONS,
+  SITE_CONFIG,
+  WEB3FORMS_ACCESS_KEY,
+  type PackageOptionValue,
+} from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
+
+const TARGET_CLIENTS = ['Claude', 'ChatGPT', 'Cursor'] as const;
+type TargetClient = (typeof TARGET_CLIENTS)[number];
+
+const AUTH_OPTIONS = ['OAuth', 'API keys', 'Both / Other'] as const;
+const SANDBOX_OPTIONS = ['Yes, ready', 'Can provision', 'Not yet'] as const;
 
 interface FormValues {
   name: string;
   email: string;
-  firmName: string;
-  firmType: string;
-  rfpVolume: string;
-  upcomingDeadline: string;
-  currentProcess: string;
+  company: string;
+  packageInterest: PackageOptionValue;
+  apiDocsUrl: string;
+  authType: string;
+  targetClients: TargetClient[];
+  useCases: string;
+  sandboxAvailability: string;
+  timeline: string;
 }
 
 interface FormErrors {
   name?: string;
   email?: string;
-  currentProcess?: string;
+  useCases?: string;
 }
 
-const INITIAL_VALUES: FormValues = {
-  name: '',
-  email: '',
-  firmName: '',
-  firmType: '',
-  rfpVolume: '',
-  upcomingDeadline: '',
-  currentProcess: '',
-};
+function createInitialValues(initialPackage?: PackageOptionValue): FormValues {
+  return {
+    name: '',
+    email: '',
+    company: '',
+    packageInterest: initialPackage ?? 'starter',
+    apiDocsUrl: '',
+    authType: 'OAuth',
+    targetClients: ['Claude', 'ChatGPT', 'Cursor'],
+    useCases: '',
+    sandboxAvailability: 'Yes, ready',
+    timeline: '',
+  };
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -37,33 +63,56 @@ interface ContactSectionProps {
   intro?: string;
   submitLabel?: string;
   subject?: string;
+  initialPackage?: PackageOptionValue;
 }
 
 export function ContactSection({
-  id = 'contact',
-  heading = 'See if the Private Bid Desk Pilot fits your firm',
-  intro = 'Tell us about your firm, your upcoming government RFPs, and where senior hours go today. We will review your workflow plainly, agree on scope and fixed terms before starting, or tell you honestly if our pilot is not the right fit.',
-  submitLabel = 'Request a qualification call',
-  subject = 'Mentra Inc Private Bid Desk qualification enquiry',
+  id = 'intake-form',
+  heading = 'Start your MCP server intake',
+  intro = 'Share your API docs URL, auth method, target AI clients, and top customer use cases. We reply in writing with a concrete tool scope, timeline, and fixed price before work starts — no meetings required.',
+  submitLabel = 'Submit intake',
+  subject = 'Mentra Inc — MCP server intake',
+  initialPackage,
 }: ContactSectionProps) {
   const idPrefix = useId();
   const nameId = `${idPrefix}-name`;
   const nameErrorId = `${idPrefix}-name-error`;
   const emailId = `${idPrefix}-email`;
   const emailErrorId = `${idPrefix}-email-error`;
-  const firmNameId = `${idPrefix}-firm-name`;
-  const firmTypeId = `${idPrefix}-firm-type`;
-  const rfpVolumeId = `${idPrefix}-rfp-volume`;
-  const deadlineId = `${idPrefix}-deadline`;
-  const processId = `${idPrefix}-process`;
-  const processErrorId = `${idPrefix}-process-error`;
+  const companyId = `${idPrefix}-company`;
+  const packageId = `${idPrefix}-package`;
+  const apiDocsId = `${idPrefix}-api-docs`;
+  const authTypeId = `${idPrefix}-auth-type`;
+  const useCasesId = `${idPrefix}-use-cases`;
+  const useCasesErrorId = `${idPrefix}-use-cases-error`;
+  const sandboxId = `${idPrefix}-sandbox`;
+  const timelineId = `${idPrefix}-timeline`;
 
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+  const [values, setValues] = useState<FormValues>(() => createInitialValues(initialPackage));
   const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialPackage) {
+      setValues((prev) => ({ ...prev, packageInterest: initialPackage }));
+      setSubmitted(false);
+    }
+  }, [initialPackage]);
+
+  const toggleClient = (client: TargetClient) => {
+    setValues((prev) => {
+      const exists = prev.targetClients.includes(client);
+      return {
+        ...prev,
+        targetClients: exists
+          ? prev.targetClients.filter((item) => item !== client)
+          : [...prev.targetClients, client],
+      };
+    });
+  };
 
   const validate = (data: FormValues): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -75,9 +124,9 @@ export function ContactSection({
     } else if (!EMAIL_PATTERN.test(data.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!data.currentProcess.trim()) {
-      nextErrors.currentProcess =
-        'Tell us briefly about your current proposal process or upcoming RFP.';
+    if (!data.useCases.trim()) {
+      nextErrors.useCases =
+        'Please describe the top 1–3 customer use cases or tools you want exposed.';
     }
     return nextErrors;
   };
@@ -102,13 +151,23 @@ export function ContactSection({
     const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
     try {
-      const details: string[] = [];
-      if (values.firmType.trim()) details.push(`Firm type: ${values.firmType.trim()}`);
-      if (values.rfpVolume.trim()) details.push(`RFP volume: ${values.rfpVolume.trim()}`);
-      if (values.upcomingDeadline.trim()) {
-        details.push(`Upcoming RFP / deadline: ${values.upcomingDeadline.trim()}`);
+      const packageLabel =
+        PACKAGE_SELECT_OPTIONS.find((opt) => opt.value === values.packageInterest)?.label ??
+        values.packageInterest;
+
+      const details: string[] = [
+        `Package interest: ${packageLabel}`,
+        `Auth type: ${values.authType}`,
+        `Target AI clients: ${values.targetClients.length > 0 ? values.targetClients.join(', ') : 'Not specified'}`,
+        `Sandbox / test account: ${values.sandboxAvailability}`,
+      ];
+      if (values.apiDocsUrl.trim()) {
+        details.push(`API docs URL: ${values.apiDocsUrl.trim()}`);
       }
-      details.push(`Current proposal process: ${values.currentProcess.trim()}`);
+      if (values.timeline.trim()) {
+        details.push(`Timeline: ${values.timeline.trim()}`);
+      }
+      details.push(`Top use cases / tools wanted:\n${values.useCases.trim()}`);
 
       const formData = new FormData();
       formData.append('access_key', WEB3FORMS_ACCESS_KEY);
@@ -116,7 +175,7 @@ export function ContactSection({
       formData.append('from_name', 'Mentra Inc website');
       formData.append('name', values.name.trim());
       formData.append('email', values.email.trim());
-      formData.append('company', values.firmName.trim());
+      formData.append('company', values.company.trim());
       formData.append('message', details.join('\n'));
       formData.append('botcheck', botcheck ? 'true' : '');
 
@@ -153,7 +212,7 @@ export function ContactSection({
       }
 
       setSubmitted(true);
-      setValues(INITIAL_VALUES);
+      setValues(createInitialValues(initialPackage));
       setBotcheck(false);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
@@ -164,7 +223,7 @@ export function ContactSection({
         const apiMessage =
           error instanceof Error && error.message ? error.message : 'Network error';
         setSubmitError(
-          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or email`
+          `We couldn't send your intake right now (Error: ${apiMessage}). Please try again or email`
         );
       }
     } finally {
@@ -181,16 +240,42 @@ export function ContactSection({
       <SectionBackdrop variant="on-white-right" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Intro & Direct Details */}
+          {/* Left Column: Intro, Security Notice & Direct Details */}
           <div className="lg:col-span-5">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+              Async intake · Fixed price in writing
+            </p>
             <h2 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.35rem]">
               {heading}
             </h2>
-            <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
+            <p className="mb-6 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
               {intro}
             </p>
 
-            <dl className="space-y-4 border-t border-[#20A4E2] pt-8 text-base leading-[1.85]">
+            {/* Explicit no-secrets warning */}
+            <div
+              role="note"
+              aria-label="Credential security warning"
+              className="mb-8 rounded-2xl border-2 border-[#FFBF23] bg-[#0B1F3A] p-5 text-[#FFFFFF]"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldAlert
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#FFBF23]"
+                  aria-hidden="true"
+                />
+                <div className="text-sm leading-[1.65]">
+                  <p className="mb-1 font-bold text-[#FFBF23]">
+                    Never paste API keys, passwords, tokens, or secrets
+                  </p>
+                  <p className="text-[#EAF4FD]">
+                    Share public or overview API docs URLs only. Least-privilege sandbox credentials
+                    are exchanged securely only after written scope is agreed.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <dl className="space-y-4 border-t border-[#20A4E2] pt-7 text-base leading-[1.85]">
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Email</dt>
                 <Mail className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -207,7 +292,9 @@ export function ContactSection({
               <div className="flex items-start gap-3">
                 <dt className="sr-only">Location</dt>
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                <dd className="text-[#000000]">{SITE_CONFIG.locationFull}</dd>
+                <dd className="text-[#000000]">
+                  {SITE_CONFIG.locationFull} · Async delivery worldwide
+                </dd>
               </div>
 
               <div className="pt-2">
@@ -224,7 +311,7 @@ export function ContactSection({
             </dl>
           </div>
 
-          {/* Right Column: Qualification / Contact Form */}
+          {/* Right Column: MCP Intake Form */}
           <div id="contact-form" className="scroll-mt-24 lg:col-span-7">
             <div className="rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-6 sm:p-8">
               {submitted ? (
@@ -240,18 +327,19 @@ export function ContactSection({
                     />
                     <div>
                       <h3 className="mb-3 text-xl font-bold leading-[1.25] text-[#000000]">
-                        Qualification note received — thank you
+                        Intake received — thank you
                       </h3>
                       <p className="mb-5 text-base leading-[1.85] text-[#000000]">
-                        Thank you — your details have been sent. We will review your firm&apos;s
-                        bid workflow and reply by email.
+                        We have your API and use-case notes. We will review them asynchronously and
+                        reply by email with a written tool scope, timeline, and fixed price — or
+                        let you know plainly if it is not the right fit.
                       </p>
                       <button
                         type="button"
                         onClick={() => setSubmitted(false)}
                         className="mt-2 inline-flex min-h-[44px] items-center rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
                       >
-                        Send another note
+                        Send another intake
                       </button>
                     </div>
                   </div>
@@ -326,7 +414,7 @@ export function ContactSection({
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? emailErrorId : undefined}
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="you@yourfirm.ca"
+                        placeholder="you@yourproduct.com"
                       />
                       {errors.email && (
                         <p
@@ -343,125 +431,223 @@ export function ContactSection({
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor={firmNameId}
+                        htmlFor={companyId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
-                        Firm name <span className="font-normal normal-case tracking-normal">(optional)</span>
+                        Company / product{' '}
+                        <span className="font-normal normal-case tracking-normal">(optional)</span>
                       </label>
                       <input
-                        id={firmNameId}
+                        id={companyId}
                         name="company"
                         type="text"
                         autoComplete="organization"
-                        value={values.firmName}
+                        value={values.company}
                         onChange={(e) =>
-                          setValues((prev) => ({ ...prev, firmName: e.target.value }))
+                          setValues((prev) => ({ ...prev, company: e.target.value }))
                         }
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="Your firm"
+                        placeholder="Your SaaS company or product"
                       />
                     </div>
 
                     <div>
                       <label
-                        htmlFor={firmTypeId}
+                        htmlFor={packageId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
-                        Firm type <span className="font-normal normal-case tracking-normal">(optional)</span>
+                        Package interest
                       </label>
-                      <input
-                        id={firmTypeId}
-                        name="firm_type"
-                        type="text"
-                        value={values.firmType}
+                      <select
+                        id={packageId}
+                        name="package_interest"
+                        value={values.packageInterest}
                         onChange={(e) =>
-                          setValues((prev) => ({ ...prev, firmType: e.target.value }))
+                          setValues((prev) => ({
+                            ...prev,
+                            packageInterest: e.target.value as PackageOptionValue,
+                          }))
                         }
-                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="e.g., Consulting, IT, Engineering, Advisory"
-                      />
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] transition-colors focus:border-[#20A4E2]"
+                      >
+                        {PACKAGE_SELECT_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor={rfpVolumeId}
+                        htmlFor={apiDocsId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
-                        Government RFP volume{' '}
+                        API docs URL{' '}
                         <span className="font-normal normal-case tracking-normal">(optional)</span>
                       </label>
                       <input
-                        id={rfpVolumeId}
-                        name="rfp_volume"
-                        type="text"
-                        value={values.rfpVolume}
+                        id={apiDocsId}
+                        name="api_docs_url"
+                        type="url"
+                        value={values.apiDocsUrl}
                         onChange={(e) =>
-                          setValues((prev) => ({ ...prev, rfpVolume: e.target.value }))
+                          setValues((prev) => ({ ...prev, apiDocsUrl: e.target.value }))
                         }
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="e.g., 1–2 RFPs/month (federal, provincial, municipal)"
+                        placeholder="https://docs.yourproduct.com/api"
                       />
                     </div>
 
                     <div>
                       <label
-                        htmlFor={deadlineId}
+                        htmlFor={authTypeId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
-                        Upcoming RFP deadline{' '}
+                        Auth type
+                      </label>
+                      <select
+                        id={authTypeId}
+                        name="auth_type"
+                        value={values.authType}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, authType: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] transition-colors focus:border-[#20A4E2]"
+                      >
+                        {AUTH_OPTIONS.map((auth) => (
+                          <option key={auth} value={auth}>
+                            {auth}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Target AI clients checkboxes */}
+                  <fieldset>
+                    <legend className="block text-xs font-bold uppercase tracking-wider text-[#000000]">
+                      Target AI clients
+                    </legend>
+                    <div className="mt-2.5 flex flex-wrap gap-3">
+                      {TARGET_CLIENTS.map((client) => {
+                        const checked = values.targetClients.includes(client);
+                        const clientCheckboxId = `${idPrefix}-client-${client.toLowerCase()}`;
+                        return (
+                          <label
+                            key={client}
+                            htmlFor={clientCheckboxId}
+                            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2 text-sm font-bold transition-colors ${
+                              checked
+                                ? 'border-[#20A4E2] bg-[#EAF4FD] text-[#000000]'
+                                : 'border-[#EAF4FD] bg-[#FFFFFF] text-[#000000]/80 hover:border-[#20A4E2]'
+                            }`}
+                          >
+                            <input
+                              id={clientCheckboxId}
+                              type="checkbox"
+                              name="target_clients"
+                              value={client}
+                              checked={checked}
+                              onChange={() => toggleClient(client)}
+                              className="h-4 w-4 cursor-pointer accent-[#20A4E2]"
+                            />
+                            <span>{client}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor={sandboxId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Sandbox / test account
+                      </label>
+                      <select
+                        id={sandboxId}
+                        name="sandbox_availability"
+                        value={values.sandboxAvailability}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, sandboxAvailability: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] transition-colors focus:border-[#20A4E2]"
+                      >
+                        {SANDBOX_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor={timelineId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Target timeline{' '}
                         <span className="font-normal normal-case tracking-normal">(optional)</span>
                       </label>
                       <input
-                        id={deadlineId}
-                        name="upcoming_deadline"
+                        id={timelineId}
+                        name="timeline"
                         type="text"
-                        value={values.upcomingDeadline}
+                        value={values.timeline}
                         onChange={(e) =>
-                          setValues((prev) => ({ ...prev, upcomingDeadline: e.target.value }))
+                          setValues((prev) => ({ ...prev, timeline: e.target.value }))
                         }
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="e.g., Next 30–60 days or ongoing"
+                        placeholder="e.g., This month, Q2, or exploring"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label
-                      htmlFor={processId}
+                      htmlFor={useCasesId}
                       className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                     >
-                      Current proposal process &amp; where senior hours go{' '}
+                      Top 3 use cases / tools wanted{' '}
                       <span className="font-normal normal-case tracking-normal">(required)</span>
                     </label>
                     <textarea
-                      id={processId}
+                      id={useCasesId}
                       name="message"
                       rows={4}
                       required
-                      value={values.currentProcess}
+                      value={values.useCases}
                       onChange={(e) => {
-                        setValues((prev) => ({ ...prev, currentProcess: e.target.value }));
-                        if (errors.currentProcess) {
-                          setErrors((prev) => ({ ...prev, currentProcess: undefined }));
+                        setValues((prev) => ({ ...prev, useCases: e.target.value }));
+                        if (errors.useCases) {
+                          setErrors((prev) => ({ ...prev, useCases: undefined }));
                         }
                       }}
-                      aria-invalid={Boolean(errors.currentProcess)}
-                      aria-describedby={errors.currentProcess ? processErrorId : undefined}
+                      aria-invalid={Boolean(errors.useCases)}
+                      aria-describedby={errors.useCases ? useCasesErrorId : undefined}
                       className="mt-2 block w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-3 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                      placeholder="Briefly describe how your team handles RFP intake, compliance matrices, past performance, and first drafts today..."
+                      placeholder="1) Look up account / project status&#10;2) Create or update a ticket with confirmation&#10;3) Export summary report (do not include API keys or secrets)"
                     />
-                    {errors.currentProcess && (
+                    {errors.useCases && (
                       <p
-                        id={processErrorId}
+                        id={useCasesErrorId}
                         className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-[#000000]"
                       >
                         <AlertCircle className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                        <span>{errors.currentProcess}</span>
+                        <span>{errors.useCases}</span>
                       </p>
                     )}
                   </div>
+
+                  <p className="text-xs font-bold leading-[1.6] text-[#0B1F3A]">
+                    Reminder: do not include API keys, passwords, tokens, or secrets anywhere in
+                    this form.
+                  </p>
 
                   {submitError && (
                     <div

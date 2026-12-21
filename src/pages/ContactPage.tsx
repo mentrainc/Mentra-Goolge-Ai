@@ -1,13 +1,14 @@
 import { PAGE_BANNERS } from '../config/banners';
-import { sitePath } from '../config/site';
+import { sitePath, type PackageOptionValue } from '../config/site';
 import { ContactSection } from '../components/ContactSection';
 import { PageBanner } from '../components/PageBanner';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
+  initialPackage?: PackageOptionValue;
 }
 
-export function ContactPage({ onNavigateHome }: ContactPageProps) {
+export function ContactPage({ onNavigateHome, initialPackage }: ContactPageProps) {
   return (
     <>
       <PageBanner
@@ -17,10 +18,10 @@ export function ContactPage({ onNavigateHome }: ContactPageProps) {
           { label: 'Contact' },
         ]}
         title="Contact"
-        subtitle="Tell us about your firm, upcoming government RFP deadlines, and where senior hours go today."
+        subtitle="Start an async MCP server intake or reach our team directly at hello@mentrainc.ca."
       />
 
-      <ContactSection />
+      <ContactSection initialPackage={initialPackage} />
     </>
   );
 }

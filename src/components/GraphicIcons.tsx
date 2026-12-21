@@ -14,7 +14,7 @@ export function ProblemFacetMotif({ kind }: { kind: ProblemIconKey }) {
     <span aria-hidden="true" className="inline-flex h-12 w-12 shrink-0 items-center justify-center">
       {kind === 'task' && (
         <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11">
-          {/* Stacked RFP compliance layers with an amber friction block */}
+          {/* Stacked API & MCP protocol layers */}
           <polygon points="7,34 22,27 37,34 22,40" fill="#000000" />
           <polygon points="7,24 22,17 37,24 22,31" fill="#20A4E2" />
           <polygon points="7,14 22,7 37,14 22,21" fill="#FFBF23" />
@@ -24,7 +24,7 @@ export function ProblemFacetMotif({ kind }: { kind: ProblemIconKey }) {
 
       {kind === 'feeling' && (
         <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11">
-          {/* Scattered folders & fragmented past-performance pieces */}
+          {/* Scattered endpoints & fragmented schemas */}
           <polygon points="8,10 20,7 16,20" fill="#20A4E2" />
           <polygon points="26,6 38,14 25,21" fill="#000000" />
           <polygon points="6,27 18,24 14,38" fill="#000000" />

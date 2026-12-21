@@ -6,10 +6,10 @@ import { FaqSection } from '../components/SiteSections';
 
 interface FaqPageProps {
   onNavigateHome: () => void;
-  onNavigateContact: () => void;
+  onNavigateIntake: () => void;
 }
 
-export function FaqPage({ onNavigateHome, onNavigateContact }: FaqPageProps) {
+export function FaqPage({ onNavigateHome, onNavigateIntake }: FaqPageProps) {
   return (
     <>
       <PageBanner
@@ -19,7 +19,7 @@ export function FaqPage({ onNavigateHome, onNavigateContact }: FaqPageProps) {
           { label: 'FAQ' },
         ]}
         title="FAQ"
-        subtitle="Answers about the Private Bid Desk Pilot, confidential bid handling, human approval, and bilingual RFPs."
+        subtitle="Answers about MCP servers, supported AI clients, auth and permissions, the 7-day timeline, fixed pricing, code ownership, and Care."
       />
 
       <FaqSection standalone />
@@ -31,27 +31,27 @@ export function FaqPage({ onNavigateHome, onNavigateContact }: FaqPageProps) {
               id="faq-cta-heading"
               className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-3xl"
             >
-              Have a question about your firm&apos;s RFP process?
+              Have a question about your SaaS API or auth setup?
             </h2>
             <p className="mb-6 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-              Tell us about your upcoming government bids or email{' '}
+              Send your API docs URL through our async intake or email{' '}
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-bold text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
               >
                 {SITE_CONFIG.contactEmail}
               </a>
-              . If our pilot is not the right fit, we will say so plainly.
+              . If an MCP build is not the right fit yet, we will say so plainly.
             </p>
             <a
-              href={sitePath('/contact')}
+              href={sitePath('/pilot')}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigateContact();
+                onNavigateIntake();
               }}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
             >
-              <span>Request a qualification call</span>
+              <span>Start intake</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>

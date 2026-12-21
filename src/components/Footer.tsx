@@ -39,7 +39,7 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
               {SITE_CONFIG.tagline}
             </p>
             <p className="text-sm leading-[1.85] text-[#000000]">
-              {SITE_CONFIG.locationFull}
+              {SITE_CONFIG.locationFull} · Async delivery for remote teams
             </p>
           </div>
 
@@ -110,6 +110,13 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Nominative trademark non-affiliation disclaimer */}
+        <div className="mt-10 border-t border-[#EAF4FD] pt-6">
+          <p className="text-xs leading-[1.7] text-[#000000]/75">
+            {SITE_CONFIG.trademarkDisclaimer}
+          </p>
         </div>
       </div>
 

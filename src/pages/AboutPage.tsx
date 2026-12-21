@@ -32,11 +32,11 @@ export function AboutPage({ onNavigateHome, onNavigateRoute }: AboutPageProps) {
                 id="about-cta-heading"
                 className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-3xl"
               >
-                Built for firms that win on senior expertise — not RFP admin
+                Ship a production MCP server without pulling your core team off roadmap work
               </h2>
               <p className="mb-7 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-                Review our 4-week Private Bid Desk Pilot or tell us about your firm&apos;s
-                upcoming federal, provincial, or municipal RFP workload.
+                Compare our Starter, Standard, and Care packages or start an async intake to get a
+                written tool scope and fixed price before work begins.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -48,19 +48,19 @@ export function AboutPage({ onNavigateHome, onNavigateRoute }: AboutPageProps) {
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
-                  <span>See if your firm qualifies</span>
+                  <span>Start intake</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
-                  href={sitePath('/services')}
+                  href={sitePath('/services#packages')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateRoute('/services');
+                    onNavigateRoute('/services#packages');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
                 >
-                  <span>Explore bid desk services</span>
+                  <span>See packages</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>

@@ -206,7 +206,7 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
         ]}
         eyebrow="Practical checklists & guides"
         title="Free AI resources"
-        subtitle="Practical checklists and guardrails for proposal leaders and professional-services teams. Enter your email to download."
+        subtitle="Practical AI workflow checklists and guardrails for B2B SaaS product and API teams. Enter your email to download."
       />
 
       {/* 2. THREE RESOURCE CARDS — Full-bleed Amber Yellow (#FFBF23) band, flat white cards */}
@@ -224,8 +224,8 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
               What&apos;s included
             </h2>
             <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              Three concise PDFs you can put to work with your proposal and delivery team right
-              away.
+              Three concise PDFs you can share with your product, engineering, and operations teams
+              right away.
             </p>
           </div>
 

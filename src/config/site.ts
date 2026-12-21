@@ -1,8 +1,8 @@
 /**
  * Mentra Inc — Site Configuration & Content Data
  *
- * Positioning: Private AI bid desk for Ottawa professional-services firms
- * bidding on federal, provincial, and municipal government RFPs.
+ * Positioning: Production-ready MCP (Model Context Protocol) servers for
+ * B2B SaaS APIs — fixed price agreed before work starts, fully async delivery.
  */
 
 export function sitePath(path: string): string {
@@ -12,17 +12,20 @@ export function sitePath(path: string): string {
 
 export const WEB3FORMS_ACCESS_KEY = '6951fce6-d6af-4d5f-8028-c5f14a295fc3';
 
+export type McpPackageId = 'starter' | 'standard' | 'care';
+export type PackageOptionValue = McpPackageId | 'unsure';
+
 export const SITE_CONFIG = {
   companyName: 'Mentra Inc',
   tagline:
-    'Private AI bid desks for Ottawa professional-services firms bidding on government RFPs',
+    'Production-ready MCP servers for B2B SaaS APIs — tested in Claude, ChatGPT, and Cursor. Fixed price, async delivery.',
   locationShort: 'Ottawa, Canada',
   locationFull: 'Ottawa, Ontario, Canada',
   foundedYear: '2023',
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
   contactEmail: 'hello@mentrainc.ca',
 
-  // Delivers contact & qualification form submissions via Web3Forms JSON API
+  // Delivers intake & contact form submissions via Web3Forms JSON API
   WEB3FORMS_ACCESS_KEY,
   formEndpoint: 'https://api.web3forms.com/submit',
 
@@ -32,19 +35,22 @@ export const SITE_CONFIG = {
 
   copyrightYear: '2026',
 
+  trademarkDisclaimer:
+    'Claude, ChatGPT, and Cursor are trademarks of their respective owners. Mentra Inc is not affiliated with or endorsed by Anthropic, OpenAI, or Cursor.',
+
   aboutGuideLine:
-    'An Ottawa firm helping professional-services teams win back senior hours on government bids.',
+    'We design and build production-ready MCP servers for B2B SaaS APIs — based in Ottawa, working async with remote product teams.',
 
   aboutCopy:
-    'Mentra Inc builds private AI bid desks for consulting, IT, engineering, and advisory firms that respond to federal, provincial, and municipal RFPs. We organize your past proposals, CVs, and project sheets into a private workspace that handles intake, compliance matrices, amendment tracking, and grounded first drafts — so senior staff keep their focus on strategy, pricing, and final approval. Based in Ottawa, Canada. Founded 2023.',
+    'Mentra Inc designs and builds production-ready Model Context Protocol (MCP) servers for B2B SaaS companies with an existing REST or GraphQL API. We map your product’s real customer jobs into scoped, well-described MCP tools, wire in your existing OAuth or API-key permissions, add confirmation flows for destructive actions, and test in Claude, ChatGPT, and Cursor — delivered async in your own repo and cloud at a fixed price agreed before work starts. Based in Ottawa, Canada. Founded 2023.',
 
   specialties: [
-    'Private AI Bid Desks',
-    'Government RFP Workflows',
-    'Compliance & Amendment Tracking',
-    'Past-Performance Libraries',
-    'AI Agents & Software Development',
-    'AI Guardrails & Reliability',
+    'MCP Server Engineering',
+    'B2B SaaS API Integration',
+    'OAuth & Scoped Tool Permissions',
+    'AI Client Testing (Claude, ChatGPT, Cursor)',
+    'Structured Errors & Audit Logging',
+    'Async Fixed-Price Delivery',
   ] as readonly string[],
 } as const;
 
@@ -64,9 +70,9 @@ export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
     label: 'Services',
     routePath: '/services',
     children: [
+      { label: 'Packages', routePath: '/services#packages' },
       { label: 'How we work', routePath: '/services#how-we-work' },
-      { label: 'Pilot', routePath: '/pilot' },
-      { label: 'Demos', routePath: '/demos' },
+      { label: 'Intake', routePath: '/pilot' },
     ],
   },
   { label: 'Free resources', routePath: '/free-resources' },
@@ -84,11 +90,12 @@ export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', routePath: '/' },
   { label: 'Services', routePath: '/services' },
+  { label: 'Packages', routePath: '/services#packages' },
   { label: 'How we work', routePath: '/services#how-we-work' },
-  { label: 'Pilot', routePath: '/pilot' },
-  { label: 'Demos', routePath: '/demos' },
+  { label: 'Intake', routePath: '/pilot' },
   { label: 'Insights', routePath: '/insights' },
   { label: 'Free resources', routePath: '/free-resources' },
+  { label: 'Demos', routePath: '/demos' },
   { label: 'About', routePath: '/about' },
   { label: 'FAQ', routePath: '/faq' },
   { label: 'Contact', routePath: '/contact' },
@@ -110,7 +117,7 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'workflow-audit-checklist',
     title: 'AI Workflow Audit Checklist',
     description:
-      'Audit where senior hours go across a recurring workflow before you invest in another AI licence.',
+      'Audit which repetitive customer and internal workflows are worth exposing to AI tools before writing code or buying licences.',
     filename: 'mentra-ai-workflow-audit-checklist.pdf',
     href: sitePath('/assets/resources/mentra-ai-workflow-audit-checklist.pdf'),
     icon: 'checklist',
@@ -119,7 +126,7 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'practical-ai-prompts',
     title: '25 Practical AI Prompts for Work',
     description:
-      'Tested prompts for document review, summaries, planning, and quality checks across professional-services teams.',
+      'Practical prompt patterns for structured review, summaries, planning, and quality checks across product and operations teams.',
     filename: 'mentra-25-practical-ai-prompts.pdf',
     href: sitePath('/assets/resources/mentra-25-practical-ai-prompts.pdf'),
     icon: 'prompts',
@@ -128,7 +135,7 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'ai-guardrails-one-pager',
     title: 'AI Guardrails One-Pager',
     description:
-      'A plain-language starting point for human approvals, confidentiality red lines, and using AI safely with client and bid material.',
+      'A concise reference for least-privilege access, human confirmation on risky actions, and safe AI adoption across SaaS and business teams.',
     filename: 'mentra-ai-guardrails-one-pager.pdf',
     href: sitePath('/assets/resources/mentra-ai-guardrails-one-pager.pdf'),
     icon: 'guardrails',
@@ -145,105 +152,252 @@ export interface ProblemCard {
 
 export const PROBLEM_CARDS: readonly ProblemCard[] = [
   {
-    title: 'RFP intake & compliance overhead',
+    title: 'Your customers are already working inside AI clients',
     description:
-      'Every federal, provincial, or municipal solicitation starts with hours of shredding mandatory criteria into a compliance matrix, checking rated requirements, and tracking amendments and Q&A updates by hand.',
+      'Users ask Claude, ChatGPT, and Cursor to look up records, update statuses, and finish tasks across their stack. Without an MCP server, your product is invisible where that work happens.',
     icon: 'task',
   },
   {
-    title: 'Past-performance hunting & blank drafts',
+    title: 'A raw REST or GraphQL API is not agent-ready',
     description:
-      'Partners and senior delivery leads lose evenings searching shared drives for past proposals, CVs, and project sheets — then rebuilding first drafts from scratch under tight bid deadlines.',
+      'Auto-wrapping every endpoint dumps noisy schemas and brittle errors onto an AI model. Agents need purpose-built tools, crisp parameter descriptions, bounded outputs, and clear recovery paths.',
     icon: 'feeling',
   },
   {
-    title: 'Consumer AI is not built for confidential bids',
+    title: 'Permissions and destructive actions cannot be an afterthought',
     description:
-      'Pasting sensitive client history, pricing context, or proprietary methodology into public chat tools creates confidentiality and accuracy risks that no serious bid team can accept.',
+      'Exposing customer data and write actions safely requires reusing your existing auth and permission scopes, adding explicit human confirmation for risky changes, and logging every tool call.',
     icon: 'principle',
   },
 ];
 
-export interface BidDeskStage {
+export interface BuildDeliverable {
   number: string;
   title: string;
   description: string;
 }
 
-export const BID_DESK_STAGES: readonly BidDeskStage[] = [
+export const WHAT_WE_BUILD_ITEMS: readonly BuildDeliverable[] = [
   {
     number: '01',
-    title: 'RFP intake & go/no-go qualification',
+    title: 'Task-shaped MCP tools, resources & prompts',
     description:
-      'Extract scope, mandatory criteria, evaluation weights, and key dates so leadership decides early whether a solicitation is worth pursuing.',
+      'Clean tool schemas and descriptions mapped to the real jobs your customers want to complete — not a bloated 1:1 dump of every internal API endpoint.',
   },
   {
     number: '02',
-    title: 'Compliance matrix & amendment tracking',
+    title: 'Your existing auth & least-privilege scopes',
     description:
-      'Build a structured requirement-by-requirement matrix directly from the RFP and track every solicitation amendment, Q&A update, and deadline alert.',
+      'OAuth or scoped API-key authentication wired directly to your existing authorization model so users only access what their account already permits.',
   },
   {
     number: '03',
-    title: 'Evidence & past-performance library',
+    title: 'Human confirmation for write & destructive actions',
     description:
-      'Organize your firm’s own past proposals, CVs, and project sheets in a private library so matching evidence is retrieved with clear source pointers.',
+      'Read tools stay fast while state-changing or destructive operations require explicit review and confirmation before executing against live data.',
   },
   {
     number: '04',
-    title: 'First-draft sections from your materials',
+    title: 'Structured errors, logging & observability',
     description:
-      'Draft structured proposal responses grounded strictly in firm-provided documents — flagging every evidence gap rather than inventing credentials.',
+      'Model-readable error messages, input validation, rate-limit handling, and audit logging so both AI clients and your engineering team can trace every call.',
   },
   {
     number: '05',
-    title: 'Senior review & final approval',
+    title: 'Tested across Claude, ChatGPT & Cursor',
     description:
-      'Built-in review checklists keep partners and delivery leads in charge of judgment, pricing, and sign-off. Nothing is ever submitted automatically.',
+      'End-to-end verification against your sandbox in the AI clients your customers actually use, checking tool selection, edge cases, and failure recovery.',
+  },
+  {
+    number: '06',
+    title: 'Docs & clean handover in your own repo',
+    description:
+      'Production code pushed to your repository with deployment configuration, setup README, customer connection guide, and written async handover notes.',
   },
 ];
 
-export const PRIVACY_GUARDRAILS: readonly { title: string; description: string }[] = [
+export interface TimelineStep {
+  dayLabel: string;
+  title: string;
+  description: string;
+}
+
+export const SEVEN_DAY_TIMELINE: readonly TimelineStep[] = [
   {
-    title: 'Private firm workspace',
+    dayLabel: 'Day 0',
+    title: 'Intake & fixed-price scope',
     description:
-      'A dedicated workspace for your bid documents, CVs, and past proposals — separated from other firms.',
+      'Review your API docs, auth model, target AI clients, and top customer use cases. You receive a written tool list, acceptance criteria, and fixed price before work starts.',
   },
   {
-    title: 'Never trains public models',
+    dayLabel: 'Days 1–2',
+    title: 'Tool design & auth wiring',
     description:
-      'Firm materials are used strictly for your workspace and are never used to train public AI models.',
+      'Design the MCP tool schemas, descriptions, permission scopes, and confirmation boundaries, then wire up OAuth or API-key authentication against your sandbox.',
   },
   {
-    title: 'Least-privilege access',
+    dayLabel: 'Days 3–5',
+    title: 'Build & sandbox testing',
     description:
-      'Clear rules on which source folders are connected and who inside your firm can view or approve drafts.',
+      'Implement the MCP server, structured error handling, validation, and audit logging, and run automated and manual tests against your sandbox API with written daily updates.',
   },
   {
-    title: 'Retention & deletion agreed up front',
+    dayLabel: 'Day 6',
+    title: 'Client testing in Claude, ChatGPT & Cursor',
     description:
-      'Written data handling, retention, and deletion terms are agreed before work starts, with a mutual NDA available on request.',
+      'Verify real user prompts across your target AI clients, tune tool descriptions for reliable selection, and confirm guardrails on write or destructive actions.',
   },
   {
-    title: 'Human approval before anything leaves',
+    dayLabel: 'Day 7',
+    title: 'Deployment, docs & async handover',
     description:
-      'Senior reviewers inspect sources, verify compliance, set pricing, and approve every submission.',
+      'Deliver the finished codebase in your repository, deploy to your environment or client-owned endpoint, and hand over setup docs and customer connection guides.',
+  },
+];
+
+export const TIMELINE_CLOCK_NOTE =
+  'The 7-day Starter clock begins once intake, sandbox access, and written scope are agreed. Larger Standard builds receive their own fixed timeline in writing before work starts.';
+
+export interface McpPackage {
+  id: McpPackageId;
+  name: string;
+  badge: string;
+  timeline: string;
+  summary: string;
+  whoItsFor: string;
+  included: readonly string[];
+  notIncluded: readonly string[];
+  pricingNote: string;
+  ctaLabel: string;
+  featured?: boolean;
+}
+
+export const MCP_PACKAGES: readonly McpPackage[] = [
+  {
+    id: 'starter',
+    name: 'Starter',
+    badge: '7-day MCP sprint',
+    timeline: '7 days (starts once intake, sandbox access & scope are agreed)',
+    summary:
+      'Get your product working inside Claude, ChatGPT, and Cursor quickly with a clean, production-ready MCP server covering your highest-value customer actions.',
+    whoItsFor:
+      'B2B SaaS teams with a documented REST or GraphQL API and sandbox account who want a focused, production MCP server shipped fast.',
+    included: [
+      'One product / API surface with a focused set of core tools (read + safe write actions)',
+      'Your existing OAuth or API-key auth and permission scopes wired in',
+      'Human confirmation guardrails on state-changing or destructive actions',
+      'Structured errors, input validation, and call logging',
+      'End-to-end testing in Claude, ChatGPT, and Cursor against your sandbox',
+      'Deployed to your environment or a hosted endpoint you own, with README, setup docs, and async handover',
+    ],
+    notIncluded: [
+      'Rebuilding or redesigning your underlying SaaS product or core API',
+      'Unconfirmed destructive actions without explicit human review',
+      'Standing meetings — delivered async with crisp written updates',
+    ],
+    pricingNote: 'Fixed price confirmed in writing after intake, before work starts.',
+    ctaLabel: 'Start Starter intake',
+    featured: true,
+  },
+  {
+    id: 'standard',
+    name: 'Standard',
+    badge: 'Broader MCP build',
+    timeline: 'Fixed timeline agreed in writing at intake',
+    summary:
+      'A multi-workflow MCP server for products with richer domain models, granular permission tiers, staging and production environments, and team enablement.',
+    whoItsFor:
+      'B2B SaaS teams exposing multiple product workflows, resources, and prompt templates with tighter governance and multi-environment deployment.',
+    included: [
+      'Broader set of MCP tools, resources, and prompts across multiple workflows',
+      'Finer permission scopes, tenant isolation checks, and confirmation flows',
+      'Richer error recovery, structured audit logging, and observability hooks',
+      'Staging and production deployment setup in your cloud or client-owned endpoint',
+      'Tested across Claude, ChatGPT, and Cursor with scenario test checklists',
+      'Async team enablement docs, architecture notes, and customer onboarding guide',
+    ],
+    notIncluded: [
+      'Building a net-new backend API from scratch where no API exists yet',
+      'Ongoing post-launch maintenance (covered under the Care plan)',
+      'Standing status calls — all progress tracked in written async updates',
+    ],
+    pricingNote: 'Fixed price confirmed in writing after intake, before work starts.',
+    ctaLabel: 'Scope a Standard build',
+  },
+  {
+    id: 'care',
+    name: 'Care',
+    badge: 'Ongoing MCP care plan',
+    timeline: 'Monthly ongoing support after launch (terms agreed in writing)',
+    summary:
+      'Keep your MCP server reliable after launch as Claude, ChatGPT, Cursor, the MCP specification, and your own SaaS API evolve.',
+    whoItsFor:
+      'B2B SaaS teams running an MCP server in production who want dependable async maintenance without pulling core product engineers off roadmap work.',
+    included: [
+      'Client-compatibility updates as Claude, ChatGPT, Cursor, and the MCP spec evolve',
+      'New tools and schema updates as your product API grows',
+      'Periodic monitoring and error/tool-call log review',
+      'Priority async support for bug fixes and protocol regressions',
+      'Monthly written report covering changes, compatibility checks, and recommendations',
+    ],
+    notIncluded: [
+      'Full SaaS application feature development outside the MCP layer',
+      '24/7 pager / on-call SRE coverage unless separately agreed in writing',
+      'Mandatory recurring calls — handled asynchronously with written reports',
+    ],
+    pricingNote: 'Fixed monthly price confirmed in writing before work starts.',
+    ctaLabel: 'Request Care plan',
+  },
+];
+
+export const PACKAGE_SELECT_OPTIONS: readonly { value: PackageOptionValue; label: string }[] = [
+  { value: 'starter', label: 'Starter — 7-day MCP sprint' },
+  { value: 'standard', label: 'Standard — broader MCP build' },
+  { value: 'care', label: 'Care — ongoing MCP care plan' },
+  { value: 'unsure', label: 'Not sure yet — help me scope' },
+];
+
+export const SECURITY_PRIVACY_ITEMS: readonly { title: string; description: string }[] = [
+  {
+    title: 'Least-privilege tokens',
+    description:
+      'Scoped sandbox tokens during build and user-level permissions in production — never broad admin keys.',
+  },
+  {
+    title: 'Secrets never in code or forms',
+    description:
+      'Credentials live strictly in your secret manager or environment variables, never committed to git or pasted into web forms.',
+  },
+  {
+    title: 'Your repo, your cloud, your keys',
+    description:
+      'You own the source repository, deployment environment, and accounts. No black-box lock-in.',
+  },
+  {
+    title: 'Audit logging & confirmations',
+    description:
+      'Every tool invocation can be logged cleanly, with explicit confirmation gates before destructive actions run.',
+  },
+  {
+    title: 'Revoke access anytime & no model training',
+    description:
+      'Revoke Mentra’s sandbox or repo access immediately at handover. Your data and API schemas are never used to train models.',
   },
 ];
 
 export const QUALIFICATION_FIT = {
   goodFit: [
-    'Ottawa-area professional-services firm (consulting, IT, engineering, or advisory)',
-    'Bids on federal, provincial, or municipal RFPs regularly — or has an upcoming RFP',
-    'Has past proposals, CVs, and project sheets to draw from',
-    'Can name a senior reviewer to guide requirements and approve outputs',
-    'Wants senior hours back from RFP intake, compliance, and first-draft work',
+    'B2B SaaS company with a documented REST or GraphQL API and working auth (OAuth or API keys)',
+    'Can provide a sandbox or test account with realistic sample data for development and client testing',
+    'Has 3–5 clear customer jobs users already want to run inside Claude, ChatGPT, or Cursor',
+    'Prefers a fixed written scope and crisp async written updates over standing meetings',
+    'Wants to own the resulting MCP codebase, cloud deployment, and credentials',
   ],
   notFit: [
-    'Does not bid on government RFPs',
-    'Wants fully automated bid submission without senior human review',
-    'Has no past proposals or firm materials to ground first drafts',
-    'Needs a guaranteed RFP win or pricing/legal sign-off from software',
+    'No existing API yet, or core API endpoints are still undocumented and unbuilt',
+    'Consumer app with no API or no clear external workflow for AI clients',
+    'Looking for a full SaaS product build rather than an MCP layer over your API',
+    'Requires on-site staff augmentation or daily live status meetings',
   ],
 } as const;
 
@@ -257,28 +411,28 @@ export interface ServiceItem {
 
 export const SERVICE_ITEMS: readonly ServiceItem[] = [
   {
-    title: 'RFP qualification & compliance',
+    title: 'MCP tool architecture & schema design',
     description:
-      'Structured RFP intake, go/no-go qualification briefs, requirement-by-requirement compliance matrices, and ongoing amendment and Q&A tracking with deadline alerts.',
+      'Translate your product’s real user jobs into clean, composable MCP tools, resources, and prompts — with clear descriptions and bounded outputs that AI models call reliably.',
     icon: 'compass',
   },
   {
-    title: 'Evidence & past-performance library',
+    title: 'Auth, permissions & confirmation guardrails',
     description:
-      'Your firm’s own past proposals, CVs, and project sheets organized into a private, searchable bid library so matching past performance surfaces with clear source references.',
+      'Reuse your existing OAuth or scoped API-key authorization so every call respects user and tenant boundaries, with explicit confirmation flows before destructive actions.',
+    icon: 'shield',
+  },
+  {
+    title: 'Production build & multi-client testing',
+    description:
+      'Implement input validation, structured errors, rate-limit handling, and logging, then verify real prompts across Claude, ChatGPT, and Cursor against your sandbox.',
     icon: 'workflow',
   },
   {
-    title: 'Proposal drafting support',
+    title: 'Client-owned deployment, docs & ongoing care',
     description:
-      'First-draft proposal sections grounded strictly in firm-provided materials, with sources cited and missing requirements flagged as gaps — never fabricated.',
+      'Deliver code directly into your repository and cloud environment with setup READMEs and customer guides — plus optional ongoing Care as AI clients and your API evolve.',
     icon: 'drafting',
-  },
-  {
-    title: 'Bid-process guardrails & reliability',
-    description:
-      'Private workspace setup, least-privilege access controls, agreed retention and deletion rules, and senior review checklists so people stay firmly in charge of every bid.',
-    icon: 'shield',
   },
 ];
 
@@ -291,29 +445,22 @@ export interface ProcessStep {
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: '1',
-    title: 'Baseline your bid workflow',
+    title: 'Async intake & written fixed price',
     description:
-      'Review how your firm currently handles RFP intake, compliance, evidence gathering, and drafting, agree on data and privacy rules, and baseline senior hours and cycle time.',
+      'Share your API docs URL, auth method, target AI clients, and top customer use cases via the intake form. We reply in writing with a concrete tool scope, timeline, and fixed price before work starts.',
   },
   {
     number: '2',
-    title: 'Build your private bid desk',
+    title: 'Scoped build with written updates',
     description:
-      'Organize your firm’s past proposals, CVs, and project sheets in a private workspace with compliance matrices, amendment tracking, source-flagged drafts, and senior review gates.',
+      'Once sandbox access and scope are agreed, we design the tools, wire auth and confirmations, build against your sandbox, and share concise written progress updates — no standing meetings required.',
   },
   {
     number: '3',
-    title: 'Measure senior hours & decide next steps',
+    title: 'Client testing & full repo handover',
     description:
-      'Run the workspace on real bid work, hand over clear playbooks to your team, and review a closing readout on senior hours and cycle time before deciding what comes next.',
+      'We test end-to-end in Claude, ChatGPT, and Cursor, deploy to your environment or client-owned endpoint, and hand over clean code and documentation so your team owns everything.',
   },
-];
-
-export const PILOT_PREVIEW_HIGHLIGHTS: readonly string[] = [
-  'Private workspace organized from your firm’s past proposals, CVs, and project sheets',
-  'RFP intake, go/no-go qualification, compliance matrix, and amendment / Q&A tracking',
-  'First-draft proposal sections grounded only in your materials, with sources and gaps flagged',
-  'Senior-approval review workflow and a closing readout baselined on senior hours and cycle time',
 ];
 
 export interface InsightPost {
@@ -327,7 +474,7 @@ export interface InsightPost {
 export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   {
     title: 'Treat AI like a teammate, not an oracle.',
-    topic: 'Review & judgment',
+    topic: 'Tool design & guardrails',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538677391968157697',
     imageSrc: sitePath('/assets/aistudio/post-teammate_cdc0aab7.webp'),
     imageAlt:
@@ -335,7 +482,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   },
   {
     title: 'The AI licence is rarely the expensive part.',
-    topic: 'Firm adoption',
+    topic: 'Product adoption',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538963393374867456/?actorCompanyId=101736854',
     imageSrc: sitePath('/assets/aistudio/post-licence_aef85c33.webp'),
     imageAlt:
@@ -343,7 +490,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   },
   {
     title: 'Stop asking AI only for answers. Ask it to quiz you.',
-    topic: 'Quality checking',
+    topic: 'Verification habits',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7539297713624952833?actorCompanyId=101736854',
     imageSrc: sitePath('/assets/aistudio/post-quiz_88bd22aa.webp'),
     imageAlt:
@@ -359,39 +506,63 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    id: 'faq-materials',
-    question: 'What materials do you need from us?',
+    id: 'faq-what-is-mcp',
+    question: 'What is MCP (Model Context Protocol)?',
     answer:
-      'A small, representative set of your own firm materials: recent past proposals, team CVs, project sheets or case summaries, and one active or recent government RFP to anchor the compliance matrix and review workflow. We agree up front on what is included and never fabricate missing credentials — gaps are flagged for your team.',
+      'Model Context Protocol (MCP) is an open standard that lets AI assistants securely connect to external software tools and data sources. Instead of pasting context by hand or maintaining one-off custom integrations for each assistant, an MCP server exposes your B2B SaaS API as well-described tools, resources, and prompts that compatible AI clients can discover and invoke safely.',
   },
   {
-    id: 'faq-confidentiality',
-    question: 'How is confidential bid material handled?',
+    id: 'faq-which-clients',
+    question: 'Which AI clients will our MCP server work in?',
     answer:
-      'Your documents live in a private workspace dedicated to your firm with least-privilege access controls. Firm materials are never used to train public AI models. Retention and deletion rules are agreed in writing before pilot work starts, and a mutual NDA is available on request.',
+      'We build to the standard MCP specification and test against Claude, ChatGPT, and Cursor (based on the clients you select at intake). Because each client evolves its own connection flow and UI behavior over time, we verify tool discovery, auth handshakes, and real prompts directly in your target clients before handover.',
   },
   {
-    id: 'faq-auto-submit',
-    question: 'Will AI submit our bid?',
+    id: 'faq-what-do-you-need',
+    question: 'What do you need from us to get started?',
     answer:
-      'No. Never. The private bid desk prepares intake briefs, compliance matrices, amendment logs, evidence matches, and source-flagged first drafts. Senior staff handle judgment, pricing, legal review, final approval, and submission.',
+      'Three things: a link to your API documentation (OpenAPI/Swagger, GraphQL schema, or developer docs), a sandbox or test account with realistic sample data and a scoped token or OAuth test app, and your top 3–5 customer use cases. Never paste real API keys, passwords, or secrets into our web intake form — sandbox access is exchanged securely only after scope is agreed.',
   },
   {
-    id: 'faq-win-guarantee',
-    question: 'Do you guarantee wins?',
+    id: 'faq-auth-permissions',
+    question: 'How do authentication and permissions work?',
     answer:
-      'No. No tool or consultancy can guarantee a government RFP win. Our focus is practical and measurable: tighter compliance tracking, faster first drafts grounded in your own evidence, and senior hours won back from repetitive proposal work — baselined at the start of the pilot and measured at handover.',
+      'The MCP server reuses your existing authentication and authorization model — whether OAuth 2.0 or user-scoped API keys. Every tool call runs with the authenticated user’s existing permissions and tenant boundaries rather than a shared admin key, using least-privilege scopes for only the actions included in your agreed tool set.',
   },
   {
-    id: 'faq-bilingual',
-    question: 'What if the RFP is bilingual (English / French)?',
+    id: 'faq-seven-days',
+    question: 'Is the 7-day Starter timeline guaranteed?',
     answer:
-      'Ottawa-area federal, provincial, and municipal solicitations are often bilingual. The workspace can handle English and French RFP text, track requirements and amendments across languages, and flag bilingual deliverables for human translation and senior language review before submission.',
+      'The 7-day Starter clock starts once three prerequisites are in place: completed intake, working sandbox/test access, and written agreement on the fixed-price tool scope. If an API requires undocumented workarounds, missing endpoints, or multi-workflow depth, we will recommend a Standard build with its own clear fixed timeline agreed before work starts.',
   },
   {
-    id: 'faq-after-pilot',
-    question: 'What happens after the pilot?',
+    id: 'faq-fixed-price',
+    question: 'How is the fixed price set?',
     answer:
-      'At the end of the 4-week pilot, you receive the working private bid desk workspace, written team playbooks, and a closing readout comparing senior hours and cycle time against your starting baseline. From there, you decide whether to run it independently, expand it, or scope ongoing support separately.',
+      'After you submit the intake form with your API docs URL, auth type, target clients, and top use cases, we review the technical surface and send you a written scope (exact tools, auth approach, deliverables, and timeline) along with a firm fixed price. Nothing is billed and no work begins until you approve the written scope and price.',
+  },
+  {
+    id: 'faq-hosting-ownership',
+    question: 'Where is the MCP server hosted, and who owns the code and keys?',
+    answer:
+      'You own the code, repository, cloud environment, and all credentials. We deliver directly into your Git repository and deploy either to your existing cloud infrastructure or a dedicated hosted endpoint under an account you control. Once handed over, you can revoke Mentra’s sandbox and repository access immediately.',
+  },
+  {
+    id: 'faq-destructive-actions',
+    question: 'How do you handle write and destructive actions?',
+    answer:
+      'Read-only lookup tools stay fast, while state-changing or destructive actions (such as deleting records, issuing refunds, changing billing, or sending external messages) are scoped deliberately with strict input validation, clear preview outputs, and explicit human confirmation before execution — or omitted from the MCP server altogether if your security policy requires read-only access.',
+  },
+  {
+    id: 'faq-care-plan',
+    question: 'What does the Care plan cover?',
+    answer:
+      'Care is an optional ongoing monthly plan after launch. It covers MCP client-compatibility updates as Claude, ChatGPT, Cursor, and the MCP specification evolve, adding or updating tools as your API changes, periodic error and log review, priority async support, and a monthly written status report — at a fixed monthly price agreed in writing before starting.',
+  },
+  {
+    id: 'faq-affiliation',
+    question: 'Are you affiliated with Anthropic, OpenAI, or Cursor?',
+    answer:
+      'No. Mentra Inc is an independent engineering firm in Ottawa, Canada. Claude, ChatGPT, and Cursor are trademarks of their respective owners, and Mentra Inc is not affiliated with or endorsed by Anthropic, OpenAI, or Cursor.',
   },
 ];

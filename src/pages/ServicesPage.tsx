@@ -2,7 +2,12 @@ import { ArrowRight } from 'lucide-react';
 import { PAGE_BANNERS } from '../config/banners';
 import { sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
-import { HowWeWorkSection, ServicesSection } from '../components/SiteSections';
+import {
+  HowWeWorkSection,
+  McpPackagesSection,
+  SecurityPrivacySection,
+  ServicesSection,
+} from '../components/SiteSections';
 
 interface ServicesPageProps {
   onNavigateHome: () => void;
@@ -18,15 +23,29 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Services' },
         ]}
-        title="Services"
-        subtitle="A private AI bid desk for Ottawa professional-services firms bidding on federal, provincial, and municipal RFPs."
+        eyebrow="MCP Server Engineering · B2B SaaS APIs"
+        title="Services & Packages"
+        subtitle="Production-ready MCP servers built over your existing REST or GraphQL API — fixed price confirmed in writing after intake, fully async delivery."
       />
 
       <ServicesSection standalone />
 
+      <McpPackagesSection
+        id="packages"
+        headingId="services-packages-heading"
+        mode="full"
+        bgVariant="white"
+        onNavigateRoute={onNavigateRoute}
+      />
+
       <HowWeWorkSection />
 
-      {/* Next-step Pilot & Qualification CTAs */}
+      <SecurityPrivacySection
+        id="services-security"
+        headingId="services-security-heading"
+      />
+
+      {/* Next-step Intake CTA */}
       <section
         aria-labelledby="services-next-steps-heading"
         className="bg-[#EAF4FD] py-14 sm:py-16"
@@ -38,12 +57,12 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
                 id="services-next-steps-heading"
                 className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-3xl"
               >
-                Start with the Private Bid Desk Pilot
+                Ready for a written scope and fixed price?
               </h2>
               <p className="mb-7 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-                Review what our 4-week, fixed-price Private Bid Desk Pilot includes, explore how
-                human-approved workflow demos operate, or request a brief qualification call for
-                your firm&apos;s upcoming government RFPs.
+                Share your API docs URL, auth method, target AI clients, and top 3 customer use
+                cases via our async intake form. We reply in writing with a concrete tool scope,
+                timeline, and fixed price before work starts.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -55,31 +74,19 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
-                  <span>See if your firm qualifies</span>
+                  <span>Start intake</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
-                  href={sitePath('/demos')}
+                  href={sitePath('/faq')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateRoute('/demos');
+                    onNavigateRoute('/faq');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
                 >
-                  <span>Explore workflow demos</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-
-                <a
-                  href={sitePath('/contact')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateRoute('/contact');
-                  }}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#20A4E2] bg-[#FFFFFF] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF] hover:border-[#000000]"
-                >
-                  <span>Contact our Ottawa team</span>
+                  <span>Read MCP FAQ</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>

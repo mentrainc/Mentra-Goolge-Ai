@@ -53,7 +53,8 @@ export function Header({
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.routePath) {
-      const [itemPath, itemHash] = item.routePath.split('#');
+      const [itemPathWithQuery, itemHash] = item.routePath.split('#');
+      const [itemPath] = itemPathWithQuery.split('?');
       if (itemHash) {
         return currentPath === itemPath && activeHash === itemHash;
       }
@@ -242,7 +243,7 @@ export function Header({
             }}
             className="hidden whitespace-nowrap shrink-0 rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] sm:inline-flex"
           >
-            See if your firm qualifies
+            Start intake
           </a>
 
           <button
@@ -373,7 +374,7 @@ export function Header({
               }}
               className="mt-3 flex min-h-[44px] items-center justify-center rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
             >
-              See if your firm qualifies
+              Start intake
             </a>
           </nav>
         </div>

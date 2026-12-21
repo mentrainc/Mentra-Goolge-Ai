@@ -18,7 +18,7 @@ export function InsightsPage({ onNavigateHome, onNavigatePrivacy }: InsightsPage
           { label: 'Insights' },
         ]}
         title="Insights"
-        subtitle="Practical AI notes on workflow guardrails, review habits, and adoption for bid leaders and professional-services teams."
+        subtitle="Practical notes on AI tool design, guardrails, product adoption, and verification habits for B2B SaaS product and API leaders."
       />
 
       <InsightsSection standalone />

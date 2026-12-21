@@ -1,12 +1,25 @@
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Lock, Minus, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronRight,
+  Clock,
+  Lock,
+  Minus,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   DAILY_INSIGHT_POSTS,
-  PRIVACY_GUARDRAILS,
+  MCP_PACKAGES,
   PROCESS_STEPS,
   QUALIFICATION_FIT,
+  SECURITY_PRIVACY_ITEMS,
   SERVICE_ITEMS,
+  SEVEN_DAY_TIMELINE,
   SITE_CONFIG,
+  TIMELINE_CLOCK_NOTE,
   sitePath,
+  type McpPackageId,
 } from '../config/site';
 import { AboutIllustration } from './AboutIllustration';
 import { FaqAccordion } from './FaqAccordion';
@@ -17,6 +30,289 @@ import { SectionBackdrop } from './SectionBackdrop';
 
 interface StandaloneSectionProps {
   standalone?: boolean;
+}
+
+/**
+ * Shared MCP Packages section (Starter / Standard / Care)
+ * Used in preview mode on Home and full mode on /services#packages.
+ */
+interface McpPackagesSectionProps {
+  id?: string;
+  headingId?: string;
+  mode?: 'preview' | 'full';
+  bgVariant?: 'white' | 'tint';
+  onNavigateRoute?: (path: string) => void;
+  onSelectPackage?: (pkg: McpPackageId) => void;
+}
+
+export function McpPackagesSection({
+  id = 'packages',
+  headingId = 'packages-heading',
+  mode = 'full',
+  bgVariant = 'white',
+  onNavigateRoute,
+  onSelectPackage,
+}: McpPackagesSectionProps) {
+  const isPreview = mode === 'preview';
+  const bgClass = bgVariant === 'tint' ? 'bg-[#EAF4FD]' : 'bg-[#FFFFFF]';
+
+  const handlePackageClick = (pkgId: McpPackageId) => {
+    if (onSelectPackage) {
+      onSelectPackage(pkgId);
+      return;
+    }
+    if (onNavigateRoute) {
+      onNavigateRoute(`/pilot?package=${pkgId}#intake-form`);
+    }
+  };
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`relative scroll-mt-24 overflow-hidden ${bgClass} pt-12 pb-16 sm:pt-14 sm:pb-20`}
+    >
+      {bgVariant === 'white' && <SectionBackdrop variant="on-white-right" />}
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-9 max-w-4xl">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+              Fixed-price · Async delivery
+            </p>
+            <h2
+              id={headingId}
+              className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.6rem]"
+            >
+              {isPreview ? 'Three ways to ship and maintain your MCP server' : 'MCP server packages'}
+            </h2>
+            <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
+              Clear scope and fixed pricing confirmed in writing after intake, before any work
+              starts — delivered asynchronously into your own repo and cloud.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {MCP_PACKAGES.map((pkg, index) => {
+            const visibleIncluded = isPreview ? pkg.included.slice(0, 4) : pkg.included;
+            const targetHref = `/pilot?package=${pkg.id}#intake-form`;
+
+            return (
+              <Reveal key={pkg.id} delayMs={index * 60}>
+                <article
+                  className={`flex h-full flex-col justify-between rounded-[24px] p-7 transition-transform duration-200 hover:-translate-y-0.5 sm:p-8 ${
+                    pkg.featured
+                      ? 'border-2 border-[#20A4E2] bg-[#FFFFFF]'
+                      : 'border border-[#20A4E2]/45 bg-[#FFFFFF]'
+                  }`}
+                >
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider ${
+                          pkg.featured
+                            ? 'bg-[#FFBF23] text-[#000000]'
+                            : 'bg-[#EAF4FD] text-[#0B1F3A]'
+                        }`}
+                      >
+                        {pkg.badge}
+                      </span>
+                      {pkg.featured && (
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
+                          Most common start
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="mb-2 text-2xl font-black leading-[1.2] tracking-tight text-[#000000]">
+                      {pkg.name}
+                    </h3>
+
+                    <p className="mb-4 flex items-start gap-2 text-xs font-bold leading-[1.5] text-[#20A4E2]">
+                      <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{pkg.timeline}</span>
+                    </p>
+
+                    <p className="mb-5 text-sm leading-[1.75] text-[#000000] sm:text-[15px]">
+                      {pkg.summary}
+                    </p>
+
+                    <div className="mb-5 rounded-2xl bg-[#EAF4FD] px-4 py-3.5">
+                      <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A]">
+                        Who it&apos;s for
+                      </p>
+                      <p className="text-sm leading-[1.65] text-[#000000]">{pkg.whoItsFor}</p>
+                    </div>
+
+                    <div className="mb-5">
+                      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
+                        What&apos;s included
+                      </p>
+                      <ul className="space-y-2.5 text-sm leading-[1.65] text-[#000000]">
+                        {visibleIncluded.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span
+                              className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#20A4E2] text-[#FFFFFF]"
+                              aria-hidden="true"
+                            >
+                              <Check className="h-3 w-3" />
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {!isPreview && (
+                      <div className="mb-6 border-t border-[#EAF4FD] pt-4">
+                        <p className="mb-3 text-xs font-bold uppercase tracking-wider text-[#000000]/75">
+                          What&apos;s not included
+                        </p>
+                        <ul className="space-y-2 text-sm leading-[1.65] text-[#000000]/85">
+                          {pkg.notIncluded.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <span
+                                className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#000000] text-[#FFFFFF]"
+                                aria-hidden="true"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-2 border-t border-[#EAF4FD] pt-5">
+                    <p className="mb-4 text-xs font-bold leading-[1.6] text-[#0B1F3A]">
+                      {pkg.pricingNote}
+                    </p>
+                    <a
+                      href={sitePath(targetHref)}
+                      onClick={(e) => {
+                        if (onSelectPackage || onNavigateRoute) {
+                          e.preventDefault();
+                          handlePackageClick(pkg.id);
+                        }
+                      }}
+                      className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-150 ${
+                        pkg.featured
+                          ? 'bg-[#20A4E2] text-[#FFFFFF] hover:bg-[#000000]'
+                          : 'bg-[#FFBF23] text-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF]'
+                      }`}
+                    >
+                      <span>{pkg.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        {isPreview && (
+          <Reveal delayMs={140}>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#20A4E2]/40 bg-[#EAF4FD] px-6 py-4">
+              <p className="text-sm font-bold leading-[1.6] text-[#000000] sm:text-base">
+                Want to compare full inclusions, boundaries, and deliverables side by side?
+              </p>
+              <a
+                href={sitePath('/services#packages')}
+                onClick={(e) => {
+                  if (onNavigateRoute) {
+                    e.preventDefault();
+                    onNavigateRoute('/services#packages');
+                  }
+                }}
+                className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2] decoration-2"
+              >
+                <span>See full package details</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Shared 7-day Starter async timeline section — used on Home and /pilot.
+ */
+interface SevenDayTimelineSectionProps {
+  id?: string;
+  headingId?: string;
+  bgVariant?: 'tint' | 'white';
+  heading?: string;
+  intro?: string;
+}
+
+export function SevenDayTimelineSection({
+  id = 'how-it-works',
+  headingId = 'seven-day-heading',
+  bgVariant = 'tint',
+  heading = 'How it works async in 7 days (Starter)',
+  intro = 'Zero standing meetings. You send intake details, approve the written fixed-price scope, and receive crisp daily written updates until handover.',
+}: SevenDayTimelineSectionProps) {
+  const bgClass = bgVariant === 'white' ? 'bg-[#FFFFFF]' : 'bg-[#EAF4FD]';
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`relative scroll-mt-24 overflow-hidden ${bgClass} pt-12 pb-16 sm:pt-14 sm:pb-20`}
+    >
+      {bgVariant === 'white' && <SectionBackdrop variant="on-white-left" />}
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-8 max-w-4xl">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+              Async delivery · Written updates
+            </p>
+            <h2
+              id={headingId}
+              className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.6rem]"
+            >
+              {heading}
+            </h2>
+            <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">{intro}</p>
+          </div>
+        </Reveal>
+
+        <ol className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
+          {SEVEN_DAY_TIMELINE.map((step, index) => (
+            <Reveal key={step.dayLabel} delayMs={index * 45}>
+              <li className="flex h-full flex-col rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-6 transition-transform duration-200 hover:-translate-y-0.5">
+                <span className="inline-flex w-fit items-center rounded-full bg-[#20A4E2] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FFFFFF]">
+                  {step.dayLabel}
+                </span>
+                <h3 className="mt-4 mb-3 text-lg font-bold leading-[1.3] tracking-tight text-[#000000]">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-[1.75] text-[#000000] sm:text-[15px]">
+                  {step.description}
+                </p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+
+        <Reveal delayMs={140}>
+          <div className="mt-7 rounded-2xl bg-[#FFBF23] px-5 py-4 sm:px-6">
+            <p className="text-sm font-bold leading-[1.7] text-[#000000] sm:text-base">
+              {TIMELINE_CLOCK_NOTE}
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 /**
@@ -38,12 +334,11 @@ export function ServicesSection({ standalone = false }: StandaloneSectionProps) 
               id="services-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
             >
-              {standalone ? 'Four pillars of a private AI bid desk' : 'Services'}
+              {standalone ? 'Production MCP engineering for B2B SaaS APIs' : 'Services'}
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              Built for consulting, IT, engineering, and advisory firms bidding on federal,
-              provincial, and municipal RFPs — keeping senior judgment, pricing, and final
-              approval firmly in human hands.
+              We turn existing REST and GraphQL APIs into reliable, permission-aware MCP servers
+              that your customers can actually use inside Claude, ChatGPT, and Cursor.
             </p>
           </div>
         </Reveal>
@@ -76,10 +371,8 @@ export function HowWeWorkSection() {
     <section
       id="how-we-work"
       aria-labelledby="how-we-work-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
+      className="relative scroll-mt-24 overflow-hidden bg-[#EAF4FD] pt-12 pb-16 sm:pt-14 sm:pb-20"
     >
-      <SectionBackdrop variant="on-white-left" />
-
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-4xl">
@@ -87,10 +380,11 @@ export function HowWeWorkSection() {
               id="how-we-work-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.6rem]"
             >
-              How we work
+              How we work — fixed price &amp; async
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              A disciplined, private rollout with senior reviewers in control at every step.
+              Clear written scope before work starts, crisp async updates throughout delivery, and
+              full code ownership in your repository at handover.
             </p>
           </div>
         </Reveal>
@@ -145,9 +439,9 @@ export function HowWeWorkSection() {
 }
 
 /**
- * Shared Privacy & Confidentiality section — used on Home and /pilot.
+ * Shared Security & Privacy section — used on Home, /services, and /pilot.
  */
-interface PrivacyStripProps {
+interface SecurityStripProps {
   id?: string;
   headingId?: string;
   eyebrow?: string;
@@ -155,13 +449,13 @@ interface PrivacyStripProps {
   intro?: string;
 }
 
-export function PrivacyConfidentialitySection({
-  id = 'privacy-strip',
-  headingId = 'privacy-strip-heading',
-  eyebrow = 'Privacy & confidentiality',
-  heading = 'Built for confidential government bid work',
-  intro = 'Every pilot runs inside a private workspace with written data rules agreed before work starts. No public model training, no automatic submission, and a mutual NDA is available on request.',
-}: PrivacyStripProps) {
+export function SecurityPrivacySection({
+  id = 'security',
+  headingId = 'security-strip-heading',
+  eyebrow = 'Security & ownership',
+  heading = 'Least-privilege by default. Your repo, your cloud, your keys.',
+  intro = 'Every MCP server is engineered around your existing authorization model and delivered directly into infrastructure you control — with zero secrets in code and zero training on customer data.',
+}: SecurityStripProps) {
   return (
     <section
       id={id}
@@ -186,7 +480,7 @@ export function PrivacyConfidentialitySection({
         </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {PRIVACY_GUARDRAILS.map((item, index) => (
+          {SECURITY_PRIVACY_ITEMS.map((item, index) => (
             <Reveal key={item.title} delayMs={index * 45}>
               <div className="flex h-full flex-col rounded-2xl border border-[#20A4E2]/35 bg-[#122B4D] p-5">
                 <span
@@ -224,8 +518,8 @@ interface QualificationFitSectionProps {
 export function QualificationFitSection({
   id = 'qualification',
   headingId = 'qualification-heading',
-  heading = 'Is the Private Bid Desk Pilot right for your firm?',
-  intro = 'We keep qualification straightforward. If our pilot is not a clear match for how your firm bids, we will say so plainly on our first call.',
+  heading = 'Is an MCP sprint right for your SaaS API?',
+  intro = 'We keep qualification straightforward. If your API is not ready for an MCP layer yet, we will tell you plainly after reviewing your intake.',
   ctaLabel,
   ctaHref,
   onCtaClick,
@@ -337,12 +631,12 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
               id="insights-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
             >
-              Practical AI notes for bid and delivery leaders
+              Practical AI notes for B2B SaaS product &amp; API leaders
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
               {standalone
-                ? 'Short, practical notes from Mentra Inc on LinkedIn — covering human review habits, real adoption costs, and quality-checking AI drafts.'
-                : 'Follow Mentra Inc on LinkedIn for short, practical posts on workflow guardrails, review habits, and adoption for professional-services teams.'}
+                ? 'Short, practical notes from Mentra Inc on LinkedIn — covering AI tool design, guardrails, adoption economics, and verification habits.'
+                : 'Follow Mentra Inc on LinkedIn for short, practical posts on AI tool design, guardrails, and product adoption.'}
             </p>
           </div>
         </Reveal>
@@ -494,7 +788,7 @@ export function AboutSection({ standalone = false }: StandaloneSectionProps) {
                 <span aria-hidden="true" className="mx-2.5 text-[#20A4E2]">
                   ·
                 </span>
-                <span>Private AI bid desks for government RFP teams</span>
+                <span>Async MCP server builds for remote B2B SaaS teams</span>
               </div>
             </div>
           </Reveal>
@@ -523,7 +817,7 @@ export function FaqSection({
   id = 'faq',
   headingId = 'faq-heading',
   heading = 'Frequently asked questions',
-  intro = 'Answers about materials, confidential bid handling, human approval, bilingual RFPs, and what happens after the pilot.',
+  intro = 'Straight answers on MCP, supported AI clients, auth and permissions, the 7-day timeline, fixed pricing, code ownership, destructive actions, and Care.',
 }: FaqSectionProps) {
   return (
     <section
