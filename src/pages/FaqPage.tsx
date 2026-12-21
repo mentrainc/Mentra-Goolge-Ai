@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import { SITE_CONFIG, sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { FaqSection } from '../components/SiteSections';
@@ -12,6 +13,7 @@ export function FaqPage({ onNavigateHome, onNavigateContact }: FaqPageProps) {
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.faq}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'FAQ' },

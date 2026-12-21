@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Info } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import { SITE_CONFIG, sitePath } from '../config/site';
 import { DEMO_DISCLAIMER_FULL, DEMO_LIST } from '../data/demosContent';
 import { DemoArtwork } from '../components/DemoGraphics';
@@ -21,6 +22,7 @@ export function DemosPage({
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.demos}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Demos' },

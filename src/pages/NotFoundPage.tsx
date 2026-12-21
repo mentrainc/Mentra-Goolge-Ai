@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import { sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
@@ -15,6 +16,7 @@ export function NotFoundPage({
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.notFound}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Page not found' },

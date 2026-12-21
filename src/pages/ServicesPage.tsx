@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import { sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { HowWeWorkSection, ServicesSection } from '../components/SiteSections';
@@ -12,6 +13,7 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.services}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Services' },

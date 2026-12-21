@@ -1,3 +1,4 @@
+import { PAGE_BANNERS } from '../config/banners';
 import { SITE_CONFIG, sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
@@ -11,6 +12,7 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.privacy}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Privacy' },

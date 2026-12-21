@@ -1,3 +1,4 @@
+import { PAGE_BANNERS } from '../config/banners';
 import { sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { InsightsSection, NewsletterSection } from '../components/SiteSections';
@@ -11,6 +12,7 @@ export function InsightsPage({ onNavigateHome, onNavigatePrivacy }: InsightsPage
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.insights}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Insights' },

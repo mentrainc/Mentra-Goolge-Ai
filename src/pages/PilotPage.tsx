@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import { sitePath } from '../config/site';
 import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
@@ -68,6 +69,7 @@ export function PilotPage({
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.pilot}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Pilot' },

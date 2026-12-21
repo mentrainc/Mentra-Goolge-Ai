@@ -9,6 +9,7 @@ import {
   GraduationCap,
   ShieldCheck,
 } from 'lucide-react';
+import { PAGE_BANNERS } from '../config/banners';
 import {
   FREE_RESOURCES,
   SITE_CONFIG,
@@ -196,6 +197,7 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
   return (
     <>
       <PageBanner
+        banner={PAGE_BANNERS.freeResources}
         breadcrumbs={[
           {
             label: 'Home',

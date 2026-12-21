@@ -8,6 +8,7 @@ import {
   Minus,
   ShieldCheck,
 } from 'lucide-react';
+import { DEMO_PAGE_BANNERS } from '../config/banners';
 import { SITE_CONFIG, sitePath } from '../config/site';
 import {
   DEMO_BY_SLUG,
@@ -15,7 +16,6 @@ import {
   DEMO_LIST,
   type DemoSlug,
 } from '../data/demosContent';
-import { DemoHeroScene } from '../components/DemoHeroScenes';
 import { PageBanner } from '../components/PageBanner';
 
 interface DemoDetailPageProps {
@@ -216,6 +216,7 @@ export function DemoDetailPage({
   return (
     <div className="bg-[#0B1F3A]">
       <PageBanner
+        banner={DEMO_PAGE_BANNERS[demo.slug]}
         breadcrumbs={[
           { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
           { label: 'Demos', href: sitePath('/demos'), onClick: onNavigateDemos },
@@ -226,45 +227,36 @@ export function DemoDetailPage({
         subtitle={demo.nicheLabel}
       />
 
-      {/* OVERVIEW & ARTWORK — Dark navy (#0B1F3A) band with amber bottom border */}
-      <section className="overflow-x-clip border-b-4 border-[#FFBF23] bg-[#0B1F3A] pt-6 pb-10 text-[#FFFFFF] sm:pt-8 sm:pb-12">
+      {/* INTRO STRIP — Dark navy (#0B1F3A) band with amber bottom border (banner image above replaces old hero artwork) */}
+      <section className="border-b-4 border-[#FFBF23] bg-[#0B1F3A] py-7 text-[#FFFFFF] sm:py-9">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
-              <div className="mb-4">
-                <a
-                  href={sitePath('/demos')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateDemos();
-                  }}
-                  className="inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-[#FFBF23] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline decoration-[#FFBF23] decoration-2 focus-visible:outline-[#FFBF23]"
-                >
-                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Back to all demos</span>
-                </a>
-              </div>
-
-              <p className="mb-4 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[18px]">
-                {demo.heroPromise}
-              </p>
-
-              {/* Subtle italic disclaimer line directly on the dark navy hero (no box) */}
-              <p
-                role="note"
-                aria-label="Demo privacy and human review notice"
-                className="max-w-2xl text-xs font-normal italic leading-[1.65] text-[#EAF4FD]/90 sm:text-[13px]"
+          <div className="max-w-4xl">
+            <div className="mb-3">
+              <a
+                href={sitePath('/demos')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateDemos();
+                }}
+                className="inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-[#FFBF23] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline decoration-[#FFBF23] decoration-2 focus-visible:outline-[#FFBF23]"
               >
-                {DEMO_DISCLAIMER_FULL}
-              </p>
+                <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Back to all demos</span>
+              </a>
             </div>
 
-            <div className="lg:col-span-6">
-              <DemoHeroScene
-                slug={demo.slug}
-                className="mx-auto h-auto w-full max-w-[480px] lg:max-w-[540px]"
-              />
-            </div>
+            <p className="mb-3.5 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[18px]">
+              {demo.heroPromise}
+            </p>
+
+            {/* Subtle italic disclaimer line directly on the dark navy band (no box) */}
+            <p
+              role="note"
+              aria-label="Demo privacy and human review notice"
+              className="max-w-3xl text-xs font-normal italic leading-[1.65] text-[#EAF4FD]/90 sm:text-[13px]"
+            >
+              {DEMO_DISCLAIMER_FULL}
+            </p>
           </div>
         </div>
       </section>
