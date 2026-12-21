@@ -37,7 +37,7 @@ const ROUTE_SEO = {
   demos: {
     title: 'AI Demos | Mentra Inc',
     description:
-      'Try four small, browser-only AI workflow demos from Mentra Inc: Inbox-to-Action, Document Q&A with citations, Meeting-to-Actions, and Quote or Report Drafting. Sample data only — nothing is stored or sent.',
+      'Explore four industry AI workflow demos from Mentra Inc: Café Prep & Ordering, Tire Store Service & Quote, Dental Patient Intake, and Property Maintenance Triage. Sample data only — outputs are drafts for human review.',
     canonical: 'https://www.mentrainc.ca/demos',
   },
   freeResources: {
@@ -117,9 +117,21 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [pathname]);
 
+  // Redirect any retired or unknown /demos/* sub-route cleanly back to /demos
+  useEffect(() => {
+    if (pathname.startsWith('/demos/') && !getDemoSlugFromPath(pathname)) {
+      const targetUrl = sitePath('/demos');
+      if (window.location.pathname !== targetUrl) {
+        window.history.replaceState({}, '', targetUrl);
+      }
+      setPathname('/demos');
+    }
+  }, [pathname]);
+
   // Update document title, meta description, Open Graph tags, and canonical cleanly per view
   useEffect(() => {
     const demoSlug = getDemoSlugFromPath(pathname);
+    const isUnknownDemoSubpath = pathname.startsWith('/demos/') && !demoSlug;
     const meta = demoSlug
       ? {
           title: DEMO_BY_SLUG[demoSlug].seoTitle,
@@ -130,7 +142,7 @@ export default function App() {
         ? ROUTE_SEO.home
         : pathname === '/pilot'
           ? ROUTE_SEO.pilot
-          : pathname === '/demos'
+          : pathname === '/demos' || isUnknownDemoSubpath
             ? ROUTE_SEO.demos
             : pathname === '/free-resources'
               ? ROUTE_SEO.freeResources
@@ -234,8 +246,8 @@ export default function App() {
 
   const isHome = pathname === '/';
   const isPilot = pathname === '/pilot';
-  const isDemos = pathname === '/demos';
   const activeDemoSlug = getDemoSlugFromPath(pathname);
+  const isDemos = pathname === '/demos' || (pathname.startsWith('/demos/') && !activeDemoSlug);
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
 

@@ -7,19 +7,16 @@ interface DemoHeroSceneProps {
 
 /**
  * Rich flat-editorial paper-cut / collage SVG hero scenes for the four
- * dedicated demo sub-pages. Sits directly on the dark navy (#0B1F3A) hero
+ * featured niche demo sub-pages. Sits directly on the dark navy (#0B1F3A) hero
  * with layered organic backdrops, offset cut-out shadows, elements breaking
- * the backdrop edge, and strictly zero text, letters, numbers, or logos.
- *
- * Palette: Mentra sky blue (#20A4E2), deep blue (#147BB5), pale blue (#EAF4FD),
- * amber (#FFBF23), warm gold (#E5A10C), white (#FFFFFF), dark navy (#0B1F3A /
- * #122B4D / #1B3B66), plus natural diverse skin/hair and neutral desk tones.
+ * the backdrop edge, natural diverse figures, and strictly zero text, letters,
+ * numbers, or logos.
  */
 export function DemoHeroScene({
   slug,
   className = 'mx-auto h-auto w-full max-w-[520px]',
 }: DemoHeroSceneProps) {
-  if (slug === 'inbox-to-action') {
+  if (slug === 'cafe-prep') {
     return (
       <svg
         viewBox="0 0 540 400"
@@ -29,227 +26,152 @@ export function DemoHeroScene({
         focusable="false"
         className={className}
       >
-        {/* Organic layered paper-cut backdrop shapes (no rectangular frame) */}
+        {/* Organic layered paper-cut backdrop shapes */}
         <path
-          d="M92 332C58 296 46 236 62 174C78 112 130 58 206 46C282 34 364 52 418 100C472 148 486 226 456 286C426 346 346 368 258 366C170 364 126 368 92 332Z"
+          d="M84 332C50 292 44 224 64 162C84 100 138 52 216 42C294 32 374 52 426 104C478 156 488 232 454 290C420 348 338 368 250 366C162 364 118 372 84 332Z"
           fill="#122B4D"
         />
         <path
-          d="M126 334V162C126 98 178 48 242 48H318C382 48 434 98 434 162V334H126Z"
+          d="M124 338V158C124 94 176 46 240 46H320C384 46 436 94 436 158V338H124Z"
           fill="#173863"
         />
-        <circle cx="430" cy="126" r="54" fill="#20A4E2" fillOpacity="0.18" />
-        <circle cx="96" cy="242" r="46" fill="#FFBF23" fillOpacity="0.14" />
+        <circle cx="432" cy="134" r="52" fill="#FFBF23" fillOpacity="0.14" />
+        <circle cx="102" cy="236" r="46" fill="#20A4E2" fillOpacity="0.18" />
 
-        {/* Wall clock + calendar shape (top-left, breaking arch edge) */}
+        {/* Day-of-week & Weather tile (top-left, breaking arch edge — zero text) */}
         <g>
-          {/* Calendar offset shadow */}
-          <rect x="64" y="66" width="66" height="68" rx="12" fill="#061326" fillOpacity="0.42" />
-          <rect x="58" y="60" width="66" height="68" rx="12" fill="#FFFFFF" />
-          <path d="M58 72C58 65.3726 63.3726 60 70 60H112C118.627 60 124 65.3726 124 72V82H58V72Z" fill="#FFBF23" />
-          <rect x="72" y="54" width="6" height="14" rx="3" fill="#0B1F3A" />
-          <rect x="104" y="54" width="6" height="14" rx="3" fill="#0B1F3A" />
-          {/* Calendar abstract dot grid (no numbers) */}
-          <circle cx="74" cy="95" r="3.5" fill="#20A4E2" />
-          <circle cx="91" cy="95" r="3.5" fill="#CBE6FA" />
-          <circle cx="108" cy="95" r="3.5" fill="#CBE6FA" />
-          <circle cx="74" cy="111" r="3.5" fill="#CBE6FA" />
-          <circle cx="91" cy="111" r="3.5" fill="#FFBF23" />
-          <circle cx="108" cy="111" r="3.5" fill="#20A4E2" />
-
-          {/* Overlapping wall clock */}
-          <circle cx="136" cy="114" r="24" fill="#061326" fillOpacity="0.42" />
-          <circle cx="132" cy="110" r="24" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="3.5" />
-          <path d="M132 97V110L142 115" stroke="#0B1F3A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="132" cy="110" r="3.5" fill="#FFBF23" />
-        </g>
-
-        {/* Speech bubble above person */}
-        <g>
+          <rect x="52" y="64" width="114" height="72" rx="14" fill="#061326" fillOpacity="0.42" />
+          <rect x="46" y="58" width="114" height="72" rx="14" fill="#FFFFFF" />
+          <path d="M46 72C46 64.268 52.268 58 60 58H146C153.732 58 160 64.268 160 72V78H46V72Z" fill="#FFBF23" />
+          {/* Sun & cloud icon */}
+          <circle cx="78" cy="98" r="11" fill="#FFBF23" />
           <path
-            d="M196 58H290C299 58 306 65 306 74V104C306 113 299 120 290 120H234L214 134V120H196C187 120 180 113 180 104V74C180 65 187 58 196 58Z"
-            fill="#061326"
-            fillOpacity="0.4"
-          />
-          <path
-            d="M190 52H284C293 52 300 59 300 68V98C300 107 293 114 284 114H228L208 128V114H190C181 114 174 107 174 98V68C174 59 181 52 190 52Z"
-            fill="#FFBF23"
-          />
-          <rect x="192" y="70" width="66" height="7" rx="3.5" fill="#0B1F3A" />
-          <rect x="192" y="85" width="90" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.55" />
-          <rect x="192" y="97" width="50" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.4" />
-        </g>
-
-        {/* Open envelope with paper plane soaring out (top-right, breaking edge) */}
-        <g>
-          {/* Dashed flight path */}
-          <path
-            d="M412 118C434 94 454 78 480 64"
-            stroke="#FFBF23"
+            d="M72 114H100C106 114 110 110 110 105C110 100 106 96 101 96C99 90 93 87 87 89C83 90 80 93 79 97C73 97 68 101 68 106C68 111 70 114 72 114Z"
+            fill="#EAF4FD"
+            stroke="#20A4E2"
             strokeWidth="2.5"
-            strokeDasharray="5 6"
-            strokeLinecap="round"
           />
-
-          {/* Open envelope with cut-out shadow */}
-          <g transform="translate(342 98) rotate(-8)">
-            <rect x="8" y="28" width="110" height="70" rx="10" fill="#061326" fillOpacity="0.45" />
-            {/* Back open flap */}
-            <path d="M4 28L56 -6L108 28H4Z" fill="#FFBF23" />
-            {/* Inside letter peeking out */}
-            <rect x="18" y="4" width="76" height="48" rx="6" fill="#FFFFFF" />
-            <rect x="28" y="16" width="44" height="5" rx="2.5" fill="#20A4E2" />
-            <rect x="28" y="26" width="56" height="4.5" rx="2.25" fill="#CBE6FA" />
-            {/* Envelope front pocket */}
-            <rect x="2" y="24" width="108" height="68" rx="10" fill="#EAF4FD" />
-            <path d="M4 26L56 62L108 26" stroke="#20A4E2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M4 90L40 58M108 90L72 58" stroke="#CBE6FA" strokeWidth="2.5" strokeLinecap="round" />
-          </g>
-
-          {/* Paper plane leaving envelope & breaking right edge */}
-          <g transform="translate(454 34) rotate(8)">
-            <path d="M6 26L68 4L40 46L28 32L6 26Z" fill="#061326" fillOpacity="0.4" />
-            <path d="M0 22L64 0L36 42L24 28L0 22Z" fill="#FFFFFF" />
-            <path d="M64 0L24 28L28 42L36 42L64 0Z" fill="#20A4E2" />
-            <path d="M24 28L36 42L28 42L24 28Z" fill="#147BB5" />
-          </g>
+          {/* Dot row representing day-of-week */}
+          <circle cx="126" cy="95" r="4" fill="#20A4E2" />
+          <circle cx="142" cy="95" r="4" fill="#CBE6FA" />
+          <circle cx="126" cy="110" r="4" fill="#FFBF23" />
+          <circle cx="142" cy="110" r="4" fill="#20A4E2" />
         </g>
 
-        {/* Potted leafy plant (right edge behind desk) */}
+        {/* Par-level stock bar gauge & supplier crate card (top-right, breaking arch) */}
+        <g transform="translate(358 68) rotate(5)">
+          <rect x="8" y="8" width="132" height="96" rx="16" fill="#061326" fillOpacity="0.44" />
+          <rect x="0" y="0" width="132" height="96" rx="16" fill="#FFFFFF" />
+          <rect x="16" y="16" width="60" height="7" rx="3.5" fill="#0B1F3A" />
+          <circle cx="110" cy="20" r="7" fill="#FFBF23" />
+          {/* Par-level bars */}
+          <rect x="16" y="34" width="100" height="10" rx="5" fill="#EAF4FD" />
+          <rect x="16" y="34" width="76" height="10" rx="5" fill="#20A4E2" />
+          <rect x="16" y="52" width="100" height="10" rx="5" fill="#EAF4FD" />
+          <rect x="16" y="52" width="38" height="10" rx="5" fill="#FFBF23" />
+          <rect x="16" y="70" width="100" height="10" rx="5" fill="#EAF4FD" />
+          <rect x="16" y="70" width="62" height="10" rx="5" fill="#147BB5" />
+        </g>
+
+        {/* Potted café leafy plant (right behind counter) */}
         <g>
-          <path d="M446 254C436 226 422 212 406 206C422 198 442 206 452 228" fill="#20A4E2" />
+          <path d="M446 254C436 226 424 212 408 206C424 198 442 208 452 230" fill="#20A4E2" />
           <path d="M454 252C450 218 456 192 470 178C478 196 474 226 462 252" fill="#56C2F0" />
           <path d="M460 256C474 232 494 218 510 218C504 238 486 252 464 258" fill="#20A4E2" />
           <path d="M438 250H478L472 292H444L438 250Z" fill="#E7D8C9" />
           <rect x="434" y="244" width="48" height="10" rx="5" fill="#C7B7A3" />
         </g>
 
-        {/* Person at desk (center) */}
+        {/* Diverse Café Manager / Barista behind counter */}
         <g>
-          {/* Chair back silhouette */}
-          <rect x="212" y="182" width="114" height="114" rx="28" fill="#0B1F3A" />
-
-          {/* Curly dark hair back puff + bun */}
-          <circle cx="270" cy="144" r="30" fill="#1F1815" />
-          <circle cx="292" cy="130" r="15" fill="#1F1815" />
-
+          {/* Dark hair + bun */}
+          <circle cx="256" cy="144" r="30" fill="#1F1815" />
+          <circle cx="280" cy="128" r="14" fill="#1F1815" />
           {/* Neck */}
-          <rect x="260" y="188" width="18" height="20" rx="9" fill="#B57438" />
-
+          <rect x="247" y="186" width="18" height="20" rx="9" fill="#B57438" />
           {/* Head */}
-          <circle cx="268" cy="166" r="26" fill="#C68642" />
-          {/* Natural hair hairline */}
+          <circle cx="256" cy="166" r="25" fill="#C68642" />
           <path
-            d="M242 162C244 142 260 134 278 138C290 141 296 150 295 162C284 152 268 150 254 156C248 159 244 162 242 162Z"
+            d="M231 161C235 142 252 135 270 140C280 143 283 151 282 161C271 151 254 150 241 156C236 158 233 160 231 161Z"
             fill="#1F1815"
           />
-          {/* Subtle ear */}
-          <circle cx="242" cy="169" r="5" fill="#C68642" />
-          {/* Friendly natural editorial features */}
-          <circle cx="262" cy="167" r="2.4" fill="#181A24" />
-          <circle cx="278" cy="167" r="2.4" fill="#181A24" />
-          <path d="M265 177C268 180.5 273 180.5 276 177" stroke="#6F3E1C" strokeWidth="2.3" strokeLinecap="round" />
+          <circle cx="249" cy="167" r="2.3" fill="#181A24" />
+          <circle cx="265" cy="167" r="2.3" fill="#181A24" />
+          <path d="M253 177C256 180 261 180 264 177" stroke="#6F3E1C" strokeWidth="2.3" strokeLinecap="round" />
 
-          {/* Shoulders & Sky-Blue Sweater */}
-          <path
-            d="M204 286C206 234 230 206 269 206C308 206 332 234 334 286H204Z"
-            fill="#20A4E2"
-          />
-          {/* Crisp white collar */}
-          <path d="M255 206L269 224L283 206H255Z" fill="#FFFFFF" />
-          {/* Sweater sleeve crease */}
-          <path d="M230 242C226 258 225 272 226 286" stroke="#147BB5" strokeWidth="3" strokeLinecap="round" />
-          <path d="M308 242C312 258 313 272 312 286" stroke="#147BB5" strokeWidth="3" strokeLinecap="round" />
+          {/* Crisp white shirt + Sky-blue café apron */}
+          <path d="M192 288C194 236 218 206 256 206C294 206 318 236 320 288H192Z" fill="#FFFFFF" />
+          <path d="M214 288L222 222H290L298 288H214Z" fill="#20A4E2" />
+          <path d="M228 206V228M284 206V228" stroke="#147BB5" strokeWidth="6" strokeLinecap="round" />
+          <rect x="234" y="252" width="44" height="18" rx="6" fill="#147BB5" />
         </g>
 
-        {/* Desk surface (warm neutral cut-out slab breaking left/right subtly) */}
-        <rect x="44" y="294" width="448" height="16" rx="8" fill="#061326" fillOpacity="0.45" />
-        <rect x="38" y="286" width="448" height="16" rx="8" fill="#E7D8C9" />
-        <rect x="52" y="302" width="420" height="10" rx="4" fill="#C7B7A3" />
+        {/* Warm-sand café counter */}
+        <rect x="40" y="294" width="452" height="16" rx="8" fill="#061326" fillOpacity="0.45" />
+        <rect x="34" y="286" width="452" height="16" rx="8" fill="#E7D8C9" />
+        <rect x="48" y="302" width="424" height="12" rx="4" fill="#C7B7A3" />
 
-        {/* Open laptop on desk */}
+        {/* Espresso machine + steaming coffee cup (left of counter, breaking left) */}
         <g>
-          <rect x="216" y="220" width="110" height="68" rx="10" fill="#061326" fillOpacity="0.35" />
-          <rect x="210" y="216" width="110" height="68" rx="10" fill="#FFFFFF" />
-          <rect x="218" y="224" width="94" height="52" rx="6" fill="#EAF4FD" />
-          {/* Minimalist emblem circle on back of laptop */}
-          <circle cx="265" cy="250" r="8" fill="#20A4E2" />
-          <rect x="196" y="282" width="138" height="7" rx="3.5" fill="#DCE4EE" />
-          {/* Natural resting hands at sides of laptop */}
-          <ellipse cx="206" cy="282" rx="10" ry="6" fill="#C68642" />
-          <ellipse cx="324" cy="282" rx="10" ry="6" fill="#C68642" />
+          <rect x="42" y="198" width="96" height="90" rx="14" fill="#061326" fillOpacity="0.4" />
+          <rect x="36" y="192" width="96" height="94" rx="14" fill="#1B3B66" stroke="#20A4E2" strokeWidth="2.5" />
+          <rect x="48" y="204" width="72" height="18" rx="6" fill="#EAF4FD" />
+          <circle cx="62" cy="213" r="4" fill="#FFBF23" />
+          <circle cx="76" cy="213" r="4" fill="#20A4E2" />
+          <rect x="52" y="226" width="64" height="48" rx="8" fill="#0B1F3A" />
+          {/* Espresso cup inside machine */}
+          <rect x="72" y="246" width="24" height="22" rx="5" fill="#FFBF23" />
+          <path d="M96 252H100C102 252 104 254 104 256C104 258 102 260 100 260H96" stroke="#FFBF23" strokeWidth="3" />
+          <rect x="48" y="274" width="72" height="6" rx="3" fill="#CBE6FA" />
         </g>
 
-        {/* Ceramic amber mug with steam wisps */}
+        {/* Ceramic mug & pastry tray on counter */}
         <g>
-          <path d="M352 244C350 238 355 234 353 228" stroke="#EAF4FD" strokeOpacity="0.65" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M362 244C360 238 365 234 363 228" stroke="#EAF4FD" strokeOpacity="0.65" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M372 260H377C381 260 384 263 384 267C384 271 381 274 377 274H372" stroke="#FFBF23" strokeWidth="4" strokeLinecap="round" />
-          <rect x="344" y="252" width="30" height="34" rx="7" fill="#FFBF23" />
-          <rect x="348" y="260" width="22" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.65" />
+          <path d="M168 238C166 232 171 228 169 222" stroke="#EAF4FD" strokeOpacity="0.7" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M178 238C176 232 181 228 179 222" stroke="#EAF4FD" strokeOpacity="0.7" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M188 256H193C197 256 200 259 200 263C200 267 197 270 193 270H188" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+          <rect x="158" y="248" width="32" height="38" rx="8" fill="#FFFFFF" />
+          <rect x="162" y="258" width="24" height="6" rx="3" fill="#20A4E2" />
+
+          {/* Pastry tray with golden croissants/muffins */}
+          <ellipse cx="322" cy="274" rx="22" ry="13" fill="#FFBF23" />
+          <path d="M306 274C312 264 332 264 338 274" stroke="#E5A10C" strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="358" cy="274" rx="20" ry="13" fill="#E5A10C" />
+          <path d="M344 274C350 265 366 265 372 274" stroke="#FFBF23" strokeWidth="3" strokeLinecap="round" />
+          <rect x="292" y="280" width="94" height="7" rx="3.5" fill="#FFFFFF" />
         </g>
 
-        {/* Stack / tray of large envelopes (left foreground, breaking arch left) */}
-        <g>
-          {/* Paper-cut shadow */}
-          <rect x="36" y="220" width="142" height="72" rx="12" fill="#061326" fillOpacity="0.45" />
-          {/* Top tilted envelope */}
-          <g transform="translate(46 196) rotate(-7)">
-            <rect x="0" y="0" width="112" height="60" rx="9" fill="#FFFFFF" />
-            <path d="M4 4L56 36L108 4" stroke="#20A4E2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="56" cy="36" r="7" fill="#FFBF23" />
-          </g>
-          {/* Second envelope */}
-          <g transform="translate(40 218) rotate(3)">
-            <rect x="0" y="0" width="118" height="60" rx="9" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="2" />
-            <path d="M4 4L59 35L114 4" stroke="#20A4E2" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-          </g>
-          {/* Inbox desk tray */}
-          <path
-            d="M32 252H172L164 290C163 294 160 296 156 296H48C44 296 41 294 40 290L32 252Z"
-            fill="#147BB5"
-          />
-          <path d="M74 252H130L124 268H80L74 252Z" fill="#0B1F3A" />
-          <rect x="44" y="276" width="116" height="6" rx="3" fill="#20A4E2" />
-        </g>
-
-        {/* Checklist clipboard with checkmarks (bottom-right foreground, breaking frame) */}
-        <g transform="translate(384 226) rotate(5)">
+        {/* Morning Prep Checklist Clipboard (bottom-right foreground, breaking frame) */}
+        <g transform="translate(384 224) rotate(5)">
           <rect x="8" y="14" width="116" height="142" rx="16" fill="#061326" fillOpacity="0.48" />
           <rect x="0" y="8" width="116" height="142" rx="16" fill="#FFFFFF" />
-          {/* Clipboard clip */}
           <rect x="34" y="0" width="48" height="20" rx="7" fill="#147BB5" />
           <circle cx="58" cy="10" r="3.5" fill="#FFBF23" />
-          {/* Row 1 */}
           <circle cx="26" cy="46" r="10" fill="#20A4E2" />
           <path d="M22 46L25 49L31 43" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           <rect x="44" y="40" width="54" height="6" rx="3" fill="#0B1F3A" />
           <rect x="44" y="50" width="38" height="4.5" rx="2.25" fill="#CBE6FA" />
-          {/* Row 2 */}
           <circle cx="26" cy="82" r="10" fill="#FFBF23" />
           <path d="M22 82L25 85L31 79" stroke="#0B1F3A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           <rect x="44" y="76" width="58" height="6" rx="3" fill="#0B1F3A" />
           <rect x="44" y="86" width="44" height="4.5" rx="2.25" fill="#CBE6FA" />
-          {/* Row 3 */}
           <circle cx="26" cy="118" r="10" fill="#20A4E2" />
           <path d="M22 118L25 121L31 115" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           <rect x="44" y="112" width="48" height="6" rx="3" fill="#0B1F3A" />
           <rect x="44" y="122" width="34" height="4.5" rx="2.25" fill="#CBE6FA" />
         </g>
 
-        {/* Sparkles & confetti accents */}
-        <path d="M332 42L335 50L343 53L335 56L332 64L329 56L321 53L329 50L332 42Z" fill="#FFBF23" />
-        <path d="M56 164L58.5 170L64.5 172.5L58.5 175L56 181L53.5 175L47.5 172.5L53.5 170L56 164Z" fill="#20A4E2" />
-        <path d="M500 132L502.5 138L508.5 140.5L502.5 143L500 149L497.5 143L491.5 140.5L497.5 138L500 132Z" fill="#FFBF23" />
-        <circle cx="152" cy="48" r="5" fill="#20A4E2" />
-        <circle cx="486" cy="186" r="4.5" fill="#EAF4FD" />
-        <rect x="358" y="348" width="14" height="6" rx="3" transform="rotate(-24 358 348)" fill="#FFBF23" />
-        <rect x="148" y="340" width="14" height="6" rx="3" transform="rotate(18 148 340)" fill="#20A4E2" />
+        {/* Sparkles & accents */}
+        <path d="M318 46L321 54L329 57L321 60L318 68L315 60L307 57L315 54L318 46Z" fill="#FFBF23" />
+        <path d="M62 156L64.5 162L70.5 164.5L64.5 167L62 173L59.5 167L53.5 164.5L59.5 162L62 156Z" fill="#20A4E2" />
+        <circle cx="192" cy="54" r="5" fill="#20A4E2" />
+        <circle cx="496" cy="176" r="4.5" fill="#EAF4FD" />
+        <rect x="144" y="340" width="14" height="6" rx="3" transform="rotate(18 144 340)" fill="#FFBF23" />
       </svg>
     );
   }
 
-  if (slug === 'document-qa') {
+  if (slug === 'tire-store') {
     return (
       <svg
         viewBox="0 0 540 400"
@@ -259,418 +181,269 @@ export function DemoHeroScene({
         focusable="false"
         className={className}
       >
-        {/* Organic blob + tall arch paper-cut backdrop */}
+        {/* Organic arch + curved blob backdrop */}
+        <path
+          d="M72 326C42 276 50 184 92 120C134 56 220 34 312 46C404 58 470 116 476 196C482 276 424 348 334 362C244 376 102 376 72 326Z"
+          fill="#122B4D"
+        />
+        <path
+          d="M126 346V146C126 86 174 42 234 42H324C384 42 432 86 432 146V346H126Z"
+          fill="#173863"
+        />
+        <circle cx="430" cy="142" r="48" fill="#20A4E2" fillOpacity="0.18" />
+        <circle cx="104" cy="194" r="44" fill="#FFBF23" fillOpacity="0.14" />
+
+        {/* Appointment calendar & clock (top-left, breaking arch) */}
+        <g>
+          <rect x="52" y="64" width="66" height="68" rx="12" fill="#061326" fillOpacity="0.42" />
+          <rect x="46" y="58" width="66" height="68" rx="12" fill="#FFFFFF" />
+          <path d="M46 70C46 63.3726 51.3726 58 58 58H100C106.627 58 112 63.3726 112 70V80H46V70Z" fill="#FFBF23" />
+          <circle cx="62" cy="94" r="3.5" fill="#20A4E2" />
+          <circle cx="79" cy="94" r="3.5" fill="#CBE6FA" />
+          <circle cx="96" cy="94" r="3.5" fill="#CBE6FA" />
+          <circle cx="62" cy="110" r="3.5" fill="#CBE6FA" />
+          <circle cx="79" cy="110" r="3.5" fill="#FFBF23" />
+          <circle cx="96" cy="110" r="3.5" fill="#20A4E2" />
+
+          <circle cx="122" cy="112" r="22" fill="#061326" fillOpacity="0.42" />
+          <circle cx="118" cy="108" r="22" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="3.5" />
+          <path d="M118 96V108L127 113" stroke="#0B1F3A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="118" cy="108" r="3" fill="#FFBF23" />
+        </g>
+
+        {/* Clean vehicle profile card (upper-center) */}
+        <g>
+          <rect x="172" y="56" width="160" height="72" rx="14" fill="#061326" fillOpacity="0.38" />
+          <rect x="166" y="50" width="160" height="72" rx="14" fill="#EAF4FD" />
+          {/* Car silhouette */}
+          <path
+            d="M194 94L208 72C211 68 216 66 221 66H268C274 66 279 69 282 74L294 90L304 94C307 95 308 98 308 102V106H186V100C186 96 189 94 194 94Z"
+            fill="#20A4E2"
+          />
+          <path d="M214 73H244V86H206L214 73Z" fill="#FFFFFF" />
+          <path d="M250 73H272L282 86H250V73Z" fill="#FFFFFF" />
+          <circle cx="212" cy="106" r="11" fill="#0B1F3A" />
+          <circle cx="212" cy="106" r="5" fill="#FFBF23" />
+          <circle cx="282" cy="106" r="11" fill="#0B1F3A" />
+          <circle cx="282" cy="106" r="5" fill="#FFBF23" />
+        </g>
+
+        {/* Service Advisor (center) */}
+        <g>
+          <circle cx="256" cy="168" r="27" fill="#181A24" />
+          <rect x="247" y="198" width="18" height="20" rx="9" fill="#70421B" />
+          <circle cx="256" cy="178" r="24" fill="#8D5524" />
+          <path d="M233 172C237 154 256 148 276 156C280 160 281 166 280 172C269 162 248 162 233 172Z" fill="#181A24" />
+          <circle cx="250" cy="179" r="2.2" fill="#181A24" />
+          <circle cx="265" cy="179" r="2.2" fill="#181A24" />
+          <path d="M253 189C256 192 261 192 264 189" stroke="#4D290D" strokeWidth="2.2" strokeLinecap="round" />
+
+          {/* Sky-blue shop service polo with amber collar stripe */}
+          <path d="M196 300C198 244 220 216 256 216C292 216 314 244 316 300H196Z" fill="#20A4E2" />
+          <path d="M242 216L256 236L270 216H242Z" fill="#FFBF23" />
+          <rect x="272" y="250" width="22" height="10" rx="4" fill="#FFFFFF" />
+        </g>
+
+        {/* Service counter slab */}
+        <rect x="44" y="302" width="448" height="16" rx="8" fill="#061326" fillOpacity="0.45" />
+        <rect x="38" y="294" width="448" height="16" rx="8" fill="#E7D8C9" />
+        <rect x="52" y="310" width="420" height="10" rx="4" fill="#C7B7A3" />
+
+        {/* Oversized Cut-out Tire & Alloy Rim (bottom-left foreground, breaking arch left) */}
+        <g>
+          <circle cx="122" cy="272" r="76" fill="#061326" fillOpacity="0.5" />
+          <circle cx="116" cy="266" r="76" fill="#0B1F3A" stroke="#1B3B66" strokeWidth="6" />
+          <circle cx="116" cy="266" r="62" stroke="#20A4E2" strokeWidth="3" strokeDasharray="10 8" />
+          <circle cx="116" cy="266" r="46" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="5" />
+          {/* Clean geometric wheel spokes */}
+          <path
+            d="M116 224V308M74 266H158M86 236L146 296M146 236L86 296"
+            stroke="#0B1F3A"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          <circle cx="116" cy="266" r="16" fill="#20A4E2" />
+          <circle cx="116" cy="266" r="7" fill="#FFBF23" />
+        </g>
+
+        {/* Fitment Verification Shield + Draft Quote Card (right foreground, breaking frame) */}
+        <g>
+          {/* Shield with checkmark */}
+          <g transform="translate(360 72)">
+            <path d="M40 6L72 18V40C72 60 57 74 40 80C23 74 8 60 8 40V18L40 6Z" fill="#061326" fillOpacity="0.44" />
+            <path
+              d="M34 0L66 12V34C66 54 51 68 34 74C17 68 2 54 2 34V12L34 0Z"
+              fill="#20A4E2"
+              stroke="#FFFFFF"
+              strokeWidth="3"
+            />
+            <path d="M21 36L30 45L48 27" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+
+          {/* Draft Quote Sheet with blank price confirmation slot (zero text) */}
+          <g transform="translate(366 176) rotate(4)">
+            <rect x="8" y="8" width="136" height="176" rx="16" fill="#061326" fillOpacity="0.48" />
+            <rect x="0" y="0" width="136" height="176" rx="16" fill="#FFFFFF" />
+            <rect x="18" y="18" width="66" height="9" rx="4.5" fill="#0B1F3A" />
+            <circle cx="112" cy="22" r="7" fill="#20A4E2" />
+            <rect x="18" y="40" width="100" height="6" rx="3" fill="#CBE6FA" />
+            <rect x="18" y="54" width="82" height="6" rx="3" fill="#CBE6FA" />
+            <rect x="18" y="68" width="92" height="6" rx="3" fill="#CBE6FA" />
+            {/* Amber blank price confirmation box (no text/numbers) */}
+            <rect x="16" y="90" width="104" height="44" rx="10" fill="#FFBF23" />
+            <rect x="26" y="102" width="84" height="20" rx="6" fill="#FFFFFF" />
+            {/* Approval check strip */}
+            <circle cx="28" cy="154" r="8" fill="#20A4E2" />
+            <path d="M24.5 154L27 156.5L32 151.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="44" y="151" width="68" height="6" rx="3" fill="#0B1F3A" />
+          </g>
+        </g>
+
+        {/* Sparkles & dots */}
+        <path d="M466 112L469 119L476 122L469 125L466 132L463 125L456 122L463 119L466 112Z" fill="#FFBF23" />
+        <path d="M58 180L60.5 186L66.5 188.5L60.5 191L58 197L55.5 191L49.5 188.5L55.5 186L58 180Z" fill="#20A4E2" />
+        <circle cx="348" cy="48" r="5" fill="#20A4E2" />
+        <circle cx="264" cy="356" r="5" fill="#FFBF23" />
+      </svg>
+    );
+  }
+
+  if (slug === 'dental-intake') {
+    return (
+      <svg
+        viewBox="0 0 540 400"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        focusable="false"
+        className={className}
+      >
+        {/* Organic layered arch + blob backdrop */}
         <path
           d="M78 320C44 268 54 176 98 112C142 48 228 32 316 46C404 60 468 118 474 198C480 278 424 348 332 362C240 376 112 372 78 320Z"
           fill="#122B4D"
         />
         <path
-          d="M142 350V146C142 86 190 42 252 42H316C378 42 426 86 426 146V350H142Z"
+          d="M140 348V146C140 86 188 42 250 42H318C380 42 428 86 428 146V348H140Z"
           fill="#173863"
         />
-        <circle cx="114" cy="196" r="44" fill="#20A4E2" fillOpacity="0.18" />
+        <circle cx="112" cy="196" r="44" fill="#20A4E2" fillOpacity="0.18" />
+        <circle cx="432" cy="264" r="46" fill="#FFBF23" fillOpacity="0.12" />
 
-        {/* Bookshelf (upper-left, breaking arch edge) */}
+        {/* Clean minimalist tooth badge (top-left, breaking arch) */}
         <g>
-          <rect x="38" y="128" width="132" height="10" rx="5" fill="#061326" fillOpacity="0.45" />
-          <rect x="34" y="122" width="132" height="10" rx="5" fill="#E7D8C9" />
-          {/* Vertical & leaning books on shelf */}
-          <rect x="46" y="72" width="18" height="50" rx="4" fill="#20A4E2" />
-          <rect x="50" y="84" width="10" height="4" rx="2" fill="#FFFFFF" fillOpacity="0.7" />
-          <rect x="68" y="62" width="22" height="60" rx="4" fill="#FFBF23" />
-          <rect x="73" y="76" width="12" height="4" rx="2" fill="#0B1F3A" fillOpacity="0.55" />
-          <rect x="94" y="76" width="18" height="46" rx="4" fill="#FFFFFF" />
-          <rect x="98" y="88" width="10" height="4" rx="2" fill="#20A4E2" />
-          <g transform="translate(118 70) rotate(12)">
-            <rect x="0" y="0" width="18" height="52" rx="4" fill="#147BB5" />
-            <rect x="4" y="12" width="10" height="4" rx="2" fill="#FFBF23" />
-          </g>
-        </g>
-
-        {/* Reading lamp (top-right, casting warm light cone) */}
-        <g>
-          {/* Soft light cone */}
-          <path d="M442 114L330 250H468L462 114H442Z" fill="#FFBF23" fillOpacity="0.1" />
-          {/* Lamp arm */}
+          <circle cx="98" cy="108" r="42" fill="#061326" fillOpacity="0.44" />
+          <circle cx="92" cy="102" r="42" fill="#FFFFFF" stroke="#20A4E2" strokeWidth="4" />
           <path
-            d="M498 258V108C498 76 476 58 450 58C434 58 424 68 424 82"
-            stroke="#CBE6FA"
-            strokeWidth="5"
-            strokeLinecap="round"
+            d="M80 82C72 82 68 89 69 99C70 110 74 125 80 125C84 125 86 115 92 115C98 115 100 125 104 125C110 125 114 110 115 99C116 89 112 82 104 82C99 82 96 86 92 86C88 86 85 82 80 82Z"
+            fill="#20A4E2"
           />
-          {/* Lamp shade */}
-          <path d="M402 108C402 88 418 76 436 76C454 76 470 88 470 108H402Z" fill="#FFBF23" />
-          <ellipse cx="436" cy="108" rx="34" ry="6" fill="#FFFFFF" />
-          <circle cx="436" cy="108" r="8" fill="#FFBF23" />
+          <circle cx="122" cy="74" r="10" fill="#FFBF23" />
         </g>
 
-        {/* Potted broad-leaf plant (bottom-right) */}
-        <g>
-          <path d="M466 312C450 286 438 272 426 268C440 258 460 268 470 294" fill="#20A4E2" />
-          <path d="M474 312C472 280 478 254 494 240C504 258 498 288 482 312" fill="#56C2F0" />
-          <path d="M480 314C494 294 510 284 522 284C516 302 500 314 482 318" fill="#20A4E2" />
-          <path d="M454 310H496L490 354H460L454 310Z" fill="#E7D8C9" />
-          <rect x="450" y="304" width="50" height="10" rx="5" fill="#C7B7A3" />
+        {/* Appointment calendar tile (top-right, breaking arch) */}
+        <g transform="translate(396 62) rotate(6)">
+          <rect x="6" y="6" width="84" height="80" rx="14" fill="#061326" fillOpacity="0.42" />
+          <rect x="0" y="0" width="84" height="80" rx="14" fill="#FFFFFF" />
+          <path d="M0 14C0 6.26801 6.26801 0 14 0H70C77.732 0 84 6.26801 84 14V24H0V14Z" fill="#20A4E2" />
+          <circle cx="20" cy="42" r="4.5" fill="#CBE6FA" />
+          <circle cx="42" cy="42" r="4.5" fill="#FFBF23" />
+          <circle cx="64" cy="42" r="4.5" fill="#CBE6FA" />
+          <circle cx="20" cy="60" r="4.5" fill="#20A4E2" />
+          <circle cx="42" cy="60" r="4.5" fill="#CBE6FA" />
+          <circle cx="64" cy="60" r="4.5" fill="#20A4E2" />
         </g>
 
-        {/* Person reading the oversized document (left-center) */}
+        {/* Front-desk dental coordinator (left-center) */}
         <g>
-          {/* Short dark hair */}
-          <circle cx="164" cy="166" r="28" fill="#181A24" />
-          {/* Neck */}
-          <rect x="155" y="198" width="18" height="22" rx="9" fill="#70421B" />
-          {/* Head */}
-          <circle cx="166" cy="178" r="25" fill="#8D5524" />
-          <path d="M142 172C146 154 166 148 186 156C191 160 192 166 191 172C180 162 158 162 142 172Z" fill="#181A24" />
-          {/* Glasses (editorial round rims) */}
-          <circle cx="161" cy="179" r="7" stroke="#EAF4FD" strokeWidth="2.2" fill="#FFFFFF" fillOpacity="0.12" />
-          <circle cx="178" cy="179" r="7" stroke="#EAF4FD" strokeWidth="2.2" fill="#FFFFFF" fillOpacity="0.12" />
-          <path d="M168 179H171" stroke="#EAF4FD" strokeWidth="2.2" />
-          <circle cx="161" cy="179" r="2" fill="#181A24" />
-          <circle cx="178" cy="179" r="2" fill="#181A24" />
-          <path d="M166 190C169 193 174 193 177 190" stroke="#4D290D" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Warm dark-brown hair + bun */}
+          <circle cx="130" cy="144" r="16" fill="#3B261D" />
+          <circle cx="156" cy="156" r="26" fill="#3B261D" />
+          <rect x="148" y="186" width="16" height="20" rx="8" fill="#E3B16E" />
+          <circle cx="156" cy="168" r="24" fill="#F1C27D" />
+          <path d="M132 162C136 144 156 140 176 150C180 154 181 159 180 164C168 154 147 154 132 162Z" fill="#3B261D" />
+          <circle cx="151" cy="169" r="2.2" fill="#181A24" />
+          <circle cx="166" cy="169" r="2.2" fill="#181A24" />
+          <path d="M154 179C157 182 162 182 165 179" stroke="#8C5932" strokeWidth="2.2" strokeLinecap="round" />
 
-          {/* Crisp white shirt + Amber vest */}
+          {/* Clinical sky-blue tunic over white collar */}
+          <path d="M96 304C98 242 122 212 158 212C194 212 216 242 218 304H96Z" fill="#20A4E2" />
+          <path d="M144 212L158 232L172 212H144Z" fill="#FFFFFF" />
+          <rect x="174" y="248" width="22" height="10" rx="4" fill="#EAF4FD" />
+        </g>
+
+        {/* Oversized Guided Patient Intake Sheet (center) */}
+        <g>
+          <rect x="224" y="96" width="174" height="232" rx="18" fill="#061326" fillOpacity="0.46" />
+          <rect x="218" y="88" width="174" height="232" rx="18" fill="#CBE6FA" />
+          <rect x="206" y="78" width="174" height="232" rx="18" fill="#FFFFFF" />
+
+          {/* Header block */}
+          <circle cx="234" cy="106" r="12" fill="#EAF4FD" />
+          <circle cx="234" cy="103" r="4.5" fill="#20A4E2" />
+          <path d="M226 114C227 110 230 109 234 109C238 109 241 110 242 114" fill="#20A4E2" />
+          <rect x="254" y="98" width="96" height="8" rx="4" fill="#0B1F3A" />
+          <rect x="254" y="111" width="66" height="5.5" rx="2.75" fill="#CBE6FA" />
+
+          {/* Completed intake rows */}
+          <circle cx="230" cy="144" r="8" fill="#20A4E2" />
+          <path d="M226.5 144L229 146.5L234 141.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="246" y="139" width="110" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.8" />
+          <rect x="246" y="149" width="76" height="5" rx="2.5" fill="#CBE6FA" />
+
+          <circle cx="230" cy="178" r="8" fill="#20A4E2" />
+          <path d="M226.5 178L229 180.5L234 175.5" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="246" y="173" width="98" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.8" />
+          <rect x="246" y="183" width="84" height="5" rx="2.5" fill="#CBE6FA" />
+
+          {/* Missing-information amber flag band (zero text) */}
+          <rect x="220" y="206" width="146" height="44" rx="10" fill="#FFBF23" fillOpacity="0.35" stroke="#FFBF23" strokeWidth="2" />
+          <circle cx="238" cy="228" r="9" fill="#FFBF23" />
+          <rect x="236.5" y="222" width="3" height="7" rx="1.5" fill="#0B1F3A" />
+          <circle cx="238" cy="233" r="1.6" fill="#0B1F3A" />
+          <rect x="256" y="221" width="94" height="6.5" rx="3.25" fill="#0B1F3A" />
+          <rect x="256" y="233" width="66" height="5.5" rx="2.75" fill="#0B1F3A" fillOpacity="0.5" />
+
+          {/* Bottom confirmation bar */}
+          <rect x="224" y="268" width="62" height="16" rx="8" fill="#EAF4FD" />
+          <rect x="294" y="268" width="66" height="16" rx="8" fill="#20A4E2" />
+
+          {/* Coordinator's hand resting naturally on the left edge */}
+          <ellipse cx="206" cy="242" rx="11" ry="8" fill="#F1C27D" />
+        </g>
+
+        {/* Human Review & Privacy Shield with Checkmark (right foreground, breaking frame) */}
+        <g transform="translate(392 192)">
+          <path d="M44 6L80 20V46C80 68 63 86 44 92C25 86 8 68 8 46V20L44 6Z" fill="#061326" fillOpacity="0.46" />
           <path
-            d="M104 306C106 246 130 216 168 216C206 216 226 246 228 306H104Z"
-            fill="#FFFFFF"
+            d="M38 0L74 14V40C74 62 57 80 38 86C19 80 2 62 2 40V14L38 0Z"
+            fill="#20A4E2"
+            stroke="#FFFFFF"
+            strokeWidth="3.5"
           />
-          <path
-            d="M126 306C128 250 144 220 168 220C192 220 208 250 210 306H126Z"
-            fill="#FFBF23"
-          />
-          <path d="M154 218L168 242L182 218H154Z" fill="#FFFFFF" />
+          <path d="M23 42L34 53L54 33" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         </g>
 
-        {/* Oversized multi-layered document sheet (center) */}
+        {/* Desk slab + potted plant (bottom) */}
+        <rect x="44" y="314" width="448" height="14" rx="7" fill="#061326" fillOpacity="0.42" />
+        <rect x="38" y="306" width="448" height="14" rx="7" fill="#E7D8C9" />
         <g>
-          {/* Back stacked sheet */}
-          <rect x="224" y="102" width="170" height="226" rx="16" fill="#061326" fillOpacity="0.45" />
-          <rect x="218" y="94" width="170" height="226" rx="16" fill="#CBE6FA" />
-          {/* Front crisp document sheet */}
-          <rect x="206" y="84" width="170" height="226" rx="16" fill="#FFFFFF" />
-          {/* Header accent bar */}
-          <rect x="226" y="104" width="38" height="14" rx="7" fill="#20A4E2" />
-          <rect x="272" y="107" width="76" height="8" rx="4" fill="#0B1F3A" />
-          {/* Section 1 abstract lines */}
-          <rect x="226" y="132" width="128" height="6" rx="3" fill="#CBE6FA" />
-          <rect x="226" y="146" width="112" height="6" rx="3" fill="#CBE6FA" />
-
-          {/* Highlighted cited passage band (under magnifying glass) */}
-          <rect x="220" y="164" width="142" height="52" rx="10" fill="#FFBF23" fillOpacity="0.35" />
-          <rect x="228" y="175" width="24" height="10" rx="5" fill="#20A4E2" />
-          <rect x="258" y="177" width="90" height="6.5" rx="3.25" fill="#0B1F3A" />
-          <rect x="228" y="193" width="120" height="6.5" rx="3.25" fill="#0B1F3A" fillOpacity="0.72" />
-          <rect x="228" y="205" width="84" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.45" />
-
-          {/* Section 3 abstract lines */}
-          <rect x="226" y="232" width="124" height="6" rx="3" fill="#CBE6FA" />
-          <rect x="226" y="246" width="102" height="6" rx="3" fill="#CBE6FA" />
-          <rect x="226" y="268" width="46" height="10" rx="5" fill="#EAF4FD" />
-          <rect x="280" y="268" width="66" height="10" rx="5" fill="#EAF4FD" />
-
-          {/* Person's hands resting naturally on edge of oversized document */}
-          <ellipse cx="206" cy="242" rx="11" ry="8" fill="#8D5524" />
-          <ellipse cx="208" cy="274" rx="10" ry="7" fill="#8D5524" />
-        </g>
-
-        {/* Large Magnifying Glass highlighting lines on the page */}
-        <g>
-          {/* Shadow */}
-          <circle cx="316" cy="198" r="52" fill="#061326" fillOpacity="0.32" />
-          {/* Handle breaking lower-right */}
-          <path d="M350 232L404 286" stroke="#061326" strokeOpacity="0.45" strokeWidth="18" strokeLinecap="round" />
-          <path d="M346 228L398 280" stroke="#0B1F3A" strokeWidth="16" strokeLinecap="round" />
-          <path d="M364 246L392 274" stroke="#FFBF23" strokeWidth="8" strokeLinecap="round" />
-          {/* Glass Lens */}
-          <circle cx="310" cy="192" r="48" fill="#EAF4FD" fillOpacity="0.78" stroke="#20A4E2" strokeWidth="8" />
-          {/* Magnified highlighted lines inside lens */}
-          <rect x="278" y="176" width="64" height="10" rx="5" fill="#FFBF23" />
-          <rect x="284" y="194" width="54" height="7" rx="3.5" fill="#0B1F3A" />
-          <rect x="284" y="207" width="40" height="6" rx="3" fill="#147BB5" />
-          {/* Crisp lens glint */}
-          <path d="M278 166C284 156 294 150 306 149" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
-        </g>
-
-        {/* Citation tag shape + Shield-with-checkmark (right foreground, floating) */}
-        <g>
-          {/* Dashed connector from document to citation tag */}
-          <path d="M376 168C392 162 402 154 410 144" stroke="#FFBF23" strokeWidth="2.5" strokeDasharray="4 5" strokeLinecap="round" />
-
-          {/* Citation / Tag shape */}
-          <g transform="translate(396 118) rotate(6)">
-            <path d="M8 22L28 4H106C112 4 116 8 116 14V44C116 50 112 54 106 54H28L8 36V22Z" fill="#061326" fillOpacity="0.42" />
-            <path d="M2 18L22 0H100C106 0 110 4 110 10V40C110 46 106 50 100 50H22L2 32V18Z" fill="#FFBF23" />
-            <circle cx="22" cy="25" r="5" fill="#0B1F3A" />
-            <rect x="36" y="16" width="56" height="6.5" rx="3.25" fill="#0B1F3A" />
-            <rect x="36" y="28" width="40" height="5.5" rx="2.75" fill="#0B1F3A" fillOpacity="0.55" />
-          </g>
-
-          {/* Shield with checkmark */}
-          <g transform="translate(390 198)">
-            <path
-              d="M42 6L76 19V43C76 64 60 80 42 86C24 80 8 64 8 43V19L42 6Z"
-              fill="#061326"
-              fillOpacity="0.45"
-            />
-            <path
-              d="M36 0L70 13V37C70 58 54 74 36 80C18 74 2 58 2 37V13L36 0Z"
-              fill="#20A4E2"
-              stroke="#FFFFFF"
-              strokeWidth="3"
-            />
-            <path
-              d="M22 39L32 49L51 30"
-              stroke="#FFFFFF"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </g>
-        </g>
-
-        {/* Stacked binders / books with hanging bookmark ribbons (bottom-left foreground, breaking edge) */}
-        <g>
-          {/* Shadow */}
-          <rect x="44" y="346" width="166" height="24" rx="8" fill="#061326" fillOpacity="0.48" />
-          {/* Bottom binder */}
-          <rect x="38" y="336" width="168" height="28" rx="7" fill="#147BB5" />
-          <rect x="48" y="345" width="108" height="10" rx="5" fill="#EAF4FD" fillOpacity="0.35" />
-          <circle cx="182" cy="350" r="5" fill="#FFBF23" />
-          {/* Middle book */}
-          <rect x="52" y="310" width="150" height="26" rx="7" fill="#FFFFFF" />
-          <rect x="64" y="319" width="96" height="8" rx="4" fill="#20A4E2" />
-          {/* Top binder */}
-          <rect x="44" y="284" width="144" height="26" rx="7" fill="#FFBF23" />
-          <rect x="56" y="293" width="84" height="8" rx="4" fill="#0B1F3A" fillOpacity="0.65" />
-          <circle cx="164" cy="297" r="4.5" fill="#FFFFFF" />
-          {/* Hanging forked bookmark ribbons */}
-          <path d="M150 310V378L158 370L166 378V310H150Z" fill="#20A4E2" />
-          <path d="M114 336V384L121 377L128 384V336H114Z" fill="#FFBF23" />
-        </g>
-
-        {/* Sparkles & editorial dots */}
-        <path d="M214 48L217 56L225 59L217 62L214 70L211 62L203 59L211 56L214 48Z" fill="#FFBF23" />
-        <path d="M484 166L486.5 172L492.5 174.5L486.5 177L484 183L481.5 177L475.5 174.5L481.5 172L484 166Z" fill="#20A4E2" />
-        <path d="M74 226L76.5 232L82.5 234.5L76.5 237L74 243L71.5 237L65.5 234.5L71.5 232L74 226Z" fill="#FFBF23" />
-        <circle cx="378" cy="54" r="5" fill="#20A4E2" />
-        <circle cx="294" cy="356" r="5" fill="#EAF4FD" />
-        <circle cx="420" cy="340" r="4.5" fill="#FFBF23" />
-      </svg>
-    );
-  }
-
-  if (slug === 'meeting-to-actions') {
-    return (
-      <svg
-        viewBox="0 0 540 400"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        focusable="false"
-        className={className}
-      >
-        {/* Organic arch + wave blob backdrop */}
-        <path
-          d="M66 322C40 274 44 190 82 126C120 62 204 38 296 42C388 46 462 94 480 172C498 250 450 334 366 358C282 382 92 370 66 322Z"
-          fill="#122B4D"
-        />
-        <path
-          d="M110 340V148C110 92 156 48 212 48H352C408 48 454 92 454 148V340H110Z"
-          fill="#173863"
-        />
-        <circle cx="436" cy="272" r="44" fill="#20A4E2" fillOpacity="0.16" />
-
-        {/* Clock & Calendar shape (top-left, breaking edge) */}
-        <g>
-          <rect x="44" y="64" width="54" height="58" rx="10" fill="#061326" fillOpacity="0.4" />
-          <rect x="38" y="58" width="54" height="58" rx="10" fill="#FFFFFF" />
-          <path d="M38 68C38 62.4772 42.4772 58 48 58H82C87.5228 58 92 62.4772 92 68V75H38V68Z" fill="#FFBF23" />
-          <circle cx="52" cy="88" r="3" fill="#20A4E2" />
-          <circle cx="65" cy="88" r="3" fill="#CBE6FA" />
-          <circle cx="78" cy="88" r="3" fill="#CBE6FA" />
-          <circle cx="52" cy="102" r="3" fill="#CBE6FA" />
-          <circle cx="65" cy="102" r="3" fill="#FFBF23" />
-          <circle cx="78" cy="102" r="3" fill="#20A4E2" />
-
-          <circle cx="100" cy="106" r="20" fill="#061326" fillOpacity="0.42" />
-          <circle cx="96" cy="102" r="20" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="3" />
-          <path d="M96 91V102L104 106" stroke="#0B1F3A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="96" cy="102" r="2.8" fill="#FFBF23" />
-        </g>
-
-        {/* Whiteboard with abstract diagram/chart shapes (top-center, breaking top edge) */}
-        <g>
-          <rect x="148" y="34" width="194" height="118" rx="14" fill="#061326" fillOpacity="0.42" />
-          <rect x="142" y="28" width="194" height="118" rx="14" fill="#FFFFFF" stroke="#CBE6FA" strokeWidth="3" />
-          {/* Abstract flowchart boxes & arrows */}
-          <rect x="160" y="48" width="44" height="24" rx="6" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="2" />
-          <path d="M206 60H222M217 55L222 60L217 65" stroke="#20A4E2" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="226" y="48" width="44" height="24" rx="6" fill="#FFBF23" />
-          {/* Mini abstract rising bars */}
-          <rect x="284" y="64" width="9" height="22" rx="3" fill="#CBE6FA" />
-          <rect x="297" y="54" width="9" height="32" rx="3" fill="#20A4E2" />
-          <rect x="310" y="44" width="9" height="42" rx="3" fill="#FFBF23" />
-          {/* Abstract bullet bars below */}
-          <circle cx="166" cy="96" r="4" fill="#20A4E2" />
-          <rect x="176" y="93" width="84" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.7" />
-          <circle cx="166" cy="114" r="4" fill="#FFBF23" />
-          <rect x="176" y="111" width="66" height="6" rx="3" fill="#CBE6FA" />
-          {/* Whiteboard tray */}
-          <rect x="196" y="144" width="86" height="6" rx="3" fill="#147BB5" />
-        </g>
-
-        {/* Playful paper-cut sticky notes on & beside whiteboard */}
-        <g transform="translate(114 114) rotate(-8)">
-          <rect x="4" y="4" width="38" height="38" rx="6" fill="#061326" fillOpacity="0.35" />
-          <rect x="0" y="0" width="38" height="38" rx="6" fill="#FFBF23" />
-          <rect x="7" y="12" width="24" height="4" rx="2" fill="#0B1F3A" />
-          <rect x="7" y="21" width="18" height="4" rx="2" fill="#0B1F3A" fillOpacity="0.55" />
-        </g>
-        <g transform="translate(310 104) rotate(7)">
-          <rect x="4" y="4" width="38" height="38" rx="6" fill="#061326" fillOpacity="0.35" />
-          <rect x="0" y="0" width="38" height="38" rx="6" fill="#20A4E2" />
-          <rect x="7" y="12" width="24" height="4" rx="2" fill="#FFFFFF" />
-          <rect x="7" y="21" width="16" height="4" rx="2" fill="#FFFFFF" fillOpacity="0.7" />
-        </g>
-
-        {/* Video-call screen shape (upper-right, breaking arch edge) */}
-        <g>
-          <rect x="378" y="64" width="128" height="96" rx="14" fill="#061326" fillOpacity="0.45" />
-          <rect x="372" y="58" width="128" height="96" rx="14" fill="#FFFFFF" />
-          <rect x="380" y="66" width="112" height="66" rx="9" fill="#EAF4FD" />
-          {/* Remote participant silhouette inside screen */}
-          <circle cx="436" cy="90" r="14" fill="#C68642" />
-          <path d="M422 86C424 76 436 72 448 78C450 81 450 85 449 87C441 81 429 81 422 86Z" fill="#1F1815" />
-          <path d="M408 132C410 112 422 106 436 106C450 106 462 112 464 132H408Z" fill="#20A4E2" />
-          {/* Tiny camera indicator & call-control dots (no icons/letters) */}
-          <circle cx="482" cy="75" r="3.5" fill="#FFBF23" />
-          <circle cx="420" cy="143" r="4.5" fill="#20A4E2" />
-          <circle cx="436" cy="143" r="4.5" fill="#FFBF23" />
-          <circle cx="452" cy="143" r="4.5" fill="#0B1F3A" />
-        </g>
-
-        {/* Speech bubbles above participants */}
-        <g>
-          <path
-            d="M174 166H246C252 166 256 170 256 176V192C256 198 252 202 246 202H206L194 212V202H174C168 202 164 198 164 192V176C164 170 168 166 174 166Z"
-            fill="#FFBF23"
-          />
-          <rect x="178" y="178" width="54" height="5" rx="2.5" fill="#0B1F3A" />
-          <rect x="178" y="188" width="38" height="4.5" rx="2.25" fill="#0B1F3A" fillOpacity="0.5" />
-
-          <path
-            d="M274 158H348C354 158 358 162 358 168V184C358 190 354 194 348 194H324L336 204V194H274C268 194 264 190 264 184V168C264 162 268 158 274 158Z"
-            fill="#EAF4FD"
-          />
-          <rect x="278" y="170" width="60" height="5" rx="2.5" fill="#20A4E2" />
-          <rect x="278" y="180" width="42" height="4.5" rx="2.25" fill="#0B1F3A" fillOpacity="0.45" />
-        </g>
-
-        {/* Three diverse people around the meeting table */}
-        {/* Person 1 (left): Peach-light skin, dark bob hair, sky-blue blazer */}
-        <g>
-          <path d="M116 244C114 214 130 198 148 198C166 198 180 214 178 244H116Z" fill="#2B1D19" />
-          <rect x="140" y="242" width="14" height="18" rx="7" fill="#E3B16E" />
-          <circle cx="147" cy="226" r="21" fill="#F1C27D" />
-          <path d="M126 222C130 206 150 202 167 212C169 216 169 220 168 224C157 215 138 214 126 222Z" fill="#2B1D19" />
-          <circle cx="142" cy="227" r="2" fill="#181A24" />
-          <circle cx="155" cy="227" r="2" fill="#181A24" />
-          <path d="M145 235C148 237.5 151 237.5 154 235" stroke="#8C5932" strokeWidth="2" strokeLinecap="round" />
-          <path d="M98 306C100 268 118 252 147 252C176 252 194 268 196 306H98Z" fill="#20A4E2" />
-          <path d="M137 252L147 268L157 252H137Z" fill="#FFFFFF" />
-        </g>
-
-        {/* Person 2 (center): Deep warm brown skin, coily hair, amber sweater */}
-        <g>
-          <circle cx="256" cy="212" r="27" fill="#181A24" />
-          <rect x="249" y="238" width="14" height="18" rx="7" fill="#70421B" />
-          <circle cx="256" cy="224" r="21" fill="#8D5524" />
-          <path d="M236 218C240 204 256 200 274 208C276 212 276 216 275 219C264 211 248 211 236 218Z" fill="#181A24" />
-          <circle cx="250" cy="225" r="2" fill="#181A24" />
-          <circle cx="263" cy="225" r="2" fill="#181A24" />
-          <path d="M253 233C256 235.5 260 235.5 263 233" stroke="#4D290D" strokeWidth="2" strokeLinecap="round" />
-          <path d="M206 306C208 266 226 250 256 250C286 250 304 266 306 306H206Z" fill="#FFBF23" />
-          <path d="M244 250C248 260 264 260 268 250" stroke="#0B1F3A" strokeOpacity="0.25" strokeWidth="3" strokeLinecap="round" />
-        </g>
-
-        {/* Person 3 (right): Olive-tan skin, neat dark hair, crisp white shirt + navy cardigan */}
-        <g>
-          <circle cx="364" cy="218" r="22" fill="#1F1815" />
-          <rect x="357" y="242" width="14" height="18" rx="7" fill="#AE7032" />
-          <circle cx="364" cy="226" r="21" fill="#C68642" />
-          <path d="M344 221C348 206 368 202 383 212C385 215 385 219 384 222C374 213 355 213 344 221Z" fill="#1F1815" />
-          <circle cx="358" cy="227" r="2" fill="#181A24" />
-          <circle cx="371" cy="227" r="2" fill="#181A24" />
-          <path d="M361 235C364 237.5 368 237.5 371 235" stroke="#6F3E1C" strokeWidth="2" strokeLinecap="round" />
-          <path d="M316 306C318 268 336 252 364 252C392 252 410 268 412 306H316Z" fill="#147BB5" />
-          <path d="M348 252H380L376 306H352L348 252Z" fill="#FFFFFF" />
-        </g>
-
-        {/* Meeting table */}
-        <g>
-          <path d="M68 310H438L452 332H54L68 310Z" fill="#061326" fillOpacity="0.45" />
-          <path d="M66 298H434L448 320H52L66 298Z" fill="#E7D8C9" />
-          <rect x="52" y="320" width="396" height="10" rx="4" fill="#C7B7A3" />
-          {/* Table legs */}
-          <rect x="96" y="330" width="12" height="36" rx="4" fill="#0B1F3A" />
-          <rect x="394" y="330" width="12" height="36" rx="4" fill="#0B1F3A" />
-
-          {/* Notebook on table */}
-          <rect x="224" y="294" width="66" height="16" rx="4" fill="#FFFFFF" />
-          <rect x="234" y="299" width="44" height="4" rx="2" fill="#20A4E2" />
-
-          {/* Coffee cups on table */}
-          <path d="M196 286H200C203 286 205 288 205 291C205 294 203 296 200 296H196" stroke="#FFFFFF" strokeWidth="2.8" />
-          <rect x="176" y="280" width="20" height="22" rx="5" fill="#FFFFFF" />
-          <rect x="179" y="286" width="14" height="4" rx="2" fill="#20A4E2" />
-
-          <path d="M332 286H336C339 286 341 288 341 291C341 294 339 296 336 296H332" stroke="#FFBF23" strokeWidth="2.8" />
-          <rect x="312" y="280" width="20" height="22" rx="5" fill="#FFBF23" />
-          <rect x="315" y="286" width="14" height="4" rx="2" fill="#FFFFFF" fillOpacity="0.7" />
-        </g>
-
-        {/* Potted plant (bottom-left foreground) */}
-        <g>
-          <path d="M62 320C50 298 38 286 28 284C40 274 58 284 66 306" fill="#20A4E2" />
-          <path d="M70 320C68 292 74 268 88 256C96 272 90 298 76 320" fill="#56C2F0" />
-          <path d="M52 318H88L82 358H58L52 318Z" fill="#E7D8C9" />
-          <rect x="48" y="312" width="44" height="9" rx="4.5" fill="#C7B7A3" />
-        </g>
-
-        {/* Floating Checklist Card (bottom-right foreground, breaking frame) */}
-        <g transform="translate(390 232) rotate(4)">
-          <rect x="8" y="8" width="118" height="134" rx="16" fill="#061326" fillOpacity="0.48" />
-          <rect x="0" y="0" width="118" height="134" rx="16" fill="#FFFFFF" />
-          <path d="M0 16C0 7.16344 7.16344 0 16 0H102C110.837 0 118 7.16344 118 16V26H0V16Z" fill="#20A4E2" />
-          <circle cx="18" cy="13" r="3.5" fill="#FFBF23" />
-          <rect x="28" y="10" width="54" height="6" rx="3" fill="#FFFFFF" />
-          {/* Action Row 1 */}
-          <circle cx="22" cy="48" r="8.5" fill="#FFBF23" />
-          <path d="M18.5 48L21 50.5L26 45.5" stroke="#0B1F3A" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="38" y="43" width="50" height="5.5" rx="2.75" fill="#0B1F3A" />
-          <circle cx="100" cy="46" r="5" fill="#20A4E2" />
-          {/* Action Row 2 */}
-          <circle cx="22" cy="78" r="8.5" fill="#20A4E2" />
-          <path d="M18.5 78L21 80.5L26 75.5" stroke="#FFFFFF" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="38" y="73" width="44" height="5.5" rx="2.75" fill="#0B1F3A" />
-          <circle cx="100" cy="76" r="5" fill="#FFBF23" />
-          {/* Action Row 3 */}
-          <circle cx="22" cy="108" r="8.5" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="2" />
-          <rect x="38" y="103" width="54" height="5.5" rx="2.75" fill="#CBE6FA" />
-          <circle cx="100" cy="106" r="5" fill="#147BB5" />
+          <path d="M72 308C60 286 48 274 36 270C50 262 68 272 76 296" fill="#20A4E2" />
+          <path d="M80 308C78 280 84 256 98 244C106 260 100 286 86 308" fill="#56C2F0" />
+          <path d="M62 306H98L92 346H68L62 306Z" fill="#E7D8C9" />
+          <rect x="58" y="300" width="44" height="9" rx="4.5" fill="#C7B7A3" />
         </g>
 
         {/* Sparkles & accents */}
-        <path d="M356 38L358.5 44L364.5 46.5L358.5 49L356 55L353.5 49L347.5 46.5L353.5 44L356 38Z" fill="#FFBF23" />
-        <path d="M494 186L496.5 192L502.5 194.5L496.5 197L494 203L491.5 197L485.5 194.5L491.5 192L494 186Z" fill="#20A4E2" />
-        <circle cx="122" cy="48" r="4.5" fill="#20A4E2" />
-        <circle cx="282" cy="364" r="5" fill="#FFBF23" />
+        <path d="M214 48L217 56L225 59L217 62L214 70L211 62L203 59L211 56L214 48Z" fill="#FFBF23" />
+        <path d="M490 166L492.5 172L498.5 174.5L492.5 177L490 183L487.5 177L481.5 174.5L487.5 172L490 166Z" fill="#20A4E2" />
+        <circle cx="366" cy="52" r="5" fill="#20A4E2" />
+        <circle cx="446" cy="342" r="5" fill="#FFBF23" />
       </svg>
     );
   }
 
-  // quote-draft
+  // property-maintenance
   return (
     <svg
       viewBox="0 0 540 400"
@@ -680,191 +453,141 @@ export function DemoHeroScene({
       focusable="false"
       className={className}
     >
-      {/* Layered organic arch + curved blob backdrop (no rectangular box) */}
+      {/* Organic layered arch + curved blob backdrop */}
       <path
-        d="M72 326C42 276 50 184 92 120C134 56 220 34 312 46C404 58 470 116 476 196C482 276 424 348 334 362C244 376 102 376 72 326Z"
+        d="M66 322C40 274 44 190 82 126C120 62 204 38 296 42C388 46 462 94 480 172C498 250 450 334 366 358C282 382 92 370 66 322Z"
         fill="#122B4D"
       />
       <path
-        d="M128 346V148C128 88 176 44 236 44H324C384 44 432 88 432 148V346H128Z"
+        d="M114 342V148C114 92 160 48 216 48H350C406 48 452 92 452 148V342H114Z"
         fill="#173863"
       />
-      <circle cx="428" cy="148" r="48" fill="#FFBF23" fillOpacity="0.14" />
-      <circle cx="102" cy="176" r="42" fill="#20A4E2" fillOpacity="0.18" />
+      <circle cx="436" cy="144" r="48" fill="#FFBF23" fillOpacity="0.14" />
+      <circle cx="96" cy="240" r="44" fill="#20A4E2" fillOpacity="0.18" />
 
-      {/* Blank Price Tag dangling at top-right (breaking arch edge — ZERO text) */}
+      {/* Multi-unit apartment building cut-out (left-center, breaking top edge slightly) */}
       <g>
-        <path d="M446 28C446 42 454 50 456 62" stroke="#EAF4FD" strokeWidth="2.5" strokeLinecap="round" />
-        <g transform="translate(422 52) rotate(12)">
-          <path d="M24 6L60 6L82 32V98C82 104 78 108 72 108H12C6 108 2 104 2 98V32L24 6Z" fill="#061326" fillOpacity="0.45" />
-          <path d="M18 0H54L76 26V92C76 98 72 102 66 102H6C0 102 -4 98 -4 92V26L18 0Z" fill="#FFBF23" />
-          <circle cx="36" cy="20" r="6" fill="#0B1F3A" />
-          {/* Clean blank white price field (no text or currency symbol) */}
-          <rect x="8" y="42" width="56" height="30" rx="7" fill="#FFFFFF" />
-          <rect x="18" y="80" width="36" height="5" rx="2.5" fill="#0B1F3A" fillOpacity="0.35" />
-        </g>
+        <rect x="64" y="88" width="136" height="236" rx="14" fill="#061326" fillOpacity="0.46" />
+        <rect x="56" y="80" width="136" height="236" rx="14" fill="#1B3B66" stroke="#20A4E2" strokeWidth="3" />
+        {/* Rooftop trim */}
+        <rect x="48" y="72" width="152" height="14" rx="6" fill="#EAF4FD" />
+        {/* Lit windows grid */}
+        <rect x="74" y="102" width="24" height="22" rx="5" fill="#FFBF23" />
+        <rect x="112" y="102" width="24" height="22" rx="5" fill="#EAF4FD" />
+        <rect x="150" y="102" width="24" height="22" rx="5" fill="#20A4E2" />
+
+        <rect x="74" y="138" width="24" height="22" rx="5" fill="#EAF4FD" />
+        <rect x="112" y="138" width="24" height="22" rx="5" fill="#FFBF23" />
+        <rect x="150" y="138" width="24" height="22" rx="5" fill="#EAF4FD" />
+
+        <rect x="74" y="174" width="24" height="22" rx="5" fill="#20A4E2" />
+        <rect x="112" y="174" width="24" height="22" rx="5" fill="#EAF4FD" />
+        <rect x="150" y="174" width="24" height="22" rx="5" fill="#FFBF23" />
+
+        <rect x="74" y="210" width="24" height="22" rx="5" fill="#EAF4FD" />
+        <rect x="112" y="210" width="24" height="22" rx="5" fill="#20A4E2" />
+        <rect x="150" y="210" width="24" height="22" rx="5" fill="#EAF4FD" />
+
+        {/* Entrance doorway */}
+        <rect x="108" y="256" width="32" height="60" rx="6" fill="#20A4E2" />
+        <circle cx="132" cy="288" r="3" fill="#FFBF23" />
       </g>
 
-      {/* Person drafting on the left */}
+      {/* Incoming tenant request speech bubbles with wrench & water droplet icons (top-center) */}
       <g>
-        {/* Warm dark-brown ponytail */}
-        <circle cx="108" cy="148" r="18" fill="#3B261D" />
-        <circle cx="136" cy="154" r="24" fill="#3B261D" />
-        {/* Neck */}
-        <rect x="128" y="182" width="16" height="20" rx="8" fill="#E3B16E" />
-        {/* Head */}
-        <circle cx="138" cy="162" r="24" fill="#F1C27D" />
-        <path d="M114 156C118 138 138 134 158 144C162 148 163 153 162 158C150 148 129 148 114 156Z" fill="#3B261D" />
-        <circle cx="134" cy="163" r="2.2" fill="#181A24" />
-        <circle cx="148" cy="163" r="2.2" fill="#181A24" />
-        <path d="M137 173C140 176 144 176 147 173" stroke="#8C5932" strokeWidth="2.2" strokeLinecap="round" />
-
-        {/* Sky-blue blouse */}
         <path
-          d="M78 292C80 232 104 202 140 202C176 202 198 232 200 292H78Z"
-          fill="#20A4E2"
+          d="M214 54H312C320 54 326 60 326 68V98C326 106 320 112 312 112H252L234 126V112H214C206 112 200 106 200 98V68C200 60 206 54 214 54Z"
+          fill="#061326"
+          fillOpacity="0.4"
         />
-        <path d="M126 202L140 220L154 202H126Z" fill="#FFFFFF" />
-        {/* Reaching arm towards oversized draft */}
-        <path d="M168 236L194 226" stroke="#20A4E2" strokeWidth="18" strokeLinecap="round" />
-      </g>
-
-      {/* Oversized Quote / Report Sheet (center hero element) */}
-      <g>
-        {/* Offset shadow + backing sheet */}
-        <rect x="206" y="74" width="194" height="254" rx="18" fill="#061326" fillOpacity="0.46" />
-        <rect x="200" y="66" width="194" height="254" rx="18" fill="#CBE6FA" />
-        <rect x="188" y="56" width="194" height="254" rx="18" fill="#FFFFFF" />
-
-        {/* Report header block */}
-        <rect x="208" y="76" width="84" height="10" rx="5" fill="#0B1F3A" />
-        <rect x="208" y="92" width="124" height="6" rx="3" fill="#CBE6FA" />
-        <rect x="344" y="74" width="22" height="22" rx="6" fill="#20A4E2" />
-
-        {/* Abstract Pie / Donut Chart + Ascending Bar Chart side-by-side */}
-        <rect x="208" y="112" width="154" height="82" rx="12" fill="#EAF4FD" />
-
-        {/* Pie chart (left half of chart panel) */}
-        <circle cx="248" cy="153" r="24" fill="#20A4E2" />
-        <path d="M248 153V129A24 24 0 0 1 271.5 158L248 153Z" fill="#FFBF23" />
-        <path d="M248 153L271.5 158A24 24 0 0 1 248 177V153Z" fill="#147BB5" />
-        <circle cx="248" cy="153" r="10" fill="#EAF4FD" />
-
-        {/* Bar chart (right half of chart panel) */}
-        <rect x="292" y="156" width="12" height="20" rx="4" fill="#CBE6FA" />
-        <rect x="308" y="144" width="12" height="32" rx="4" fill="#20A4E2" />
-        <rect x="324" y="150" width="12" height="26" rx="4" fill="#147BB5" />
-        <rect x="340" y="130" width="12" height="46" rx="4" fill="#FFBF23" />
-
-        {/* Abstract scope lines */}
-        <circle cx="214" cy="212" r="4" fill="#20A4E2" />
-        <rect x="226" y="209" width="118" height="6" rx="3" fill="#0B1F3A" fillOpacity="0.75" />
-        <circle cx="214" cy="228" r="4" fill="#20A4E2" />
-        <rect x="226" y="225" width="96" height="6" rx="3" fill="#CBE6FA" />
-
-        {/* Timeline with milestone dots */}
-        <line x1="216" y1="262" x2="354" y2="262" stroke="#CBE6FA" strokeWidth="4" strokeLinecap="round" />
-        <line x1="216" y1="262" x2="310" y2="262" stroke="#20A4E2" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="216" cy="262" r="7" fill="#20A4E2" />
-        <circle cx="262" cy="262" r="7" fill="#20A4E2" />
-        <circle cx="308" cy="262" r="8" fill="#FFBF23" stroke="#0B1F3A" strokeWidth="2.5" />
-        <circle cx="354" cy="262" r="7" fill="#FFFFFF" stroke="#20A4E2" strokeWidth="3" />
-        <rect x="208" y="278" width="24" height="5" rx="2.5" fill="#CBE6FA" />
-        <rect x="250" y="278" width="24" height="5" rx="2.5" fill="#CBE6FA" />
-        <rect x="296" y="278" width="24" height="5" rx="2.5" fill="#FFBF23" />
-        <rect x="340" y="278" width="24" height="5" rx="2.5" fill="#CBE6FA" />
-
-        {/* Person's hand resting naturally on the edge of the oversized draft */}
-        <ellipse cx="192" cy="226" rx="11" ry="8" fill="#F1C27D" />
-      </g>
-
-      {/* Ruler & Pencil overlapping right side of the oversized sheet */}
-      <g>
-        {/* Straight Ruler with tick marks only (no numbers) */}
-        <g transform="translate(364 128) rotate(14)">
-          <rect x="6" y="6" width="26" height="148" rx="6" fill="#061326" fillOpacity="0.38" />
-          <rect x="0" y="0" width="26" height="148" rx="6" fill="#EAF4FD" stroke="#20A4E2" strokeWidth="2" />
-          <path
-            d="M0 18H10M0 32H7M0 46H10M0 60H7M0 74H10M0 88H7M0 102H10M0 116H7M0 130H10"
-            stroke="#20A4E2"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </g>
-
-        {/* Long Amber Drafting Pencil */}
-        <g transform="translate(414 148) rotate(24)">
-          <rect x="5" y="6" width="16" height="132" rx="5" fill="#061326" fillOpacity="0.4" />
-          {/* Eraser */}
-          <rect x="0" y="0" width="16" height="14" rx="4" fill="#E7D8C9" />
-          {/* Metal ferrule */}
-          <rect x="0" y="12" width="16" height="10" fill="#FFFFFF" />
-          {/* Pencil shaft */}
-          <rect x="0" y="22" width="16" height="92" fill="#FFBF23" />
-          <rect x="6" y="22" width="4" height="92" fill="#E5A10C" />
-          {/* Sharpened wood tip + graphite point */}
-          <path d="M0 114H16L8 136L0 114Z" fill="#E7D8C9" />
-          <path d="M4.5 126H11.5L8 136L4.5 126Z" fill="#0B1F3A" />
-        </g>
-      </g>
-
-      {/* Calculator shown with dots only (bottom-left foreground, breaking edge) */}
-      <g transform="translate(46 254) rotate(-8)">
-        <rect x="8" y="8" width="96" height="118" rx="16" fill="#061326" fillOpacity="0.48" />
-        <rect x="0" y="0" width="96" height="118" rx="16" fill="#1B3B66" stroke="#20A4E2" strokeWidth="2.5" />
-        {/* Display bar (abstract only, zero digits) */}
-        <rect x="12" y="14" width="72" height="24" rx="7" fill="#EAF4FD" />
-        <rect x="44" y="23" width="32" height="6" rx="3" fill="#20A4E2" />
-        {/* 3x4 keypad grid of dots */}
-        <circle cx="24" cy="54" r="6" fill="#FFFFFF" />
-        <circle cx="48" cy="54" r="6" fill="#FFFFFF" />
-        <circle cx="72" cy="54" r="6" fill="#20A4E2" />
-
-        <circle cx="24" cy="74" r="6" fill="#FFFFFF" />
-        <circle cx="48" cy="74" r="6" fill="#FFFFFF" />
-        <circle cx="72" cy="74" r="6" fill="#20A4E2" />
-
-        <circle cx="24" cy="94" r="6" fill="#FFFFFF" />
-        <circle cx="48" cy="94" r="6" fill="#FFFFFF" />
-        <circle cx="72" cy="94" r="7" fill="#FFBF23" />
-      </g>
-
-      {/* Envelope ready to send (bottom-right) */}
-      <g transform="translate(384 282) rotate(-6)">
-        <rect x="6" y="6" width="112" height="70" rx="11" fill="#061326" fillOpacity="0.46" />
-        <rect x="0" y="0" width="112" height="70" rx="11" fill="#FFFFFF" />
-        <path d="M4 5L56 41L108 5" stroke="#20A4E2" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 65L38 36M108 65L74 36" stroke="#CBE6FA" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="56" cy="40" r="8" fill="#FFBF23" />
-      </g>
-
-      {/* Checkmark Approval Seal / Stamp overlapping sheet & envelope */}
-      <g transform="translate(322 254)">
-        {/* Ribbon tails */}
-        <path d="M22 52L14 86L28 78L36 88L40 54" fill="#FFBF23" />
-        <path d="M52 52L60 86L46 78L38 88L34 54" fill="#E5A10C" />
-        {/* Seal shadow */}
-        <circle cx="41" cy="39" r="32" fill="#061326" fillOpacity="0.45" />
-        {/* Outer sky-blue stamp circle + amber inner ring */}
-        <circle cx="36" cy="34" r="32" fill="#20A4E2" stroke="#FFFFFF" strokeWidth="3.5" />
-        <circle cx="36" cy="34" r="23" stroke="#FFBF23" strokeWidth="2.5" strokeDasharray="5 4" />
-        {/* Bold checkmark */}
         <path
-          d="M24 34.5L32.5 43L49 26.5"
-          stroke="#FFFFFF"
-          strokeWidth="5.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M208 48H306C314 48 320 54 320 62V92C320 100 314 106 306 106H246L228 120V106H208C200 106 194 100 194 92V62C194 54 200 48 208 48Z"
+          fill="#EAF4FD"
         />
+        {/* Water droplet icon */}
+        <path d="M224 64C224 64 214 77 214 83C214 88.5 218.5 93 224 93C229.5 93 234 88.5 234 83C234 77 224 64 224 64Z" fill="#20A4E2" />
+        <rect x="246" y="68" width="56" height="6.5" rx="3.25" fill="#0B1F3A" />
+        <rect x="246" y="81" width="42" height="5.5" rx="2.75" fill="#20A4E2" fillOpacity="0.55" />
       </g>
 
-      {/* Sparkles & dots accents */}
-      <path d="M168 48L171 55L178 58L171 61L168 68L165 61L158 58L165 55L168 48Z" fill="#FFBF23" />
-      <path d="M498 228L500.5 234L506.5 236.5L500.5 239L498 245L495.5 239L489.5 236.5L495.5 234L498 228Z" fill="#20A4E2" />
-      <path d="M64 198L66.5 204L72.5 206.5L66.5 209L64 215L61.5 209L55.5 206.5L61.5 204L64 198Z" fill="#FFBF23" />
-      <circle cx="394" cy="48" r="5" fill="#20A4E2" />
-      <circle cx="192" cy="356" r="5" fill="#EAF4FD" />
-      <circle cx="478" cy="196" r="4.5" fill="#FFBF23" />
+      {/* Urgency Triage Signal Card (upper-right, breaking arch edge) */}
+      <g transform="translate(362 66) rotate(5)">
+        <rect x="8" y="8" width="132" height="92" rx="16" fill="#061326" fillOpacity="0.45" />
+        <rect x="0" y="0" width="132" height="92" rx="16" fill="#FFBF23" />
+        {/* Priority signal badge */}
+        <circle cx="28" cy="30" r="12" fill="#0B1F3A" />
+        <rect x="26" y="22" width="4" height="10" rx="2" fill="#FFBF23" />
+        <circle cx="28" cy="36" r="2.2" fill="#FFBF23" />
+        <rect x="50" y="22" width="64" height="7" rx="3.5" fill="#0B1F3A" />
+        <rect x="50" y="35" width="44" height="5.5" rx="2.75" fill="#0B1F3A" fillOpacity="0.55" />
+        {/* Priority meter dots */}
+        <rect x="18" y="58" width="96" height="18" rx="9" fill="#FFFFFF" />
+        <circle cx="34" cy="67" r="5" fill="#20A4E2" />
+        <circle cx="52" cy="67" r="5" fill="#20A4E2" />
+        <circle cx="70" cy="67" r="5" fill="#FFBF23" />
+        <rect x="84" y="64" width="20" height="6" rx="3" fill="#0B1F3A" />
+      </g>
+
+      {/* Property Manager (center) */}
+      <g>
+        <circle cx="274" cy="166" r="29" fill="#1F1815" />
+        <rect x="265" y="196" width="18" height="20" rx="9" fill="#B57438" />
+        <circle cx="274" cy="176" r="24" fill="#C68642" />
+        <path d="M250 171C254 152 272 146 292 154C297 158 298 164 297 170C286 160 265 160 250 171Z" fill="#1F1815" />
+        <circle cx="268" cy="177" r="2.2" fill="#181A24" />
+        <circle cx="283" cy="177" r="2.2" fill="#181A24" />
+        <path d="M271 187C274 190 279 190 282 187" stroke="#6F3E1C" strokeWidth="2.2" strokeLinecap="round" />
+
+        {/* Amber cardigan over white shirt */}
+        <path d="M214 316C216 254 238 220 274 220C310 220 332 254 334 316H214Z" fill="#FFBF23" />
+        <path d="M256 220H292L288 316H260L256 220Z" fill="#FFFFFF" />
+        {/* Tablet held by manager */}
+        <rect x="234" y="264" width="84" height="54" rx="10" fill="#0B1F3A" stroke="#20A4E2" strokeWidth="2.5" />
+        <rect x="246" y="276" width="44" height="6" rx="3" fill="#EAF4FD" />
+        <rect x="246" y="288" width="58" height="6" rx="3" fill="#20A4E2" />
+        <rect x="246" y="300" width="32" height="6" rx="3" fill="#FFBF23" />
+      </g>
+
+      {/* Draft Work Order & Vendor Dispatch Checklist (bottom-right foreground, breaking frame) */}
+      <g transform="translate(380 198) rotate(4)">
+        <rect x="8" y="12" width="124" height="156" rx="16" fill="#061326" fillOpacity="0.48" />
+        <rect x="0" y="6" width="124" height="156" rx="16" fill="#FFFFFF" />
+        <rect x="38" y="0" width="48" height="18" rx="6" fill="#20A4E2" />
+        <circle cx="62" cy="9" r="3.5" fill="#FFBF23" />
+        {/* Wrench silhouette header accent */}
+        <circle cx="28" cy="42" r="10" fill="#EAF4FD" />
+        <path d="M24 46L32 38" stroke="#20A4E2" strokeWidth="3.2" strokeLinecap="round" />
+        <rect x="46" y="36" width="60" height="7" rx="3.5" fill="#0B1F3A" />
+        <rect x="46" y="47" width="40" height="5" rx="2.5" fill="#CBE6FA" />
+        {/* Checklist items */}
+        <circle cx="26" cy="80" r="9" fill="#20A4E2" />
+        <path d="M22.5 80L25 82.5L30 77.5" stroke="#FFFFFF" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="44" y="75" width="62" height="6" rx="3" fill="#0B1F3A" />
+        <rect x="44" y="85" width="44" height="4.5" rx="2.25" fill="#CBE6FA" />
+
+        <circle cx="26" cy="116" r="9" fill="#FFBF23" />
+        <path d="M22.5 116L25 118.5L30 113.5" stroke="#0B1F3A" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="44" y="111" width="56" height="6" rx="3" fill="#0B1F3A" />
+        <rect x="44" y="121" width="38" height="4.5" rx="2.25" fill="#CBE6FA" />
+
+        <rect x="18" y="138" width="88" height="12" rx="6" fill="#EAF4FD" />
+      </g>
+
+      {/* House-key cut-out emblem (bottom-left foreground) */}
+      <g transform="translate(38 296) rotate(-14)">
+        <circle cx="28" cy="26" r="20" fill="#061326" fillOpacity="0.45" />
+        <circle cx="24" cy="22" r="20" fill="#FFBF23" />
+        <circle cx="24" cy="22" r="7" fill="#0B1F3A" />
+        <rect x="40" y="17" width="44" height="10" rx="4" fill="#FFBF23" />
+        <rect x="64" y="27" width="7" height="10" rx="2" fill="#E5A10C" />
+        <rect x="75" y="27" width="7" height="13" rx="2" fill="#E5A10C" />
+      </g>
+
+      {/* Sparkles & dots */}
+      <path d="M342 42L345 49L352 52L345 55L342 62L339 55L332 52L339 49L342 42Z" fill="#FFBF23" />
+      <path d="M498 178L500.5 184L506.5 186.5L500.5 189L498 195L495.5 189L489.5 186.5L495.5 184L498 178Z" fill="#20A4E2" />
+      <circle cx="152" cy="46" r="5" fill="#20A4E2" />
+      <circle cx="272" cy="356" r="5" fill="#FFBF23" />
     </svg>
   );
 }

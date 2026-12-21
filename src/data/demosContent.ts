@@ -1,19 +1,20 @@
 /**
  * Business-level content and SEO metadata for the Mentra Inc /demos index
- * and its four dedicated step-by-step sub-pages.
+ * and its four dedicated niche demo sub-pages.
  *
  * Copy policy: high-level working agreements and measurable pilot outcomes only —
- * never include prompts, model/tool names, APIs, code, or implementation recipes.
+ * never include prompts, model/tool names, APIs, code, or implementation recipes,
+ * and never invent client names, testimonials, or claimed percentage savings.
  */
 
 export type DemoSlug =
-  | 'inbox-to-action'
-  | 'document-qa'
-  | 'meeting-to-actions'
-  | 'quote-draft';
+  | 'cafe-prep'
+  | 'tire-store'
+  | 'dental-intake'
+  | 'property-maintenance';
 
 export const DEMO_DISCLAIMER_FULL =
-  'Demo only — sample data. Outputs are drafts for human review and approval — nothing is sent, filed, or acted on automatically.';
+  'Demo only — sample data. Outputs are drafts for human review and approval — nothing is ordered, booked, sent, dispatched, or charged automatically.';
 
 export interface DemoSetupGroup {
   label: string;
@@ -23,6 +24,7 @@ export interface DemoSetupGroup {
 export interface DemoDefinition {
   slug: DemoSlug;
   order: number;
+  nicheLabel: string;
   routePath: string;
   name: string;
   shortLabel: string;
@@ -37,20 +39,16 @@ export interface DemoDefinition {
     intro: string;
     points: readonly string[];
   };
-  step2Noticed: {
-    intro: string;
-    points: readonly string[];
-  };
-  step3Setup: {
+  step2Setup: {
     intro: string;
     agreements: readonly DemoSetupGroup[];
   };
-  step4Guardrails: {
+  step3Guardrails: {
     humanChecks: readonly string[];
     neverAutonomous: readonly string[];
     escalateWhen: readonly string[];
   };
-  step5Result: {
+  step4Result: {
     expectedOutcome: string;
     metricsNote: string;
     metrics: readonly string[];
@@ -61,400 +59,368 @@ export interface DemoDefinition {
 
 export const DEMO_LIST: readonly DemoDefinition[] = [
   {
-    slug: 'inbox-to-action',
+    slug: 'cafe-prep',
     order: 1,
-    routePath: '/demos/inbox-to-action',
-    name: 'Inbox-to-Action Agent',
-    shortLabel: 'Inbox-to-Action',
-    seoTitle: 'Inbox-to-Action Agent Demo | Mentra Inc',
+    nicheLabel: 'Cafés & coffee shops',
+    routePath: '/demos/cafe-prep',
+    name: 'Café Prep & Ordering Assistant',
+    shortLabel: 'Café Prep & Ordering',
+    seoTitle: 'Café Prep & Ordering Assistant Demo | Mentra Inc',
     seoDescription:
-      'Step-by-step browser demo showing how an incoming client email becomes a brief summary, an editable draft reply, and a task checklist for human approval.',
-    canonicalUrl: 'https://www.mentrainc.ca/demos/inbox-to-action',
-    deployedUrl: 'https://mentra-demos.pages.dev/inbox-to-action',
+      'See how a café turns recent sales, weather, stock counts, and par levels into a morning prep list and draft supplier order for manager approval.',
+    canonicalUrl: 'https://www.mentrainc.ca/demos/cafe-prep',
+    deployedUrl: 'https://mentra-demos.pages.dev/cafe-prep',
     heroPromise:
-      'Turn an incoming client email into a short summary, an editable draft reply, and a clear task checklist — ready for a person to review before anything is sent.',
+      'Turn recent sales, day-of-week patterns, weather, and current stock counts into a clear morning prep list, par-level check, and draft supplier order — ready for the manager to review before anything is prepped or ordered.',
     indexProblem:
-      'Client requests, deadlines, and questions sit buried inside long emails while replies start from a blank page.',
+      'Morning prep guesswork, rushed stock counts, and last-minute supplier orders lead to avoidable food waste or mid-rush stockouts.',
     indexOutcome:
-      'Measure minutes saved per email, first-response time, tasks captured, and edits needed before sending.',
+      'Baseline and measure food waste, stockouts, morning prep planning time, and supplier order accuracy.',
     step1Problem: {
       intro:
-        'Important client and partner requests rarely arrive as neat tickets. They arrive as multi-paragraph emails mixed with background context, side questions, and tight deadlines.',
+        'Before opening, café managers and lead baristas juggle pastry counts, milk and bean par levels, and supplier cut-off times while the first rush is already lining up.',
       points: [
-        'People re-read the same thread two or three times just to be sure they did not miss a date or attachment request.',
-        'Every reply starts from a blank compose window, even when the structure of the response is familiar.',
-        'Action items and follow-up dates stay trapped inside the inbox instead of making it onto a clear checklist.',
+        'Prep quantities often rely on memory or rough guesswork rather than recent day-of-week sales and the day’s weather.',
+        'Stock counts get scribbled on clipboards or group chats, making it easy to over-order perishables or miss a low-stock item until midday.',
+        'Supplier orders are assembled under time pressure, leading to either end-of-day food waste or frustrating stockouts on popular items.',
       ],
     },
-    step2Noticed: {
+    step2Setup: {
       intro:
-        'Across operations and client-service teams, the wasted time is rarely the final decision — it is the repetitive sorting before a person can decide.',
-      points: [
-        'Pulling out who asked, what they need, and when they need it repeats on dozens of messages every week.',
-        'Starting from a structured first draft cuts hesitation, while final judgment on tone, commitments, and exceptions still belongs strictly to a person.',
-        'Teams trust inbox support only when every reply stays in draft form until a human explicitly approves and sends it.',
-      ],
-    },
-    step3Setup: {
-      intro:
-        'Before building a real pilot around an inbox workflow, we sit down with your team and agree on four plain business rules.',
+        'Before piloting a prep and ordering workflow in a real café, we sit down with the owner or manager and agree on four practical business rules.',
       agreements: [
         {
           label: 'Agreed inputs',
           detail:
-            'Which inbox or message types are in scope (for example, new client enquiries or scheduling notes) and which sensitive threads stay completely excluded.',
+            'Recent daily sales by item, day of the week and local weather context, current on-hand stock count, and your shop’s agreed par levels and supplier cut-offs.',
         },
         {
           label: 'What a good output contains',
           detail:
-            'A short plain-language summary, an editable draft reply in your house tone, and a separate list of follow-up tasks with any stated dates.',
+            'A clean morning prep list by station, a clear par-level check flagging low or excess items, and an editable draft supplier order grouped by vendor.',
         },
         {
           label: 'Clear boundaries',
           detail:
-            'No pricing quotes, legal promises, or calendar commitments are invented or confirmed without explicit human sign-off.',
+            'No supplier order is ever placed, emailed, or paid automatically, and all food-safety, expiry, and allergen decisions stay strictly with staff.',
         },
         {
           label: 'Who reviews',
           detail:
-            'A named team member reviews, edits, and sends every message — nothing leaves the inbox automatically.',
+            'The café manager or shift lead checks quantities against physical shelves, adjusts for local events, and approves every prep sheet and vendor order.',
         },
       ],
     },
-    step4Guardrails: {
+    step3Guardrails: {
       humanChecks: [
-        'Verify recipient names, company details, dates, and times against the original message.',
-        'Check tone and confirm that no unintended promise, price, or deadline was implied in the draft.',
-        'Confirm which extracted tasks belong on your real schedule and assign owners.',
+        'Verify physical stock on hand, freshness, and shelf-life dates before finalizing the prep sheet.',
+        'Confirm food-safety handling, allergen separation, and ingredient substitutions directly with kitchen or bar staff.',
+        'Review every draft supplier order quantity, pack size, and delivery date before submitting it yourself.',
       ],
       neverAutonomous: [
-        'Never send an email or reply directly to a client without human approval.',
-        'Never commit to a delivery date, scope change, or price on your behalf.',
-        'Never file or delete original client correspondence automatically.',
+        'Never submit a supplier order, send a purchase email, or authorize a vendor payment automatically.',
+        'Never override food-safety, shelf-life, or allergen rules.',
+        'Never change recipes, par levels, or supplier minimums without explicit manager approval.',
       ],
       escalateWhen: [
-        'The message involves a complaint, contract dispute, legal request, or confidential personal data.',
-        'Key facts in the thread are ambiguous or contradict an earlier agreement.',
-        'Approval from a manager, legal, or finance contact is needed before answering.',
+        'A supplier is out of a core item or a delivery arrives short or damaged.',
+        'A local festival, holiday, catering order, or sudden weather shift breaks normal sales patterns.',
+        'Physical stock counts differ significantly from recent sales or spoilage logs.',
       ],
     },
-    step5Result: {
+    step4Result: {
       expectedOutcome:
-        'Instead of staring at a blank reply or re-reading long threads, your team starts each response with a concise summary, a usable draft to edit, and a checklist of commitments.',
+        'Managers start the shift with an organized prep sheet, clear par-level visibility, and a ready-to-review draft order — replacing hurried guesswork with a repeatable daily routine.',
       metricsNote:
-        'In a pilot, we baseline your current inbox handling first and measure these indicators against real cases rather than guessing at savings:',
+        'In a pilot, we baseline a few normal weeks first and measure these indicators against real shop records:',
       metrics: [
-        'Minutes spent per incoming email from first read to approved reply.',
-        'First-response turnaround time on routine client enquiries.',
-        'Share of client requests and deadlines accurately captured as follow-up tasks.',
-        'Amount of editing required on draft replies before a person approves and sends them.',
+        'Daily and weekly food waste tracked by category across perishables and baked goods.',
+        'Frequency of mid-shift stockouts on core drinks, milks, and baked items.',
+        'Minutes spent each morning building prep lists and compiling supplier orders.',
+        'Supplier order accuracy — fewer missed items, duplicate orders, or emergency top-up runs.',
       ],
     },
-    pilotCtaHeading: 'Want to pilot this on your real inbox workflow?',
+    pilotCtaHeading: 'Want a calmer morning prep and ordering routine for your café?',
     pilotCtaBody:
-      'In a 4-week One-Workflow AI Pilot, we map one email triage or drafting workflow with your team, agree on strict data and approval rules, and measure the time saved before you expand.',
+      'In a 4-week One-Workflow AI Pilot, we map your shop’s real stock counts, par levels, and supplier list, keep manager approval on every prep sheet and order, and measure waste and planning time before you expand.',
   },
   {
-    slug: 'document-qa',
+    slug: 'tire-store',
     order: 2,
-    routePath: '/demos/document-qa',
-    name: 'Document Q&A with citations',
-    shortLabel: 'Document Q&A',
-    seoTitle: 'Document Q&A with Citations Demo | Mentra Inc',
+    nicheLabel: 'Tire & auto service shops',
+    routePath: '/demos/tire-store',
+    name: 'Tire Store Service & Quote Assistant',
+    shortLabel: 'Tire Store Service & Quote',
+    seoTitle: 'Tire Store Service & Quote Assistant Demo | Mentra Inc',
     seoDescription:
-      'Step-by-step browser demo showing policy Q&A that answers strictly from an approved sample document with section citations, exact excerpts, and plain refusal when not covered.',
-    canonicalUrl: 'https://www.mentrainc.ca/demos/document-qa',
-    deployedUrl: 'https://mentra-demos.pages.dev/document-qa',
+      'See how a tire and auto service shop turns vehicle, tire size, and service inquiries into a fitment check summary, draft quote, and appointment request for staff approval.',
+    canonicalUrl: 'https://www.mentrainc.ca/demos/tire-store',
+    deployedUrl: 'https://mentra-demos.pages.dev/tire-store',
     heroPromise:
-      'Find answers directly from an approved policy with section citations and exact quoted wording — and get a plain "not covered" answer instead of a guess when the document does not say.',
+      'Turn seasonal tire and service inquiries into a structured vehicle and fitment summary, a clear draft quote, and an appointment request — ready for your counter staff to confirm before anything is promised.',
     indexProblem:
-      'Everyday policy answers sit buried in long PDFs, leading to slow searches, old versions, and inconsistent advice.',
+      'Seasonal changeover rushes flood the phone and inbox with fitment questions, stock checks, and appointment juggling at the front counter.',
     indexOutcome:
-      'Measure time-to-answer, share of answers with verified citations, and correct-answer vs. correct-refusal rates.',
+      'Baseline and measure first-response time, quote turnaround, booking conversion, and front-counter interruptions.',
     step1Problem: {
       intro:
-        'Policies, handbooks, and standard procedures exist to keep decisions consistent — yet people still spend twenty minutes hunting through folders or asking a colleague who might remember an older rule.',
+        'Every spring and fall changeover season, tire shops face a wave of calls, emails, and web messages while bays are full and customers are standing at the desk.',
       points: [
-        'Staff search across multiple versions of the same document and are not sure which clause still applies.',
-        'Two people ask the same expense, HR, or operations question and walk away with slightly different answers.',
-        'Generic chat tools sound confident even when they invent a number that is nowhere in your actual policy.',
+        'Inquiries arrive missing basic details — vehicle year, trim, exact tire size, rim status, or whether tires are stored on-site.',
+        'Front-counter staff repeatedly pause in-person service to look up fitment, check warehouse stock, and write similar quotes from scratch.',
+        'Slow callbacks during peak weeks cause ready-to-book drivers to call the next shop down the road.',
       ],
     },
-    step2Noticed: {
+    step2Setup: {
       intro:
-        'The hardest part of internal Q&A is not generating smooth paragraphs — it is keeping every answer tied to an approved source and refusing to fill in blanks.',
-      points: [
-        'The same 15–20 policy questions come up repeatedly for managers, HR, finance, and operations leads.',
-        'An answer without a section reference and exact quoted wording forces the reader to go check the document anyway.',
-        'Knowing when to stop and say "this document does not cover that" is just as valuable as answering what is covered.',
-      ],
-    },
-    step3Setup: {
-      intro:
-        'In a real pilot, we agree on clear document ownership and answering boundaries before anyone touches a tool.',
+        'Before piloting a service and quote intake workflow in a real shop, we agree with your service manager on four clear operating rules.',
       agreements: [
         {
           label: 'Agreed inputs',
           detail:
-            'A specific, current set of approved internal documents with a clear owner responsible for keeping versions up to date.',
+            'Structured customer inquiry details — vehicle year/make/model, tire size (if known), service needed (changeover, new set, balancing, storage), and preferred timing.',
         },
         {
           label: 'What a good output contains',
           detail:
-            'A concise plain-language answer, explicit section citations, and the verbatim source excerpt so any reader can verify it in seconds.',
+            'A clean fitment and stock-check summary for the counter, an editable draft quote with explicit confirmation markers, and a structured appointment request.',
         },
         {
           label: 'Clear boundaries',
           detail:
-            'Answers come strictly from the approved document set; anything outside that scope returns a plain "not covered" notice rather than an invented rule.',
+            'No fitment guarantee, final price, bay slot, or payment is ever confirmed or taken automatically — staff review and approve every quote and booking.',
         },
         {
           label: 'Who reviews',
           detail:
-            'The requester verifies the cited excerpt for routine questions, while a policy owner handles exceptions, edge cases, and out-of-scope escalations.',
+            'A service advisor or counter lead verifies tire size, load/speed rating, real inventory, final pricing, and bay availability before replying to the customer.',
         },
       ],
     },
-    step4Guardrails: {
+    step3Guardrails: {
       humanChecks: [
-        'Read the quoted source excerpt and confirm the cited section actually matches your situation.',
-        'Verify that the referenced policy document is the current approved version before acting on it.',
-        'Confirm exceptions, edge cases, or threshold approvals with the appropriate manager or policy owner.',
+        'Verify exact vehicle fitment, tire size, load index, and speed rating against the vehicle placard or shop catalog.',
+        'Confirm live tire stock, distributor delivery timing, shop supplies, and final tax-included pricing before quoting.',
+        'Check actual bay schedule and technician capacity before confirming any appointment time.',
       ],
       neverAutonomous: [
-        'Never invent a dollar limit, deadline, or eligibility rule that is not written in the approved document.',
-        'Never approve an expense, policy exception, or compliance decision on its own.',
-        'Never mix unapproved drafts or external web assumptions into internal policy answers.',
+        'Never guarantee vehicle fitment or safety suitability without qualified staff verification.',
+        'Never send a binding price quote, lock a bay slot, or take customer payment automatically.',
+        'Never promise special-order delivery dates before a staff member checks supplier stock.',
       ],
       escalateWhen: [
-        'The response states the topic is not covered in the approved document.',
-        'Two clauses appear to conflict or depend on employee role, province, or contract terms.',
-        'The question involves legal, disciplinary, privacy, or financial sign-off decisions.',
+        'The vehicle has staggered sizes, aftermarket wheels, TPMS issues, or unclear trim specifications.',
+        'The customer reports brake, suspension, vibration, or safety concerns requiring technician inspection.',
+        'Requested tires are out of local stock or require fleet/commercial pricing approval.',
       ],
     },
-    step5Result: {
+    step4Result: {
       expectedOutcome:
-        'Team members get consistent, verifiable policy answers in seconds with exact section citations — and policy owners spend time on genuine edge cases instead of repeating routine lookups.',
+        'Service advisors receive complete, ready-to-verify inquiry summaries and draft quotes instead of piecing together voicemails — keeping the front counter focused while responding faster during peak season.',
       metricsNote:
-        'In a pilot, we test against a curated set of real in-scope and out-of-scope questions and measure these indicators:',
+        'In a pilot, we baseline your current inquiry and quoting flow first and track these practical metrics:',
       metrics: [
-        'Time-to-answer for routine policy and procedure lookups compared with manual searching.',
-        'Percentage of answers accompanied by accurate section citations and matching source excerpts.',
-        'Correct-answer rate on known in-scope test questions reviewed by your policy owner.',
-        'Correct-refusal and escalation rate on out-of-scope questions where the document does not apply.',
+        'First-response time on incoming phone, email, and web tire inquiries.',
+        'Quote turnaround time from initial customer inquiry to staff-approved quote sent.',
+        'Booking conversion rate from qualified service inquiries to confirmed bay appointments.',
+        'Front-counter interruptions during peak morning drop-off and changeover hours.',
       ],
     },
-    pilotCtaHeading: 'Want cited Q&A on one approved internal document set?',
+    pilotCtaHeading: 'Want faster, cleaner tire quotes before the next seasonal rush?',
     pilotCtaBody:
-      'In a 4-week One-Workflow AI Pilot, we scope one approved handbook or reference library, verify citation and refusal accuracy on real questions, and hand it over with clear update ownership.',
+      'In a 4-week One-Workflow AI Pilot, we tailor intake and draft quoting around your shop’s services and pricing rules, keep staff approval on every fitment and appointment, and measure response speed and bookings.',
   },
   {
-    slug: 'meeting-to-actions',
+    slug: 'dental-intake',
     order: 3,
-    routePath: '/demos/meeting-to-actions',
-    name: 'Meeting-to-Actions',
-    shortLabel: 'Meeting-to-Actions',
-    seoTitle: 'Meeting-to-Actions Demo | Mentra Inc',
+    nicheLabel: 'Dental clinics',
+    routePath: '/demos/dental-intake',
+    name: 'Dental Patient Intake Assistant',
+    shortLabel: 'Dental Patient Intake',
+    seoTitle: 'Dental Patient Intake Assistant Demo | Mentra Inc',
     seoDescription:
-      'Step-by-step browser demo showing how a meeting transcript becomes structured decisions, owned action items with due dates, and open questions for human review.',
-    canonicalUrl: 'https://www.mentrainc.ca/demos/meeting-to-actions',
-    deployedUrl: 'https://mentra-demos.pages.dev/meeting-to-actions',
+      'See how a dental clinic turns guided patient intake into a clean front-desk summary, missing-information flags, and an appointment request draft with strict clinical and privacy guardrails.',
+    canonicalUrl: 'https://www.mentrainc.ca/demos/dental-intake',
+    deployedUrl: 'https://mentra-demos.pages.dev/dental-intake',
     heroPromise:
-      'Turn a rough meeting transcript into clear decisions, action items with owners and due dates, and open questions — ready for a person to verify before sharing.',
+      'Turn new-patient inquiries into a clean front-desk summary, clear missing-information flags, and an appointment request draft — while keeping identity checks, scheduling, and every clinical decision strictly with your team.',
     indexProblem:
-      'Decisions and commitments fade right after a call while someone spends half an hour rewriting notes into follow-ups.',
+      'Incomplete intake forms, missing insurance or contact details, and endless front-desk follow-up calls slow down new-patient onboarding.',
     indexOutcome:
-      'Measure minutes from meeting end to follow-up, share of actions with owner and date, and clarification rate.',
+      'Baseline and measure intake completion rate, incomplete forms, front-desk minutes per new patient, and time to confirmed appointment.',
     step1Problem: {
       intro:
-        'A productive 30-minute meeting can lose half its value in the hour afterward when decisions and commitments stay buried in raw notes or everyone remembers a slightly different deadline.',
+        'Front-desk coordinators in busy dental clinics spend hours chasing missing details before a new patient ever sits in the chair.',
       points: [
-        'Someone has to rewrite scattered notes into a follow-up recap while the next meeting is already starting.',
-        'Action items get written down without a clear owner or due date, so nobody is sure who moves next.',
-        'Open questions raised near the end of the call disappear until the same issue stalls work a week later.',
+        'Intake forms routinely arrive with missing insurance policy details, emergency contacts, or incomplete visit preferences.',
+        'Coordinators play phone tag between check-ins and checkout just to clarify basic administrative details.',
+        'Patients waiting for a callback are left unsure whether their appointment request was received or what to bring.',
       ],
     },
-    step2Noticed: {
+    step2Setup: {
       intro:
-        'Most recurring meetings produce the same three things that actually matter afterward: what we decided, who owes what by when, and what is still unresolved.',
-      points: [
-        'Separating firm decisions from tentative ideas and open questions is repetitive work that is easy to rush when busy.',
-        'Speaker attribution and dates are frequently misheard or implied in conversation — a person who was in the room must always confirm them.',
-        'Sensitive side remarks or early brainstorming should never be broadcast automatically to a wider group.',
-      ],
-    },
-    step3Setup: {
-      intro:
-        'Before piloting a meeting follow-up workflow, we agree with your team on four straightforward rules.',
+        'Before piloting a patient intake workflow in a real clinic, we agree with the clinic owner and office manager on four clear administrative and privacy rules.',
       agreements: [
         {
           label: 'Agreed inputs',
           detail:
-            'Which recurring internal meetings are included, consent norms for transcripts or notes, and which confidential meetings are excluded.',
+            'Only the minimum administrative intake details your front desk needs — contact details, visit reason category, preferred days/times, and basic insurance readiness.',
         },
         {
           label: 'What a good output contains',
           detail:
-            'Three clean sections: Decisions, Action items (listing task, owner, and due date — or flagging missing ones), and Open questions.',
+            'A structured front-desk patient summary, explicit flags for any missing details, and an appointment request draft ready for coordinator review.',
         },
         {
           label: 'Clear boundaries',
           detail:
-            'Nothing is posted to team channels, emailed to attendees, or added to task boards without a meeting participant reviewing it first.',
+            'No diagnosis, triage, or treatment advice is ever given; urgent symptoms are immediately directed to call the clinic or emergency services; nothing is booked automatically.',
         },
         {
           label: 'Who reviews',
           detail:
-            'The meeting host or project lead checks owners, dates, and wording before circulating the final recap.',
+            'Front-desk staff verify identity, insurance details, and chair availability before confirming any booking, while all clinical decisions stay strictly with the dentist.',
         },
       ],
     },
-    step4Guardrails: {
+    step3Guardrails: {
       humanChecks: [
-        'Confirm that every decision reflects genuine agreement, not a tentative suggestion.',
-        'Verify owner attribution and fill in any missing or approximate due dates before sharing.',
-        'Remove sensitive, off-the-record, or out-of-context remarks before circulating notes.',
+        'Front desk verifies patient identity, contact accuracy, and insurance coverage directly before confirming any booking.',
+        'Review flagged missing items and collect sensitive health history through your clinic’s approved clinical intake process.',
+        'Ensure every clinical question, exam priority, and treatment decision stays strictly with the dentist and licensed clinical team.',
       ],
       neverAutonomous: [
-        'Never email meeting summaries or assign tasks in project tools without human sign-off.',
-        'Never guess an owner or invent a due date when the meeting did not state one.',
-        'Never record or process confidential meetings outside your agreed privacy rules.',
+        'Never provide a diagnosis, clinical assessment, medication suggestion, or treatment advice.',
+        'Never confirm a chair booking, verify insurance eligibility, or alter patient records automatically.',
+        'Never collect unnecessary personal or sensitive details beyond what the agreed administrative step requires.',
       ],
       escalateWhen: [
-        'Attendees disagree on what was actually decided or who owns a deliverable.',
-        'An open question requires legal, finance, HR, or executive sign-off before work proceeds.',
-        'Transcript quality is poor or multiple speakers were misattributed.',
+        'A patient mentions severe pain, swelling, fever, bleeding, or dental trauma — immediately direct them to call the clinic urgently or seek emergency services.',
+        'Insurance coordination, coverage exceptions, or accessibility/accommodation needs require direct coordinator support.',
+        'A patient asks any clinical, procedural, or medical-history question that must be answered by the dental team.',
       ],
     },
-    step5Result: {
+    step4Result: {
       expectedOutcome:
-        'Meetings end with a consistent, scannable recap ready for a quick two-minute review — so owners, dates, and unresolved questions are clear while the discussion is still fresh.',
+        'Front-desk coordinators review complete, cleanly summarized intake requests with missing fields highlighted upfront — cutting repetitive callback tag while keeping patient care and privacy firmly under human control.',
       metricsNote:
-        'In a pilot, we baseline a few weeks of normal meetings first and measure these practical indicators:',
+        'In a pilot, we baseline your current new-patient intake workflow first and track these practical metrics:',
       metrics: [
-        'Minutes from meeting end to an approved follow-up recap being shared.',
-        'Percentage of action items recorded with both a named owner and an explicit due date.',
-        'Rate of follow-up clarification messages or overdue handoffs caused by unclear notes.',
-        'Review time spent by the meeting host correcting attribution or missing items.',
+        'New-patient intake completion rate prior to the first appointment.',
+        'Share of submitted intake forms arriving with missing contact or insurance details.',
+        'Front-desk administrative minutes spent per new patient before confirmation.',
+        'Time from initial patient inquiry to a staff-confirmed appointment.',
       ],
     },
-    pilotCtaHeading: 'Want cleaner follow-ups from one recurring meeting?',
+    pilotCtaHeading: 'Want cleaner new-patient intake for your dental front desk?',
     pilotCtaBody:
-      'In a 4-week One-Workflow AI Pilot, we tailor this workflow around one recurring team or client meeting, set clear privacy and review boundaries, and measure the time saved.',
+      'In a 4-week One-Workflow AI Pilot, we design intake around your clinic’s exact privacy rules, data minimization standards, and front-desk review steps, and measure admin time saved per new patient.',
   },
   {
-    slug: 'quote-draft',
+    slug: 'property-maintenance',
     order: 4,
-    routePath: '/demos/quote-draft',
-    name: 'Quote / Report Draft Assistant',
-    shortLabel: 'Quote / Report Draft',
-    seoTitle: 'Quote / Report Draft Assistant Demo | Mentra Inc',
+    nicheLabel: 'Property managers & landlords',
+    routePath: '/demos/property-maintenance',
+    name: 'Property Maintenance Triage Assistant',
+    shortLabel: 'Property Maintenance Triage',
+    seoTitle: 'Property Maintenance Triage Assistant Demo | Mentra Inc',
     seoDescription:
-      'Step-by-step browser demo turning a short project brief into a structured Quote or Report first draft with explicit [Confirm price] placeholders and human sign-off.',
-    canonicalUrl: 'https://www.mentrainc.ca/demos/quote-draft',
-    deployedUrl: 'https://mentra-demos.pages.dev/quote-draft',
+      'See how property managers turn scattered tenant maintenance requests into urgency triage, missing-detail questions, draft work orders, and tenant update drafts for manager approval.',
+    canonicalUrl: 'https://www.mentrainc.ca/demos/property-maintenance',
+    deployedUrl: 'https://mentra-demos.pages.dev/property-maintenance',
     heroPromise:
-      'Turn a short project brief into a structured first draft for a client quote or stakeholder report — with explicit placeholders whenever price or key details are left blank.',
+      'Turn scattered tenant maintenance messages into clear urgency and category triage, missing-detail questions, a draft work order and vendor message, and a tenant status update — ready for the property manager to approve before dispatch.',
     indexProblem:
-      'Quotes and reports start from a blank page or old files, causing inconsistent layout and missed scope or price checks.',
+      'Tenant requests arrive scattered across phone calls, texts, and emails with unclear urgency, slowing down dispatch and triggering repeat follow-ups.',
     indexOutcome:
-      'Measure draft creation time, revision cycles, missing-field rate, and brief-to-approved-draft turnaround.',
+      'Baseline and measure first-response time, time to dispatch, repeat follow-up messages, and tenant satisfaction.',
     step1Problem: {
       intro:
-        'Writing a clear client quote or stakeholder report often stalls at the very start — hunting down last month’s file, copying sections over, and worrying a leftover client name or missing detail slipped through.',
+        'Property managers and landlords field maintenance issues across texts, voicemails, emails, and hallway conversations — often without unit numbers, photos, or clear urgency.',
       points: [
-        'Every quote or report looks slightly different depending on who drafted it and how rushed the week was.',
-        'Key sections — scope boundaries, timeline assumptions, or next steps — get forgotten under deadline pressure.',
-        'Teams spend hours formatting a first draft before anyone even reviews the actual commercial terms.',
+        'Important details (exact unit, shut-off access, photos, or entry permission) are missing, creating back-and-forth before a trade can even be briefed.',
+        'Routine requests and genuinely urgent issues sit mixed together in the same inbox, slowing down triage.',
+        'Tenants send repeat follow-up texts when they do not hear back, while vendors wait for clean work-order scope and cost approval.',
       ],
     },
-    step2Noticed: {
+    step2Setup: {
       intro:
-        'Across consulting, trades, and operations teams, 80% of a quote or report follows a repeatable structure while the remaining 20% — pricing, promises, and trade-offs — requires human ownership.',
-      points: [
-        'Turning bullet-point briefs into a consistent first draft is repetitive work that slows down client turnaround.',
-        'A safe drafting assistant must highlight missing numbers loudly (such as a [Confirm price] placeholder) rather than ever fabricating a figure.',
-        'Commercial pricing, scope commitments, and sign-off wording must always be owned and approved by a person.',
-      ],
-    },
-    step3Setup: {
-      intro:
-        'Before piloting a quote or report drafting workflow, we agree on four clear commercial and quality standards.',
+        'Before piloting a maintenance triage workflow for your portfolio, we sit down with your team and agree on four clear operational rules.',
       agreements: [
         {
           label: 'Agreed inputs',
           detail:
-            'The short structured brief your team already gathers — client or project name, document type, scope bullets, timeline, and any approved budget or price.',
+            'Structured tenant request details — property and unit, issue description, photos or access notes, and your portfolio’s urgency and emergency escalation definitions.',
         },
         {
           label: 'What a good output contains',
           detail:
-            'Your agreed house sections in the right order: title, plain intro, scope or findings, timeline, price or placeholder, next steps, and sign-off.',
+            'Urgency and trade category triage, targeted missing-detail questions, a draft work order and vendor message, and a clear tenant status update draft.',
         },
         {
           label: 'Clear boundaries',
           detail:
-            'Missing commercial details are marked as explicit confirmation placeholders; no figure, discount, or legal term is ever guessed or inserted.',
+            'No vendor is ever dispatched, no work order or cost is authorized, and no tenant message is sent automatically; emergencies route immediately to a human/urgent line.',
         },
         {
           label: 'Who reviews',
           detail:
-            'The account owner or project lead verifies every line, enters or confirms pricing, and approves the final document before sending.',
+            'The property manager or maintenance coordinator confirms urgency, selects the vendor, approves scope and spending limits, and sends every message.',
         },
       ],
     },
-    step4Guardrails: {
+    step3Guardrails: {
       humanChecks: [
-        'Confirm or enter every price, fee structure, tax note, and payment milestone personally.',
-        'Check scope items, exclusions, and timeline dates against what your team can realistically deliver.',
-        'Review final wording, client details, and sign-off before exporting or sending.',
+        'Confirm urgency level, property/unit accuracy, and whether tenant entry notice rules apply before scheduling.',
+        'Approve vendor selection, clear scope of work, and cost threshold before any work order is dispatched.',
+        'Review every tenant status update and missing-detail question before sending it.',
       ],
       neverAutonomous: [
-        'Never invent, estimate, or round a price or budget figure when none was entered.',
-        'Never send a quote, proposal, or stakeholder report directly to a client.',
-        'Never add warranty, liability, or legal clauses that were not explicitly approved.',
+        'Never dispatch a vendor, authorize repair spending, or commit to an arrival window automatically.',
+        'Never send tenant updates or enter lease/legal notices without property manager approval.',
+        'Never queue life-safety or active-damage emergencies behind normal triage.',
       ],
       escalateWhen: [
-        'Scope crosses into a new service area, non-standard terms, or multi-department commitments.',
-        'Pricing requires margin review or senior approval before quoting.',
-        'Source data for a report is incomplete, unverified, or still changing.',
+        'A request indicates an active water leak, gas smell, electrical hazard, fire/smoke, no heat in winter, or lock/security failure — escalate immediately to a human and your urgent/emergency line.',
+        'Estimated repair scope exceeds spending thresholds or requires owner authorization.',
+        'A dispute involves lease responsibility, recurring building-wide faults, or insurance documentation.',
       ],
     },
-    step5Result: {
+    step4Result: {
       expectedOutcome:
-        'Your team moves from a short brief to a clean, consistently structured first draft in minutes — with missing commercial details clearly flagged for human sign-off.',
+        'Property managers review structured, complete maintenance tickets with draft vendor work orders and tenant updates ready to approve — speeding up safe dispatch while keeping every dollar and message under human control.',
       metricsNote:
-        'In a pilot, we baseline your current drafting workflow and track these concrete metrics:',
+        'In a pilot, we baseline your current maintenance intake and dispatch queue first and measure these practical metrics:',
       metrics: [
-        'Minutes spent turning a short brief into a review-ready first draft.',
-        'Total turnaround time from initial brief to an internally approved document.',
-        'Number of internal revision cycles needed for structure or missing sections.',
-        'Missing-field rate (unresolved placeholders or omitted scope/timeline details caught before sending).',
+        'First-response time to acknowledge and triage incoming tenant maintenance requests.',
+        'Time from initial tenant report to manager-approved vendor dispatch.',
+        'Volume of repeat tenant follow-up texts, emails, or calls asking for status updates.',
+        'Tenant satisfaction ratings collected after completed maintenance tickets.',
       ],
     },
-    pilotCtaHeading: 'Want faster first drafts for your real quotes or reports?',
+    pilotCtaHeading: 'Want faster, clearer maintenance triage across your units?',
     pilotCtaBody:
-      'In a 4-week One-Workflow AI Pilot, we build around your real quote or report format, lock in strict pricing and approval guardrails, and measure turnaround time before expanding.',
+      'In a 4-week One-Workflow AI Pilot, we configure triage and draft work orders around your properties, emergency escalation rules, and vendor approval limits, and measure response and dispatch speed.',
   },
 ];
 
 export const DEMO_BY_SLUG: Record<DemoSlug, DemoDefinition> = {
-  'inbox-to-action': DEMO_LIST[0],
-  'document-qa': DEMO_LIST[1],
-  'meeting-to-actions': DEMO_LIST[2],
-  'quote-draft': DEMO_LIST[3],
+  'cafe-prep': DEMO_LIST[0],
+  'tire-store': DEMO_LIST[1],
+  'dental-intake': DEMO_LIST[2],
+  'property-maintenance': DEMO_LIST[3],
 };
 
 export function getDemoSlugFromPath(pathname: string): DemoSlug | null {
   switch (pathname) {
-    case '/demos/inbox-to-action':
-      return 'inbox-to-action';
-    case '/demos/document-qa':
-      return 'document-qa';
-    case '/demos/meeting-to-actions':
-      return 'meeting-to-actions';
-    case '/demos/quote-draft':
-      return 'quote-draft';
+    case '/demos/cafe-prep':
+      return 'cafe-prep';
+    case '/demos/tire-store':
+      return 'tire-store';
+    case '/demos/dental-intake':
+      return 'dental-intake';
+    case '/demos/property-maintenance':
+      return 'property-maintenance';
     default:
       return null;
   }

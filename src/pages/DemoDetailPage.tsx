@@ -26,17 +26,15 @@ interface DemoDetailPageProps {
 
 const JOURNEY_STEPS = [
   { id: 'step-problem', number: '01', shortLabel: 'Problem' },
-  { id: 'step-noticed', number: '02', shortLabel: 'Noticed' },
-  { id: 'step-solution', number: '03', shortLabel: 'Solution' },
-  { id: 'step-approval', number: '04', shortLabel: 'Approval' },
-  { id: 'step-result', number: '05', shortLabel: 'Result' },
+  { id: 'step-solution', number: '02', shortLabel: 'Solution' },
+  { id: 'step-approval', number: '03', shortLabel: 'Approval' },
+  { id: 'step-result', number: '04', shortLabel: 'Result' },
 ] as const;
 
 const PROGRESS_WIDTH_CLASSES = [
-  'w-1/5',
-  'w-2/5',
-  'w-3/5',
-  'w-4/5',
+  'w-1/4',
+  'w-2/4',
+  'w-3/4',
   'w-full',
 ] as const;
 
@@ -168,7 +166,7 @@ export function DemoDetailPage({
   const otherDemos = DEMO_LIST.filter((item) => item.slug !== slug);
   const [activeStep, setActiveStep] = useState(0);
 
-  // Track active step smoothly as the reader scrolls through sections 1-5
+  // Track active step smoothly as the reader scrolls through sections 1-4
   useEffect(() => {
     setActiveStep(0);
 
@@ -267,7 +265,7 @@ export function DemoDetailPage({
         </div>
       </section>
 
-      {/* CONNECTED 1-5 WALKTHROUGH — Vertical stepper + connected cards */}
+      {/* CONNECTED 1-4 WALKTHROUGH — Vertical stepper + connected cards */}
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Compact Horizontal Progress Stepper for Mobile & Tablet (<lg) */}
         <nav
@@ -292,7 +290,7 @@ export function DemoDetailPage({
             />
           </div>
 
-          <ol className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+          <ol className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {JOURNEY_STEPS.map((step, index) => {
               const isActive = index === activeStep;
               const isCompleted = index < activeStep;
@@ -372,7 +370,7 @@ export function DemoDetailPage({
             </section>
           </ConnectedStepRow>
 
-          {/* STEP 2: WHAT WE NOTICED */}
+          {/* STEP 2: SOLUTION SETUP */}
           <ConnectedStepRow
             index={1}
             id={JOURNEY_STEPS[1].id}
@@ -399,28 +397,28 @@ export function DemoDetailPage({
                   id="step-2-heading"
                   className="text-2xl font-black leading-[1.25] tracking-tight text-[#0B1F3A] sm:text-3xl"
                 >
-                  2. What we noticed
+                  2. Solution setup
                 </h2>
               </div>
               <div className="mb-5 h-1 w-12 rounded-full bg-[#FFBF23]" aria-hidden="true" />
-              <p className="mb-5 max-w-3xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-                {demo.step2Noticed.intro}
+              <p className="mb-7 max-w-3xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
+                {demo.step2Setup.intro}
               </p>
-              <ul className="space-y-3 text-base leading-[1.8] text-[#000000]">
-                {demo.step2Noticed.points.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#20A4E2]"
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
+
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {demo.step2Setup.agreements.map((item) => (
+                  <div key={item.label} className="rounded-2xl bg-[#EAF4FD] p-5 sm:p-6">
+                    <h3 className="mb-2 text-lg font-bold leading-[1.3] text-[#0B1F3A]">
+                      {item.label}
+                    </h3>
+                    <p className="text-base leading-[1.8] text-[#000000]">{item.detail}</p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           </ConnectedStepRow>
 
-          {/* STEP 3: SOLUTION SETUP */}
+          {/* STEP 3: HUMAN APPROVAL & GUARDRAILS */}
           <ConnectedStepRow
             index={2}
             id={JOURNEY_STEPS[2].id}
@@ -447,55 +445,7 @@ export function DemoDetailPage({
                   id="step-3-heading"
                   className="text-2xl font-black leading-[1.25] tracking-tight text-[#0B1F3A] sm:text-3xl"
                 >
-                  3. Solution setup
-                </h2>
-              </div>
-              <div className="mb-5 h-1 w-12 rounded-full bg-[#FFBF23]" aria-hidden="true" />
-              <p className="mb-7 max-w-3xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-                {demo.step3Setup.intro}
-              </p>
-
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {demo.step3Setup.agreements.map((item) => (
-                  <div key={item.label} className="rounded-2xl bg-[#EAF4FD] p-5 sm:p-6">
-                    <h3 className="mb-2 text-lg font-bold leading-[1.3] text-[#0B1F3A]">
-                      {item.label}
-                    </h3>
-                    <p className="text-base leading-[1.8] text-[#000000]">{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </ConnectedStepRow>
-
-          {/* STEP 4: HUMAN APPROVAL & GUARDRAILS */}
-          <ConnectedStepRow
-            index={3}
-            id={JOURNEY_STEPS[3].id}
-            number={JOURNEY_STEPS[3].number}
-            shortLabel={JOURNEY_STEPS[3].shortLabel}
-            activeStep={activeStep}
-            isLast={false}
-            onJump={handleJumpToStep}
-          >
-            <section
-              aria-labelledby="step-4-heading"
-              className={`rounded-[24px] border-2 bg-[#FFFFFF] p-6 text-[#000000] transition-colors sm:p-8 ${
-                activeStep === 3 ? 'border-[#FFBF23]' : 'border-[#20A4E2]/35'
-              }`}
-            >
-              <div className="mb-3 flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFBF23] text-xs font-black tabular-nums text-[#0B1F3A] lg:hidden"
-                >
-                  04
-                </span>
-                <h2
-                  id="step-4-heading"
-                  className="text-2xl font-black leading-[1.25] tracking-tight text-[#0B1F3A] sm:text-3xl"
-                >
-                  4. Human approval &amp; guardrails
+                  3. Human approval &amp; guardrails
                 </h2>
               </div>
               <div className="mb-5 h-1 w-12 rounded-full bg-[#FFBF23]" aria-hidden="true" />
@@ -513,7 +463,7 @@ export function DemoDetailPage({
                     </h3>
                   </div>
                   <ul className="space-y-3 text-sm leading-[1.8] text-[#000000] sm:text-base">
-                    {demo.step4Guardrails.humanChecks.map((item) => (
+                    {demo.step3Guardrails.humanChecks.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span
                           className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#20A4E2] text-[#FFFFFF]"
@@ -535,7 +485,7 @@ export function DemoDetailPage({
                     </h3>
                   </div>
                   <ul className="space-y-3 text-sm leading-[1.8] text-[#000000] sm:text-base">
-                    {demo.step4Guardrails.neverAutonomous.map((item) => (
+                    {demo.step3Guardrails.neverAutonomous.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span
                           className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0B1F3A] text-[#FFFFFF]"
@@ -557,7 +507,7 @@ export function DemoDetailPage({
                     </h3>
                   </div>
                   <ul className="space-y-3 text-sm leading-[1.8] text-[#000000] sm:text-base">
-                    {demo.step4Guardrails.escalateWhen.map((item) => (
+                    {demo.step3Guardrails.escalateWhen.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span
                           className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#20A4E2]"
@@ -572,20 +522,20 @@ export function DemoDetailPage({
             </section>
           </ConnectedStepRow>
 
-          {/* STEP 5: RESULT / METRIC TO MEASURE */}
+          {/* STEP 4: RESULT / METRIC TO MEASURE */}
           <ConnectedStepRow
-            index={4}
-            id={JOURNEY_STEPS[4].id}
-            number={JOURNEY_STEPS[4].number}
-            shortLabel={JOURNEY_STEPS[4].shortLabel}
+            index={3}
+            id={JOURNEY_STEPS[3].id}
+            number={JOURNEY_STEPS[3].number}
+            shortLabel={JOURNEY_STEPS[3].shortLabel}
             activeStep={activeStep}
             isLast={true}
             onJump={handleJumpToStep}
           >
             <section
-              aria-labelledby="step-5-heading"
+              aria-labelledby="step-4-heading"
               className={`rounded-[24px] border-2 bg-[#FFFFFF] p-6 text-[#000000] transition-colors sm:p-8 ${
-                activeStep === 4 ? 'border-[#FFBF23]' : 'border-[#20A4E2]/35'
+                activeStep === 3 ? 'border-[#FFBF23]' : 'border-[#20A4E2]/35'
               }`}
             >
               <div className="mb-3 flex items-center gap-3">
@@ -593,25 +543,25 @@ export function DemoDetailPage({
                   aria-hidden="true"
                   className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFBF23] text-xs font-black tabular-nums text-[#0B1F3A] lg:hidden"
                 >
-                  05
+                  04
                 </span>
                 <h2
-                  id="step-5-heading"
+                  id="step-4-heading"
                   className="text-2xl font-black leading-[1.25] tracking-tight text-[#0B1F3A] sm:text-3xl"
                 >
-                  5. Result / metric to measure
+                  4. Result / metric to measure
                 </h2>
               </div>
               <div className="mb-5 h-1 w-12 rounded-full bg-[#FFBF23]" aria-hidden="true" />
               <p className="mb-4 max-w-3xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-                {demo.step5Result.expectedOutcome}
+                {demo.step4Result.expectedOutcome}
               </p>
               <p className="mb-6 max-w-3xl text-base font-bold leading-[1.75] text-[#0B1F3A]">
-                {demo.step5Result.metricsNote}
+                {demo.step4Result.metricsNote}
               </p>
 
               <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {demo.step5Result.metrics.map((metric) => (
+                {demo.step4Result.metrics.map((metric) => (
                   <li
                     key={metric}
                     className="flex items-start gap-3 rounded-2xl bg-[#EAF4FD] px-5 py-4 text-base leading-[1.7] text-[#000000]"

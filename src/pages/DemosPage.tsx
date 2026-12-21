@@ -23,14 +23,14 @@ export function DemosPage({
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
             <h1 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.75rem]">
-              See practical AI at work — try four small demos
+              See practical AI at work — four industry workflow demos
             </h1>
 
             <p className="mb-6 text-base font-normal leading-[1.85] text-[#000000] sm:text-[18px]">
               Good AI workflows do not replace your judgment — they remove one repetitive step from
-              your week. Open any demo below to walk through the problem, what we noticed, the
-              working agreement, human approval guardrails, and what to measure in a pilot — or
-              launch the deployed demo directly.
+              your week. Explore four focused demos for cafés, tire shops, dental clinics, and
+              property managers: walk through the problem, the working agreement, human approval
+              guardrails, and what to measure in a pilot, or try each deployed demo directly.
             </p>
 
             {/* Prominent sample-data & human-review disclaimer */}
@@ -91,7 +91,7 @@ export function DemosPage({
                   </a>
 
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
-                    Demo {demo.order} of {DEMO_LIST.length} · Sample data only
+                    {demo.nicheLabel} · Demo {demo.order} of {DEMO_LIST.length}
                   </p>
 
                   <h3 className="mb-3 text-xl font-bold leading-[1.25] tracking-tight text-[#000000]">
