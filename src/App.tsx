@@ -11,15 +11,20 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { NAV_ITEMS, sitePath } from './config/site';
+import { sitePath } from './config/site';
 import { DEMO_BY_SLUG, getDemoSlugFromPath } from './data/demosContent';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import { DemoDetailPage } from './pages/DemoDetailPage';
 import { DemosPage } from './pages/DemosPage';
+import { FaqPage } from './pages/FaqPage';
 import { FreeResourcesPage } from './pages/FreeResourcesPage';
 import { HomePage } from './pages/HomePage';
+import { InsightsPage } from './pages/InsightsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PilotPage } from './pages/PilotPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { ServicesPage } from './pages/ServicesPage';
 
 const ROUTE_SEO = {
   home: {
@@ -27,6 +32,36 @@ const ROUTE_SEO = {
     description:
       'Mentra Inc in Ottawa builds practical AI tools and agents, helps businesses adopt AI with clear guardrails, and mentors students and professionals.',
     canonical: 'https://www.mentrainc.ca/',
+  },
+  services: {
+    title: 'Services | Mentra Inc',
+    description:
+      'Custom AI tools and agents, AI adoption and consulting, reliability and security guardrails, and practical mentoring and training — built around one real workflow at a time.',
+    canonical: 'https://www.mentrainc.ca/services',
+  },
+  insights: {
+    title: 'Insights | Mentra Inc',
+    description:
+      'One practical AI idea each day on LinkedIn and a weekly newsletter from Mentra Inc — fixes, checklists, business angles, and learning habits.',
+    canonical: 'https://www.mentrainc.ca/insights',
+  },
+  about: {
+    title: 'About | Mentra Inc',
+    description:
+      'About Mentra Inc in Ottawa, Canada — founded in 2023 to build practical AI tools and agents, guide safe AI adoption, and mentor students and professionals.',
+    canonical: 'https://www.mentrainc.ca/about',
+  },
+  faq: {
+    title: 'FAQ | Mentra Inc',
+    description:
+      'Frequently asked questions about working with Mentra Inc — where to start, company sizes, data privacy and guardrails, student mentoring, and pricing.',
+    canonical: 'https://www.mentrainc.ca/faq',
+  },
+  contact: {
+    title: 'Contact | Mentra Inc',
+    description:
+      'Tell Mentra Inc in Ottawa which step in your week AI should remove first. One workflow, one honest conversation — reach us via our contact form or hello@mentrainc.ca.',
+    canonical: 'https://www.mentrainc.ca/contact',
   },
   pilot: {
     title: 'One-Workflow AI Pilot | Mentra Inc',
@@ -60,6 +95,15 @@ const ROUTE_SEO = {
   },
 } as const;
 
+const HOME_SECTION_IDS = [
+  'services',
+  'how-we-work',
+  'insights',
+  'about',
+  'faq',
+  'contact',
+] as const;
+
 function normalizePathname(rawPath: string): string {
   const cleaned = rawPath.replace(/\/+$/, '');
   return cleaned === '' ? '/' : cleaned;
@@ -75,20 +119,33 @@ function getRoutePathname(): string {
   return normalizePathname(routePath);
 }
 
+function getRouteHash(): string {
+  return window.location.hash ? window.location.hash.slice(1) : '';
+}
+
 export default function App() {
   const [pathname, setPathname] = useState<string>(getRoutePathname);
+  const [activeHash, setActiveHash] = useState<string>(getRouteHash);
   const [activeSection, setActiveSection] = useState<string>('home');
 
-  // Sync route state with browser back/forward navigation
+  // Sync route and hash state with browser back/forward navigation
   useEffect(() => {
     const handlePopState = () => {
       setPathname(getRoutePathname());
+      setActiveHash(getRouteHash());
+    };
+    const handleHashChange = () => {
+      setActiveHash(getRouteHash());
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
   }, []);
 
-  // Track currently visible section on the landing page so the active nav item highlights in #20A4E2
+  // Track currently visible section on the landing page for home anchor awareness
   useEffect(() => {
     if (pathname !== '/') return;
 
@@ -98,10 +155,8 @@ export default function App() {
         return;
       }
 
-      const sectionIds = NAV_ITEMS.flatMap((item) => (item.sectionId ? [item.sectionId] : []));
       let current = 'home';
-
-      for (const id of sectionIds) {
+      for (const id of HOME_SECTION_IDS) {
         const el = document.getElementById(id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
@@ -125,10 +180,11 @@ export default function App() {
         window.history.replaceState({}, '', targetUrl);
       }
       setPathname('/demos');
+      setActiveHash('');
     }
   }, [pathname]);
 
-  // Update document title, meta description, Open Graph tags, and canonical cleanly per view
+  // Update document title, meta description, Open Graph, Twitter, and canonical cleanly per view
   useEffect(() => {
     const demoSlug = getDemoSlugFromPath(pathname);
     const isUnknownDemoSubpath = pathname.startsWith('/demos/') && !demoSlug;
@@ -140,15 +196,25 @@ export default function App() {
         }
       : pathname === '/'
         ? ROUTE_SEO.home
-        : pathname === '/pilot'
-          ? ROUTE_SEO.pilot
-          : pathname === '/demos' || isUnknownDemoSubpath
-            ? ROUTE_SEO.demos
-            : pathname === '/free-resources'
-              ? ROUTE_SEO.freeResources
-              : pathname === '/privacy'
-                ? ROUTE_SEO.privacy
-                : ROUTE_SEO.notFound;
+        : pathname === '/services'
+          ? ROUTE_SEO.services
+          : pathname === '/insights'
+            ? ROUTE_SEO.insights
+            : pathname === '/about'
+              ? ROUTE_SEO.about
+              : pathname === '/faq'
+                ? ROUTE_SEO.faq
+                : pathname === '/contact'
+                  ? ROUTE_SEO.contact
+                  : pathname === '/pilot'
+                    ? ROUTE_SEO.pilot
+                    : pathname === '/demos' || isUnknownDemoSubpath
+                      ? ROUTE_SEO.demos
+                      : pathname === '/free-resources'
+                        ? ROUTE_SEO.freeResources
+                        : pathname === '/privacy'
+                          ? ROUTE_SEO.privacy
+                          : ROUTE_SEO.notFound;
 
     document.title = meta.title;
 
@@ -178,37 +244,64 @@ export default function App() {
     if (ogUrlTag) {
       ogUrlTag.setAttribute('content', meta.canonical);
     }
+
+    const twitterTitleTag = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twitterTitleTag) {
+      twitterTitleTag.setAttribute('content', meta.title);
+    }
+
+    const twitterDescriptionTag = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:description"]'
+    );
+    if (twitterDescriptionTag) {
+      twitterDescriptionTag.setAttribute('content', meta.description);
+    }
   }, [pathname]);
 
-  const scrollToSection = useCallback((sectionId: string) => {
+  const scrollToElementId = useCallback((elementId: string) => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
 
-    setActiveSection(sectionId);
-
-    if (sectionId === 'home') {
+    if (elementId === 'home') {
       window.scrollTo({ top: 0, behavior });
       return;
     }
 
-    const target = document.getElementById(sectionId);
+    const target = document.getElementById(elementId);
     if (target) {
       target.scrollIntoView({ behavior, block: 'start' });
     }
   }, []);
 
-  const handleNavigateRoute = useCallback((nextPath: string) => {
-    const normalized = normalizePathname(nextPath);
-    const nextUrl = sitePath(normalized);
-    if (window.location.pathname !== nextUrl || window.location.hash) {
-      window.history.pushState({}, '', nextUrl);
-    }
-    setPathname(normalized);
-    if (normalized === '/') {
-      setActiveSection('home');
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  const handleNavigateRoute = useCallback(
+    (nextPath: string) => {
+      const [rawPath, hashFragment = ''] = nextPath.split('#');
+      const normalized = normalizePathname(rawPath);
+      const nextUrl = sitePath(hashFragment ? `${normalized}#${hashFragment}` : normalized);
+
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.pushState({}, '', nextUrl);
+      }
+
+      setPathname(normalized);
+      setActiveHash(hashFragment);
+
+      if (normalized === '/' && !hashFragment) {
+        setActiveSection('home');
+      }
+
+      if (hashFragment) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            scrollToElementId(hashFragment);
+          });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    },
+    [scrollToElementId]
+  );
 
   const handleNavigateSection = useCallback(
     (sectionId: string) => {
@@ -216,10 +309,11 @@ export default function App() {
         const nextUrl = sitePath(sectionId === 'home' ? '/' : `/#${sectionId}`);
         window.history.pushState({}, '', nextUrl);
         setPathname('/');
+        setActiveHash(sectionId === 'home' ? '' : sectionId);
         setActiveSection(sectionId);
         window.requestAnimationFrame(() => {
           window.requestAnimationFrame(() => {
-            scrollToSection(sectionId);
+            scrollToElementId(sectionId);
           });
         });
         return;
@@ -229,22 +323,28 @@ export default function App() {
       if (window.location.pathname + window.location.hash !== nextUrl) {
         window.history.replaceState({}, '', nextUrl);
       }
-      scrollToSection(sectionId);
+      setActiveHash(sectionId === 'home' ? '' : sectionId);
+      setActiveSection(sectionId);
+      scrollToElementId(sectionId);
     },
-    [pathname, scrollToSection]
+    [pathname, scrollToElementId]
   );
 
-  // Respect initial hash anchor on direct load (e.g. /#services)
+  // Respect initial or popped hash anchors on any route (e.g. /#services or /services#how-we-work)
   useEffect(() => {
-    if (pathname === '/' && window.location.hash) {
-      const id = window.location.hash.slice(1);
-      if (id) {
-        window.requestAnimationFrame(() => scrollToSection(id));
-      }
+    if (activeHash) {
+      window.requestAnimationFrame(() => {
+        scrollToElementId(activeHash);
+      });
     }
-  }, [pathname, scrollToSection]);
+  }, [pathname, activeHash, scrollToElementId]);
 
   const isHome = pathname === '/';
+  const isServices = pathname === '/services';
+  const isInsights = pathname === '/insights';
+  const isAbout = pathname === '/about';
+  const isFaq = pathname === '/faq';
+  const isContact = pathname === '/contact';
   const isPilot = pathname === '/pilot';
   const activeDemoSlug = getDemoSlugFromPath(pathname);
   const isDemos = pathname === '/demos' || (pathname.startsWith('/demos/') && !activeDemoSlug);
@@ -256,6 +356,7 @@ export default function App() {
       <Header
         currentPath={pathname}
         activeSection={activeSection}
+        activeHash={activeHash}
         onNavigateSection={handleNavigateSection}
         onNavigateRoute={handleNavigateRoute}
       />
@@ -266,13 +367,37 @@ export default function App() {
             onNavigateSection={handleNavigateSection}
             onNavigateRoute={handleNavigateRoute}
           />
+        ) : isServices ? (
+          <ServicesPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : isInsights ? (
+          <InsightsPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigatePrivacy={() => handleNavigateRoute('/privacy')}
+          />
+        ) : isAbout ? (
+          <AboutPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateRoute={handleNavigateRoute}
+          />
+        ) : isFaq ? (
+          <FaqPage
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateContact={() => handleNavigateRoute('/contact')}
+          />
+        ) : isContact ? (
+          <ContactPage onNavigateHome={() => handleNavigateRoute('/')} />
         ) : isPilot ? (
           <PilotPage
-            onNavigateContact={() => handleNavigateSection('contact')}
+            onNavigateHome={() => handleNavigateRoute('/')}
+            onNavigateContact={() => handleNavigateRoute('/contact')}
             onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
           />
         ) : isDemos ? (
           <DemosPage
+            onNavigateHome={() => handleNavigateRoute('/')}
             onNavigateDemo={handleNavigateRoute}
             onNavigatePilot={() => handleNavigateRoute('/pilot')}
             onNavigateFreeResources={() => handleNavigateRoute('/free-resources')}
@@ -280,6 +405,7 @@ export default function App() {
         ) : activeDemoSlug ? (
           <DemoDetailPage
             slug={activeDemoSlug}
+            onNavigateHome={() => handleNavigateRoute('/')}
             onNavigateDemos={() => handleNavigateRoute('/demos')}
             onNavigateDemo={handleNavigateRoute}
             onNavigatePilot={() => handleNavigateRoute('/pilot')}
@@ -289,12 +415,12 @@ export default function App() {
         ) : isPrivacy ? (
           <PrivacyPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateSection('contact')}
+            onNavigateContact={() => handleNavigateRoute('/contact')}
           />
         ) : (
           <NotFoundPage
             onNavigateHome={() => handleNavigateRoute('/')}
-            onNavigateContact={() => handleNavigateSection('contact')}
+            onNavigateContact={() => handleNavigateRoute('/contact')}
           />
         )}
       </main>

@@ -1,8 +1,10 @@
 import { ArrowRight, ArrowUpRight, Check, Minus } from 'lucide-react';
 import { sitePath } from '../config/site';
+import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface PilotPageProps {
+  onNavigateHome: () => void;
   onNavigateContact: () => void;
   onNavigateFreeResources: () => void;
 }
@@ -59,24 +61,27 @@ const NOT_INCLUDED_ITEMS: readonly string[] = [
 ];
 
 export function PilotPage({
+  onNavigateHome,
   onNavigateContact,
   onNavigateFreeResources,
 }: PilotPageProps) {
   return (
     <>
-      {/* 1. HERO — Pure white (#FFFFFF) band */}
-      <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-14 sm:pt-14 sm:pb-18">
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
+          { label: 'Pilot' },
+        ]}
+        eyebrow="4-week fixed-price pilot"
+        title="One-Workflow AI Pilot"
+        subtitle="One workflow. One real step removed from your week."
+      />
+
+      {/* 1. OVERVIEW — Pure white (#FFFFFF) band */}
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-8 pb-12 sm:pt-10 sm:pb-16">
         <SectionBackdrop variant="on-white-right" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h1 className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.75rem]">
-              One-Workflow AI Pilot
-            </h1>
-
-            <p className="mb-6 text-lg font-bold leading-[1.6] text-[#000000] sm:text-xl">
-              One workflow. One real step removed from your week.
-            </p>
-
             <div className="mb-6 rounded-2xl bg-[#FFBF23] px-5 py-4">
               <p className="text-base font-bold leading-[1.6] text-[#000000] sm:text-[17px]">
                 A 4-week pilot at a fixed price agreed before we start.
@@ -92,7 +97,7 @@ export function PilotPage({
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href={sitePath('/#contact')}
+                href={sitePath('/contact')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigateContact();
@@ -254,7 +259,7 @@ export function PilotPage({
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href={sitePath('/#contact')}
+                href={sitePath('/contact')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigateContact();

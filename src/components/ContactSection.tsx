@@ -133,7 +133,10 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
+    >
       <SectionBackdrop variant="on-white-right" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -182,7 +185,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Column: Flat White Card with Thin Brand-Blue Outline & #EAF4FD Inputs */}
-          <div className="lg:col-span-6">
+          <div id="contact-form" className="scroll-mt-24 lg:col-span-6">
             <div className="rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-6 sm:p-8">
               {submitted ? (
                 <div

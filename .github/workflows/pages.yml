@@ -36,7 +36,12 @@ jobs:
         run: npm run build
       - name: Prepare direct routes
         run: |
-          mkdir -p dist/privacy dist/free-resources dist/pilot dist/demos dist/demos/cafe-prep dist/demos/tire-store dist/demos/dental-intake dist/demos/property-maintenance
+          mkdir -p dist/services dist/insights dist/about dist/faq dist/contact dist/privacy dist/free-resources dist/pilot dist/demos dist/demos/cafe-prep dist/demos/tire-store dist/demos/dental-intake dist/demos/property-maintenance
+          cp dist/index.html dist/services/index.html
+          cp dist/index.html dist/insights/index.html
+          cp dist/index.html dist/about/index.html
+          cp dist/index.html dist/faq/index.html
+          cp dist/index.html dist/contact/index.html
           cp dist/index.html dist/privacy/index.html
           cp dist/index.html dist/free-resources/index.html
           cp dist/index.html dist/pilot/index.html

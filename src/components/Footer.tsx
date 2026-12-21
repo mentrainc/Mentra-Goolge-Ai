@@ -28,10 +28,10 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
               href={sitePath('/')}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigateSection('home');
+                onNavigateRoute('/');
               }}
               className="inline-block rounded-lg"
-              aria-label="Mentra Inc — back to top"
+              aria-label="Mentra Inc — return to home"
             >
               <MentraLogo />
             </a>
@@ -56,10 +56,15 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
                 const href = item.routePath
                   ? sitePath(item.routePath)
                   : sitePath(`/#${item.sectionId}`);
+                const isActive =
+                  Boolean(item.routePath) &&
+                  !item.routePath?.includes('#') &&
+                  currentPath === item.routePath;
                 return (
                   <a
                     key={item.routePath ?? item.sectionId}
                     href={href}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={(e) => {
                       e.preventDefault();
                       if (item.routePath) {
@@ -68,7 +73,9 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
                         onNavigateSection(item.sectionId);
                       }
                     }}
-                    className="text-sm font-normal text-[#000000] underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2]"
+                    className={`text-sm underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2] ${
+                      isActive ? 'font-bold text-[#20A4E2]' : 'font-normal text-[#000000]'
+                    }`}
                   >
                     {item.label}
                   </a>

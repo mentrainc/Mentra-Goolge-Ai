@@ -16,9 +16,11 @@ import {
   type DemoSlug,
 } from '../data/demosContent';
 import { DemoHeroScene } from '../components/DemoHeroScenes';
+import { PageBanner } from '../components/PageBanner';
 
 interface DemoDetailPageProps {
   slug: DemoSlug;
+  onNavigateHome: () => void;
   onNavigateDemos: () => void;
   onNavigateDemo: (routePath: string) => void;
   onNavigatePilot: () => void;
@@ -158,6 +160,7 @@ function ConnectedStepRow({
 
 export function DemoDetailPage({
   slug,
+  onNavigateHome,
   onNavigateDemos,
   onNavigateDemo,
   onNavigatePilot,
@@ -212,34 +215,35 @@ export function DemoDetailPage({
 
   return (
     <div className="bg-[#0B1F3A]">
-      {/* HERO — Dark navy (#0B1F3A) band with amber accents */}
-      <section className="overflow-x-clip border-b-4 border-[#FFBF23] bg-[#0B1F3A] pt-8 pb-10 text-[#FFFFFF] sm:pt-11 sm:pb-12">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-6">
-            <a
-              href={sitePath('/demos')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigateDemos();
-              }}
-              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-[#FFBF23] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline decoration-[#FFBF23] decoration-2 focus-visible:outline-[#FFBF23]"
-            >
-              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Back to all demos</span>
-            </a>
-          </div>
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
+          { label: 'Demos', href: sitePath('/demos'), onClick: onNavigateDemos },
+          { label: demo.name },
+        ]}
+        eyebrow={`Demo ${demo.order} of ${DEMO_LIST.length} · Sample data only · Human review required`}
+        title={demo.name}
+        subtitle={demo.nicheLabel}
+      />
 
+      {/* OVERVIEW & ARTWORK — Dark navy (#0B1F3A) band with amber bottom border */}
+      <section className="overflow-x-clip border-b-4 border-[#FFBF23] bg-[#0B1F3A] pt-6 pb-10 text-[#FFFFFF] sm:pt-8 sm:pb-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
-                Demo {demo.order} of {DEMO_LIST.length} · Sample data only · Human review required
-              </p>
-
-              <h1 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-[2.75rem]">
-                {demo.name}
-              </h1>
-
-              <div className="mb-5 h-1 w-16 rounded-full bg-[#FFBF23]" aria-hidden="true" />
+              <div className="mb-4">
+                <a
+                  href={sitePath('/demos')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateDemos();
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-[#FFBF23] underline-offset-4 transition-colors hover:text-[#FFFFFF] hover:underline decoration-[#FFBF23] decoration-2 focus-visible:outline-[#FFBF23]"
+                >
+                  <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Back to all demos</span>
+                </a>
+              </div>
 
               <p className="mb-4 text-base font-normal leading-[1.85] text-[#EAF4FD] sm:text-[18px]">
                 {demo.heroPromise}

@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { sitePath } from '../config/site';
+import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface NotFoundPageProps {
@@ -12,21 +13,28 @@ export function NotFoundPage({
   onNavigateContact,
 }: NotFoundPageProps) {
   return (
-    <section className="relative overflow-hidden bg-[#FFBF23] pt-14 pb-20 sm:pt-20 sm:pb-24">
-      <SectionBackdrop variant="on-yellow" />
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[24px] bg-[#FFFFFF] p-8 sm:p-12">
-          <p className="text-xs font-bold uppercase tracking-wider tabular-nums text-[#20A4E2]">
-            404 — Page not found
-          </p>
+    <>
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
+          { label: 'Page not found' },
+        ]}
+        eyebrow="404"
+        title="Page not found"
+        subtitle="The page you requested could not be found."
+      />
 
-          <h1 className="mt-4 mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl">
-            This page isn&apos;t here
-          </h1>
-          <p className="mb-8 max-w-xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-            The link may be out of date, or the address may have been mistyped. You can head back to
-            the main Mentra Inc page or go straight to our contact form.
-          </p>
+      <section className="relative overflow-hidden bg-[#FFBF23] pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <SectionBackdrop variant="on-yellow" />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[24px] bg-[#FFFFFF] p-8 sm:p-12">
+            <h2 className="mb-2 text-2xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-3xl">
+              This page isn&apos;t here
+            </h2>
+            <p className="mb-8 max-w-xl text-base leading-[1.85] text-[#000000] sm:text-[17px]">
+              The link may be out of date, or the address may have been mistyped. You can head back to
+              the main Mentra Inc page or go straight to our contact form.
+            </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
@@ -42,7 +50,7 @@ export function NotFoundPage({
             </a>
 
             <a
-              href={sitePath('/#contact')}
+              href={sitePath('/contact')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateContact();
@@ -55,5 +63,6 @@ export function NotFoundPage({
         </div>
       </div>
     </section>
+    </>
   );
 }

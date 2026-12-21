@@ -6,6 +6,7 @@ import { MentraLogo } from './MentraLogo';
 interface HeaderProps {
   currentPath: string;
   activeSection: string;
+  activeHash: string;
   onNavigateSection: (sectionId: string) => void;
   onNavigateRoute: (path: string) => void;
 }
@@ -13,6 +14,7 @@ interface HeaderProps {
 export function Header({
   currentPath,
   activeSection,
+  activeHash,
   onNavigateSection,
   onNavigateRoute,
 }: HeaderProps) {
@@ -51,9 +53,13 @@ export function Header({
 
   const isItemActive = (item: NavItem): boolean => {
     if (item.routePath) {
+      const [itemPath, itemHash] = item.routePath.split('#');
+      if (itemHash) {
+        return currentPath === itemPath && activeHash === itemHash;
+      }
       return (
-        currentPath === item.routePath ||
-        (item.routePath === '/demos' && currentPath.startsWith('/demos/'))
+        currentPath === itemPath ||
+        (itemPath === '/demos' && currentPath.startsWith('/demos/'))
       );
     }
     return currentPath === '/' && activeSection === item.sectionId;
@@ -119,10 +125,11 @@ export function Header({
         >
           {HEADER_NAV_ITEMS.map((item) => {
             const key = item.routePath ?? item.sectionId ?? item.label;
+            const slugKey = key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'item';
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const active = isParentOrChildActive(item);
             const isOpen = openDesktopMenu === key;
-            const submenuId = `desktop-submenu-${key}`;
+            const submenuId = `desktop-submenu-${slugKey}`;
 
             if (!hasChildren) {
               return (
@@ -226,12 +233,12 @@ export function Header({
         {/* Zone 3: Solid Brand Blue Pill CTA + Mobile Menu Button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={sitePath('/#contact')}
+            href={sitePath('/contact')}
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
               setOpenDesktopMenu(null);
-              onNavigateSection('contact');
+              onNavigateRoute('/contact');
             }}
             className="hidden whitespace-nowrap shrink-0 rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] sm:inline-flex"
           >
@@ -264,10 +271,11 @@ export function Header({
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {HEADER_NAV_ITEMS.map((item) => {
               const key = item.routePath ?? item.sectionId ?? item.label;
+              const slugKey = key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'item';
               const hasChildren = Boolean(item.children && item.children.length > 0);
               const active = isParentOrChildActive(item);
               const isExpanded = Boolean(openMobileMenus[key]);
-              const mobileSubmenuId = `mobile-submenu-${key}`;
+              const mobileSubmenuId = `mobile-submenu-${slugKey}`;
 
               if (!hasChildren) {
                 return (
@@ -357,11 +365,11 @@ export function Header({
             })}
 
             <a
-              href={sitePath('/#contact')}
+              href={sitePath('/contact')}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
-                onNavigateSection('contact');
+                onNavigateRoute('/contact');
               }}
               className="mt-3 flex min-h-[44px] items-center justify-center rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
             >

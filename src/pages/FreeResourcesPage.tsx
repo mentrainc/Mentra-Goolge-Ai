@@ -12,10 +12,12 @@ import {
 import {
   FREE_RESOURCES,
   SITE_CONFIG,
+  sitePath,
   WEB3FORMS_ACCESS_KEY,
   type ResourceIconKey,
 } from '../config/site';
 import { NewsletterSignup } from '../components/NewsletterSignup';
+import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -193,20 +195,19 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
 
   return (
     <>
-      {/* 1. HERO — Pure white (#FFFFFF) band */}
-      <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-12 sm:pt-14 sm:pb-16">
-        <SectionBackdrop variant="on-white-right" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h1 className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.75rem]">
-              Free AI resources
-            </h1>
-            <p className="text-base leading-[1.75] text-[#000000] sm:text-[18px]">
-              Practical checklists and guides. Enter your email and download instantly.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        breadcrumbs={[
+          {
+            label: 'Home',
+            href: sitePath('/'),
+            onClick: onNavigateRoute ? () => onNavigateRoute('/') : undefined,
+          },
+          { label: 'Free resources' },
+        ]}
+        eyebrow="Practical checklists & guides"
+        title="Free AI resources"
+        subtitle="Practical checklists and guides. Enter your email and download instantly."
+      />
 
       {/* 2. FOUR RESOURCE CARDS — Full-bleed Amber Yellow (#FFBF23) band, flat white cards */}
       <section

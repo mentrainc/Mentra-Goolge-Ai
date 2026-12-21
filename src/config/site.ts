@@ -57,39 +57,39 @@ export interface HeaderNavItem extends NavItem {
 }
 
 export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
-  { label: 'Home', sectionId: 'home' },
+  { label: 'Home', routePath: '/' },
   {
     label: 'Services',
-    sectionId: 'services',
+    routePath: '/services',
     children: [
-      { label: 'How we work', sectionId: 'how-we-work' },
+      { label: 'How we work', routePath: '/services#how-we-work' },
       { label: 'Pilot', routePath: '/pilot' },
       { label: 'Demos', routePath: '/demos' },
     ],
   },
   { label: 'Free resources', routePath: '/free-resources' },
-  { label: 'Insights', sectionId: 'insights' },
+  { label: 'Insights', routePath: '/insights' },
   {
     label: 'Contact',
-    sectionId: 'contact',
+    routePath: '/contact',
     children: [
-      { label: 'About', sectionId: 'about' },
-      { label: 'FAQ', sectionId: 'faq' },
+      { label: 'About', routePath: '/about' },
+      { label: 'FAQ', routePath: '/faq' },
     ],
   },
 ];
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Home', sectionId: 'home' },
-  { label: 'Services', sectionId: 'services' },
-  { label: 'How we work', sectionId: 'how-we-work' },
+  { label: 'Home', routePath: '/' },
+  { label: 'Services', routePath: '/services' },
+  { label: 'How we work', routePath: '/services#how-we-work' },
   { label: 'Pilot', routePath: '/pilot' },
   { label: 'Demos', routePath: '/demos' },
-  { label: 'Insights', sectionId: 'insights' },
+  { label: 'Insights', routePath: '/insights' },
   { label: 'Free resources', routePath: '/free-resources' },
-  { label: 'About', sectionId: 'about' },
-  { label: 'FAQ', sectionId: 'faq' },
-  { label: 'Contact', sectionId: 'contact' },
+  { label: 'About', routePath: '/about' },
+  { label: 'FAQ', routePath: '/faq' },
+  { label: 'Contact', routePath: '/contact' },
 ];
 
 export type ResourceIconKey = 'checklist' | 'prompts' | 'guardrails' | 'career';

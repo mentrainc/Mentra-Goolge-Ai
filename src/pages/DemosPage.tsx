@@ -2,30 +2,39 @@ import { ArrowRight, ArrowUpRight, Info } from 'lucide-react';
 import { SITE_CONFIG, sitePath } from '../config/site';
 import { DEMO_DISCLAIMER_FULL, DEMO_LIST } from '../data/demosContent';
 import { DemoArtwork } from '../components/DemoGraphics';
+import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface DemosPageProps {
+  onNavigateHome: () => void;
   onNavigateDemo: (routePath: string) => void;
   onNavigatePilot: () => void;
   onNavigateFreeResources: () => void;
 }
 
 export function DemosPage({
+  onNavigateHome,
   onNavigateDemo,
   onNavigatePilot,
   onNavigateFreeResources,
 }: DemosPageProps) {
   return (
     <>
-      {/* 1. HERO — Pure white (#FFFFFF) band */}
-      <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-12 sm:pt-14 sm:pb-16">
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
+          { label: 'Demos' },
+        ]}
+        eyebrow="Industry workflow demos · Sample data only"
+        title="Demos"
+        subtitle="See practical AI at work — four industry workflow demos."
+      />
+
+      {/* 1. INTRO & DISCLAIMER — Pure white (#FFFFFF) band */}
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-8 pb-10 sm:pt-10 sm:pb-12">
         <SectionBackdrop variant="on-white-right" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl">
-            <h1 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.75rem]">
-              See practical AI at work — four industry workflow demos
-            </h1>
-
             <p className="mb-6 text-base font-normal leading-[1.85] text-[#000000] sm:text-[18px]">
               Good AI workflows do not replace your judgment — they remove one repetitive step from
               your week. Explore four focused demos for cafés, tire shops, dental clinics, and

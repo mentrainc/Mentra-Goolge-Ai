@@ -1,5 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
 import { SITE_CONFIG, sitePath } from '../config/site';
+import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 
 interface PrivacyPageProps {
@@ -9,30 +9,21 @@ interface PrivacyPageProps {
 
 export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPageProps) {
   return (
-    <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-16 sm:pt-14 sm:pb-20">
-      <SectionBackdrop variant="on-white-right" />
-      <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <a
-          href={sitePath('/')}
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateHome();
-          }}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2]"
-        >
-          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Back to Mentra Inc</span>
-        </a>
+    <>
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Home', href: sitePath('/'), onClick: onNavigateHome },
+          { label: 'Privacy' },
+        ]}
+        eyebrow={`Mentra Inc · ${SITE_CONFIG.locationFull}`}
+        title="Privacy Policy"
+        subtitle="Effective December 19, 2026"
+      />
 
-        <h1 className="mt-6 mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mb-8 text-sm font-normal leading-[1.8] text-[#000000]">
-          Mentra Inc <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">·</span> {SITE_CONFIG.locationFull}
-          <span aria-hidden="true" className="mx-1.5 text-[#20A4E2]">·</span> Effective December 19, 2026
-        </p>
-
-        <div className="space-y-8 border-t border-[#20A4E2] pt-8 text-base leading-[1.85] text-[#000000] sm:text-[17px]">
+      <section className="relative overflow-hidden bg-[#FFFFFF] pt-10 pb-16 sm:pt-12 sm:pb-20">
+        <SectionBackdrop variant="on-white-right" />
+        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="space-y-8 text-base leading-[1.85] text-[#000000] sm:text-[17px]">
           <div>
             <h2 className="mb-4 text-xl font-black leading-[1.25] text-[#20A4E2]">
               What information we collect
@@ -106,7 +97,7 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
               You can ask to see, correct, or delete any personal information you have sent us at
               any time by reaching out through our{' '}
               <a
-                href={sitePath('/#contact')}
+                href={sitePath('/contact')}
                 onClick={(e) => {
                   if (onNavigateContact) {
                     e.preventDefault();
@@ -123,5 +114,6 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
         </div>
       </div>
     </section>
+    </>
   );
 }
