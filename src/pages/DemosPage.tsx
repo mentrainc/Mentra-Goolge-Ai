@@ -28,12 +28,12 @@ export function DemosPage({
 
             <p className="mb-6 text-base font-normal leading-[1.85] text-[#000000] sm:text-[18px]">
               Good AI workflows do not replace your judgment — they remove one repetitive step from
-              your week. Open any demo below to walk through the problem, the working agreement,
-              human approval guardrails, what to measure in a pilot, and an interactive browser
-              playground.
+              your week. Open any demo below to walk through the problem, what we noticed, the
+              working agreement, human approval guardrails, and what to measure in a pilot — or
+              launch the deployed demo directly.
             </p>
 
-            {/* Prominent browser-only & human-review disclaimer */}
+            {/* Prominent sample-data & human-review disclaimer */}
             <div
               role="note"
               aria-label="Demo privacy and human review notice"
@@ -65,8 +65,8 @@ export function DemosPage({
               Choose a workflow demo
             </h2>
             <p className="text-base leading-[1.85] text-[#000000] sm:text-[17px]">
-              Each walkthrough focuses on one real everyday step and includes a browser-only demo
-              you can try in under a minute.
+              Each walkthrough focuses on one real everyday step, with a direct link to try the
+              deployed demo in under a minute.
             </p>
           </div>
 

@@ -13,10 +13,7 @@ export type DemoSlug =
   | 'quote-draft';
 
 export const DEMO_DISCLAIMER_FULL =
-  'Demo only — sample data. These demos run entirely in your browser: nothing you type is stored or sent anywhere. Outputs are drafts for human review and approval — nothing is sent, filed, or acted on automatically.';
-
-export const DEMO_APPROVAL_NOTE =
-  'Review and approve before using — this demo sends nothing.';
+  'Demo only — sample data. Outputs are drafts for human review and approval — nothing is sent, filed, or acted on automatically.';
 
 export interface DemoSetupGroup {
   label: string;
@@ -58,7 +55,6 @@ export interface DemoDefinition {
     metricsNote: string;
     metrics: readonly string[];
   };
-  step6PlaygroundIntro: string;
   pilotCtaHeading: string;
   pilotCtaBody: string;
 }
@@ -154,8 +150,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Amount of editing required on draft replies before a person approves and sends them.',
       ],
     },
-    step6PlaygroundIntro:
-      'Edit the sample client email below or paste your own fictional note, then click Try it to test how a summary, editable draft reply, and task checklist come together for human review.',
     pilotCtaHeading: 'Want to pilot this on your real inbox workflow?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we map one email triage or drafting workflow with your team, agree on strict data and approval rules, and measure the time saved before you expand.',
@@ -250,8 +244,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Correct-refusal and escalation rate on out-of-scope questions where the document does not apply.',
       ],
     },
-    step6PlaygroundIntro:
-      'Pick one of the three preset questions or type your own question about the sample policy below — including an out-of-scope topic like vacation days or parking to test the refusal guardrail.',
     pilotCtaHeading: 'Want cited Q&A on one approved internal document set?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we scope one approved handbook or reference library, verify citation and refusal accuracy on real questions, and hand it over with clear update ownership.',
@@ -346,8 +338,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Review time spent by the meeting host correcting attribution or missing items.',
       ],
     },
-    step6PlaygroundIntro:
-      'Use the sample meeting transcript below or edit speaker lines, then click Try it to test how decisions, owned action items with due dates, and open questions are organized for review.',
     pilotCtaHeading: 'Want cleaner follow-ups from one recurring meeting?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we tailor this workflow around one recurring team or client meeting, set clear privacy and review boundaries, and measure the time saved.',
@@ -442,8 +432,6 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
         'Missing-field rate (unresolved placeholders or omitted scope/timeline details caught before sending).',
       ],
     },
-    step6PlaygroundIntro:
-      'Switch between Quote and Report, edit the sample brief below, and leave Price blank to test how the [Confirm price] guardrail prevents invented numbers.',
     pilotCtaHeading: 'Want faster first drafts for your real quotes or reports?',
     pilotCtaBody:
       'In a 4-week One-Workflow AI Pilot, we build around your real quote or report format, lock in strict pricing and approval guardrails, and measure turnaround time before expanding.',

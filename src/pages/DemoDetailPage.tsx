@@ -16,7 +16,6 @@ import {
   type DemoSlug,
 } from '../data/demosContent';
 import { DemoHeroScene } from '../components/DemoHeroScenes';
-import { DemoInteractiveWidget } from '../components/DemoWidgets';
 
 interface DemoDetailPageProps {
   slug: DemoSlug;
@@ -31,15 +30,13 @@ const JOURNEY_STEPS = [
   { id: 'step-solution', number: '03', shortLabel: 'Solution' },
   { id: 'step-approval', number: '04', shortLabel: 'Approval' },
   { id: 'step-result', number: '05', shortLabel: 'Result' },
-  { id: 'step-playground', number: '06', shortLabel: 'Playground' },
 ] as const;
 
 const PROGRESS_WIDTH_CLASSES = [
-  'w-1/6',
-  'w-2/6',
-  'w-3/6',
-  'w-4/6',
-  'w-5/6',
+  'w-1/5',
+  'w-2/5',
+  'w-3/5',
+  'w-4/5',
   'w-full',
 ] as const;
 
@@ -171,7 +168,7 @@ export function DemoDetailPage({
   const otherDemos = DEMO_LIST.filter((item) => item.slug !== slug);
   const [activeStep, setActiveStep] = useState(0);
 
-  // Track active step smoothly as the reader scrolls through sections 1-6
+  // Track active step smoothly as the reader scrolls through sections 1-5
   useEffect(() => {
     setActiveStep(0);
 
@@ -188,7 +185,7 @@ export function DemoDetailPage({
         }
       }
 
-      // If near the bottom of the page, highlight the final Playground step
+      // If near the bottom of the page, highlight the final step
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 160
@@ -237,7 +234,7 @@ export function DemoDetailPage({
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
-                Demo {demo.order} of {DEMO_LIST.length} · Sample data only · Runs in your browser
+                Demo {demo.order} of {DEMO_LIST.length} · Sample data only · Human review required
               </p>
 
               <h1 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-[2.75rem]">
@@ -270,7 +267,7 @@ export function DemoDetailPage({
         </div>
       </section>
 
-      {/* CONNECTED 1-6 WALKTHROUGH — Vertical stepper + connected cards */}
+      {/* CONNECTED 1-5 WALKTHROUGH — Vertical stepper + connected cards */}
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Compact Horizontal Progress Stepper for Mobile & Tablet (<lg) */}
         <nav
@@ -295,7 +292,7 @@ export function DemoDetailPage({
             />
           </div>
 
-          <ol className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+          <ol className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
             {JOURNEY_STEPS.map((step, index) => {
               const isActive = index === activeStep;
               const isCompleted = index < activeStep;
@@ -582,7 +579,7 @@ export function DemoDetailPage({
             number={JOURNEY_STEPS[4].number}
             shortLabel={JOURNEY_STEPS[4].shortLabel}
             activeStep={activeStep}
-            isLast={false}
+            isLast={true}
             onJump={handleJumpToStep}
           >
             <section
@@ -631,66 +628,39 @@ export function DemoDetailPage({
               </ul>
             </section>
           </ConnectedStepRow>
+        </div>
 
-          {/* STEP 6: PLAYGROUND — SINGLE INTERACTIVE DEMO AT THE END */}
-          <ConnectedStepRow
-            index={5}
-            id={JOURNEY_STEPS[5].id}
-            number={JOURNEY_STEPS[5].number}
-            shortLabel={JOURNEY_STEPS[5].shortLabel}
-            activeStep={activeStep}
-            isLast={true}
-            onJump={handleJumpToStep}
+        {/* DEPLOYED DEMO CALL-TO-ACTION PANEL */}
+        <div className="mt-8 lg:pl-52">
+          <section
+            aria-labelledby="try-deployed-demo-heading"
+            className="rounded-[24px] border-2 border-[#FFBF23] bg-[#122B4D] p-6 text-[#FFFFFF] sm:p-8"
           >
-            <section
-              aria-labelledby="step-6-heading"
-              className="rounded-[24px] border-2 border-[#FFBF23] bg-[#122B4D] p-6 text-[#FFFFFF] sm:p-8"
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
+              Live demo · Opens in a new tab
+            </p>
+            <h2
+              id="try-deployed-demo-heading"
+              className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-3xl"
             >
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FFBF23]">
-                Hands-on test area · Sample data only · Runs in your browser
-              </p>
-              <div className="mb-3 flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFBF23] text-xs font-black tabular-nums text-[#0B1F3A] lg:hidden"
-                >
-                  06
-                </span>
-                <h2
-                  id="step-6-heading"
-                  className="text-2xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-3xl"
-                >
-                  6. Playground — try it yourself
-                </h2>
-              </div>
-              <div className="mb-5 h-1 w-16 rounded-full bg-[#FFBF23]" aria-hidden="true" />
-              <p className="mb-5 max-w-3xl text-base leading-[1.85] text-[#EAF4FD] sm:text-[17px]">
-                {demo.step6PlaygroundIntro}
-              </p>
-
-              <div className="mb-6 flex flex-wrap items-center gap-3">
-                <a
-                  href={demo.deployedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Try the deployed ${demo.name} demo (opens in a new tab)`}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#FFBF23] hover:text-[#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBF23]"
-                >
-                  <span>Try the deployed {demo.name} demo</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-
-              <div
-                role="note"
-                className="mb-6 rounded-2xl bg-[#FFBF23] px-5 py-3.5 text-sm font-bold leading-[1.65] text-[#000000]"
-              >
-                {DEMO_DISCLAIMER_FULL}
-              </div>
-
-              <DemoInteractiveWidget slug={slug} />
-            </section>
-          </ConnectedStepRow>
+              Try the deployed {demo.name} demo
+            </h2>
+            <div className="mb-5 h-1 w-16 rounded-full bg-[#FFBF23]" aria-hidden="true" />
+            <p className="mb-6 max-w-2xl text-base leading-[1.8] text-[#EAF4FD] sm:text-[17px]">
+              Opens the deployed demo in a new tab. Sample data only — outputs are drafts for human
+              review.
+            </p>
+            <a
+              href={demo.deployedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Try the deployed ${demo.name} demo (opens in a new tab)`}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FFBF23] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBF23]"
+            >
+              <span>Try the deployed {demo.name} demo</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </section>
         </div>
       </div>
 
