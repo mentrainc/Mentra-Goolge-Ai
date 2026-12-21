@@ -72,27 +72,39 @@ export function DemosPage({
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {DEMO_LIST.map((demo) => (
-              <a
+              <article
                 key={demo.slug}
-                href={sitePath(demo.routePath)}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateDemo(demo.routePath);
-                }}
-                aria-label={`${demo.name} — open the step-by-step demo`}
-                className="group flex h-full flex-col justify-between rounded-[24px] bg-[#FFFFFF] p-6 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000] sm:p-7"
+                className="flex h-full flex-col justify-between rounded-[24px] bg-[#FFFFFF] p-6 transition-transform duration-200 hover:-translate-y-0.5 sm:p-7"
               >
                 <div>
-                  <div className="mb-5 overflow-hidden rounded-2xl">
+                  <a
+                    href={sitePath(demo.routePath)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateDemo(demo.routePath);
+                    }}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="mb-5 block overflow-hidden rounded-2xl"
+                  >
                     <DemoArtwork slug={demo.slug} />
-                  </div>
+                  </a>
 
                   <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
                     Demo {demo.order} of {DEMO_LIST.length} · Sample data only
                   </p>
 
-                  <h3 className="mb-3 text-xl font-bold leading-[1.25] tracking-tight text-[#000000] transition-colors group-hover:text-[#20A4E2]">
-                    {demo.name}
+                  <h3 className="mb-3 text-xl font-bold leading-[1.25] tracking-tight text-[#000000]">
+                    <a
+                      href={sitePath(demo.routePath)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigateDemo(demo.routePath);
+                      }}
+                      className="transition-colors hover:text-[#20A4E2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
+                    >
+                      {demo.name}
+                    </a>
                   </h3>
 
                   <p className="mb-3 text-base leading-[1.75] text-[#000000]">
@@ -105,16 +117,35 @@ export function DemosPage({
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#EAF4FD] pt-4">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#20A4E2] underline-offset-4 transition-colors group-hover:text-[#000000] group-hover:underline decoration-[#20A4E2] decoration-2">
+                <div className="mt-6 flex flex-col gap-3 border-t border-[#EAF4FD] pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                  <a
+                    href={sitePath(demo.routePath)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateDemo(demo.routePath);
+                    }}
+                    aria-label={`${demo.name} — open the step-by-step demo`}
+                    className="group inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#20A4E2] underline-offset-4 transition-colors hover:text-[#000000] hover:underline decoration-[#20A4E2] decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
+                  >
                     <span>Open the step-by-step demo</span>
                     <ArrowRight
                       className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                  </span>
+                  </a>
+
+                  <a
+                    href={demo.deployedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Try the deployed ${demo.name} demo (opens in a new tab)`}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#000000]"
+                  >
+                    <span>Try the deployed demo</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
         </div>

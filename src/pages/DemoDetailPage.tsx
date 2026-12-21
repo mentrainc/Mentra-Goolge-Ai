@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
   Minus,
   ShieldCheck,
@@ -663,9 +664,22 @@ export function DemoDetailPage({
                 </h2>
               </div>
               <div className="mb-5 h-1 w-16 rounded-full bg-[#FFBF23]" aria-hidden="true" />
-              <p className="mb-6 max-w-3xl text-base leading-[1.85] text-[#EAF4FD] sm:text-[17px]">
+              <p className="mb-5 max-w-3xl text-base leading-[1.85] text-[#EAF4FD] sm:text-[17px]">
                 {demo.step6PlaygroundIntro}
               </p>
+
+              <div className="mb-6 flex flex-wrap items-center gap-3">
+                <a
+                  href={demo.deployedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Try the deployed ${demo.name} demo (opens in a new tab)`}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#FFBF23] hover:text-[#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBF23]"
+                >
+                  <span>Try the deployed {demo.name} demo</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
 
               <div
                 role="note"

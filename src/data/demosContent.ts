@@ -32,6 +32,7 @@ export interface DemoDefinition {
   seoTitle: string;
   seoDescription: string;
   canonicalUrl: string;
+  deployedUrl: string;
   heroPromise: string;
   indexProblem: string;
   indexOutcome: string;
@@ -73,6 +74,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     seoDescription:
       'Step-by-step browser demo showing how an incoming client email becomes a brief summary, an editable draft reply, and a task checklist for human approval.',
     canonicalUrl: 'https://www.mentrainc.ca/demos/inbox-to-action',
+    deployedUrl: 'https://mentra-demos.pages.dev/inbox-to-action',
     heroPromise:
       'Turn an incoming client email into a short summary, an editable draft reply, and a clear task checklist — ready for a person to review before anything is sent.',
     indexProblem:
@@ -168,6 +170,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     seoDescription:
       'Step-by-step browser demo showing policy Q&A that answers strictly from an approved sample document with section citations, exact excerpts, and plain refusal when not covered.',
     canonicalUrl: 'https://www.mentrainc.ca/demos/document-qa',
+    deployedUrl: 'https://mentra-demos.pages.dev/document-qa',
     heroPromise:
       'Find answers directly from an approved policy with section citations and exact quoted wording — and get a plain "not covered" answer instead of a guess when the document does not say.',
     indexProblem:
@@ -263,6 +266,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     seoDescription:
       'Step-by-step browser demo showing how a meeting transcript becomes structured decisions, owned action items with due dates, and open questions for human review.',
     canonicalUrl: 'https://www.mentrainc.ca/demos/meeting-to-actions',
+    deployedUrl: 'https://mentra-demos.pages.dev/meeting-to-actions',
     heroPromise:
       'Turn a rough meeting transcript into clear decisions, action items with owners and due dates, and open questions — ready for a person to verify before sharing.',
     indexProblem:
@@ -358,6 +362,7 @@ export const DEMO_LIST: readonly DemoDefinition[] = [
     seoDescription:
       'Step-by-step browser demo turning a short project brief into a structured Quote or Report first draft with explicit [Confirm price] placeholders and human sign-off.',
     canonicalUrl: 'https://www.mentrainc.ca/demos/quote-draft',
+    deployedUrl: 'https://mentra-demos.pages.dev/quote-draft',
     heroPromise:
       'Turn a short project brief into a structured first draft for a client quote or stakeholder report — with explicit placeholders whenever price or key details are left blank.',
     indexProblem:
