@@ -17,7 +17,7 @@ export function ContactPage({ onNavigateHome }: ContactPageProps) {
           { label: 'Contact' },
         ]}
         title="Contact"
-        subtitle="One workflow, one honest conversation. If AI is not the answer, we will say so."
+        subtitle="Tell us about your firm, upcoming government RFP deadlines, and where senior hours go today."
       />
 
       <ContactSection />

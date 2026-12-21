@@ -1,7 +1,8 @@
 /**
  * Mentra Inc — Site Configuration & Content Data
  *
- * Synced with Mentra Inc LinkedIn page and StoryBrand SB7 messaging.
+ * Positioning: Private AI bid desk for Ottawa professional-services firms
+ * bidding on federal, provincial, and municipal government RFPs.
  */
 
 export function sitePath(path: string): string {
@@ -13,14 +14,15 @@ export const WEB3FORMS_ACCESS_KEY = '6951fce6-d6af-4d5f-8028-c5f14a295fc3';
 
 export const SITE_CONFIG = {
   companyName: 'Mentra Inc',
-  tagline: 'Practical AI, explained clearly — for business, students and professionals',
+  tagline:
+    'Private AI bid desks for Ottawa professional-services firms bidding on government RFPs',
   locationShort: 'Ottawa, Canada',
   locationFull: 'Ottawa, Ontario, Canada',
   foundedYear: '2023',
   linkedinUrl: 'https://www.linkedin.com/company/mentra-inc/',
   contactEmail: 'hello@mentrainc.ca',
 
-  // Delivers contact form submissions via Web3Forms JSON API
+  // Delivers contact & qualification form submissions via Web3Forms JSON API
   WEB3FORMS_ACCESS_KEY,
   formEndpoint: 'https://api.web3forms.com/submit',
 
@@ -31,18 +33,18 @@ export const SITE_CONFIG = {
   copyrightYear: '2026',
 
   aboutGuideLine:
-    'Mentra Inc is your guide, not the hero of this story. You bring the workflow; we bring the AI tools, guardrails and mentoring.',
+    'An Ottawa firm helping professional-services teams win back senior hours on government bids.',
 
   aboutCopy:
-    'Mentra Inc helps people use AI well at work. We build practical AI tools and agents, help businesses adopt AI with clear guardrails, and mentor students, recent graduates and professionals learning to work with AI. Based in Ottawa, Canada. Founded 2023. Follow Mentra Inc for a daily practical AI post.',
+    'Mentra Inc builds private AI bid desks for consulting, IT, engineering, and advisory firms that respond to federal, provincial, and municipal RFPs. We organize your past proposals, CVs, and project sheets into a private workspace that handles intake, compliance matrices, amendment tracking, and grounded first drafts — so senior staff keep their focus on strategy, pricing, and final approval. Based in Ottawa, Canada. Founded 2023.',
 
   specialties: [
-    'Artificial Intelligence',
-    'AI Agents',
-    'AI Consulting',
-    'Software Development',
-    'IT Consulting',
-    'Mentoring',
+    'Private AI Bid Desks',
+    'Government RFP Workflows',
+    'Compliance & Amendment Tracking',
+    'Past-Performance Libraries',
+    'AI Agents & Software Development',
+    'AI Guardrails & Reliability',
   ] as readonly string[],
 } as const;
 
@@ -92,7 +94,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Contact', routePath: '/contact' },
 ];
 
-export type ResourceIconKey = 'checklist' | 'prompts' | 'guardrails' | 'career';
+export type ResourceIconKey = 'checklist' | 'prompts' | 'guardrails';
 
 export interface FreeResourceItem {
   id: string;
@@ -108,7 +110,7 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'workflow-audit-checklist',
     title: 'AI Workflow Audit Checklist',
     description:
-      'Find one step AI can remove from your week — before you buy another tool.',
+      'Audit where senior hours go across a recurring workflow before you invest in another AI licence.',
     filename: 'mentra-ai-workflow-audit-checklist.pdf',
     href: sitePath('/assets/resources/mentra-ai-workflow-audit-checklist.pdf'),
     icon: 'checklist',
@@ -117,7 +119,7 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'practical-ai-prompts',
     title: '25 Practical AI Prompts for Work',
     description:
-      'Copy, paste, and adapt tested prompts for email, documents, planning, learning, and checks.',
+      'Tested prompts for document review, summaries, planning, and quality checks across professional-services teams.',
     filename: 'mentra-25-practical-ai-prompts.pdf',
     href: sitePath('/assets/resources/mentra-25-practical-ai-prompts.pdf'),
     icon: 'prompts',
@@ -126,19 +128,10 @@ export const FREE_RESOURCES: readonly FreeResourceItem[] = [
     id: 'ai-guardrails-one-pager',
     title: 'AI Guardrails One-Pager',
     description:
-      'A plain-language starting point for approvals, red lines, and using AI safely at work.',
+      'A plain-language starting point for human approvals, confidentiality red lines, and using AI safely with client and bid material.',
     filename: 'mentra-ai-guardrails-one-pager.pdf',
     href: sitePath('/assets/resources/mentra-ai-guardrails-one-pager.pdf'),
     icon: 'guardrails',
-  },
-  {
-    id: 'ai-study-career-guide',
-    title: 'AI Study & Career Guide',
-    description:
-      'Practical habits and proof-of-skill steps for students, recent graduates, and professionals.',
-    filename: 'mentra-ai-study-and-career-guide.pdf',
-    href: sitePath('/assets/resources/mentra-ai-study-and-career-guide.pdf'),
-    icon: 'career',
   },
 ];
 
@@ -152,49 +145,109 @@ export interface ProblemCard {
 
 export const PROBLEM_CARDS: readonly ProblemCard[] = [
   {
-    title: 'The task',
+    title: 'RFP intake & compliance overhead',
     description:
-      'Drafts start from blank, summaries mean re-reading, and follow-ups eat the week. The work AI should remove is still on your plate.',
+      'Every federal, provincial, or municipal solicitation starts with hours of shredding mandatory criteria into a compliance matrix, checking rated requirements, and tracking amendments and Q&A updates by hand.',
     icon: 'task',
   },
   {
-    title: 'The feeling',
+    title: 'Past-performance hunting & blank drafts',
     description:
-      'Every tool promises transformation. Few explain what they will actually do, what they cost, or what happens to your data.',
+      'Partners and senior delivery leads lose evenings searching shared drives for past proposals, CVs, and project sheets — then rebuilding first drafts from scratch under tight bid deadlines.',
     icon: 'feeling',
   },
   {
-    title: 'The principle',
+    title: 'Consumer AI is not built for confidential bids',
     description:
-      'You should not have to become an AI engineer, or gamble your budget and data, to get one useful step removed.',
+      'Pasting sensitive client history, pricing context, or proprietary methodology into public chat tools creates confidentiality and accuracy risks that no serious bid team can accept.',
     icon: 'principle',
   },
 ];
 
-export interface AudienceCard {
+export interface BidDeskStage {
+  number: string;
   title: string;
   description: string;
 }
 
-export const AUDIENCE_CARDS: readonly AudienceCard[] = [
+export const BID_DESK_STAGES: readonly BidDeskStage[] = [
   {
-    title: 'For business',
+    number: '01',
+    title: 'RFP intake & go/no-go qualification',
     description:
-      'You want AI that removes a real step: drafts that do not start from blank, summaries that replace re-reading, agents that do the follow-up — built around your workflow and measured against your time.',
+      'Extract scope, mandatory criteria, evaluation weights, and key dates so leadership decides early whether a solicitation is worth pursuing.',
   },
   {
-    title: 'For students & recent graduates',
+    number: '02',
+    title: 'Compliance matrix & amendment tracking',
     description:
-      'You want to work with AI the way employers actually need: clear briefs, right context, honest checking. Mentoring and daily habits that make AI a career advantage, not a shortcut.',
+      'Build a structured requirement-by-requirement matrix directly from the RFP and track every solicitation amendment, Q&A update, and deadline alert.',
   },
   {
-    title: 'For professionals',
+    number: '03',
+    title: 'Evidence & past-performance library',
     description:
-      'You want AI without the hype: right context, checked answers, and drafts, summaries and follow-ups you can trust — the same habits we share in the daily post.',
+      'Organize your firm’s own past proposals, CVs, and project sheets in a private library so matching evidence is retrieved with clear source pointers.',
+  },
+  {
+    number: '04',
+    title: 'First-draft sections from your materials',
+    description:
+      'Draft structured proposal responses grounded strictly in firm-provided documents — flagging every evidence gap rather than inventing credentials.',
+  },
+  {
+    number: '05',
+    title: 'Senior review & final approval',
+    description:
+      'Built-in review checklists keep partners and delivery leads in charge of judgment, pricing, and sign-off. Nothing is ever submitted automatically.',
   },
 ];
 
-export type ServiceIconKey = 'workflow' | 'compass' | 'shield' | 'graduation';
+export const PRIVACY_GUARDRAILS: readonly { title: string; description: string }[] = [
+  {
+    title: 'Private firm workspace',
+    description:
+      'A dedicated workspace for your bid documents, CVs, and past proposals — separated from other firms.',
+  },
+  {
+    title: 'Never trains public models',
+    description:
+      'Firm materials are used strictly for your workspace and are never used to train public AI models.',
+  },
+  {
+    title: 'Least-privilege access',
+    description:
+      'Clear rules on which source folders are connected and who inside your firm can view or approve drafts.',
+  },
+  {
+    title: 'Retention & deletion agreed up front',
+    description:
+      'Written data handling, retention, and deletion terms are agreed before work starts, with a mutual NDA available on request.',
+  },
+  {
+    title: 'Human approval before anything leaves',
+    description:
+      'Senior reviewers inspect sources, verify compliance, set pricing, and approve every submission.',
+  },
+];
+
+export const QUALIFICATION_FIT = {
+  goodFit: [
+    'Ottawa-area professional-services firm (consulting, IT, engineering, or advisory)',
+    'Bids on federal, provincial, or municipal RFPs regularly — or has an upcoming RFP',
+    'Has past proposals, CVs, and project sheets to draw from',
+    'Can name a senior reviewer to guide requirements and approve outputs',
+    'Wants senior hours back from RFP intake, compliance, and first-draft work',
+  ],
+  notFit: [
+    'Does not bid on government RFPs',
+    'Wants fully automated bid submission without senior human review',
+    'Has no past proposals or firm materials to ground first drafts',
+    'Needs a guaranteed RFP win or pricing/legal sign-off from software',
+  ],
+} as const;
+
+export type ServiceIconKey = 'workflow' | 'compass' | 'shield' | 'drafting';
 
 export interface ServiceItem {
   title: string;
@@ -204,28 +257,28 @@ export interface ServiceItem {
 
 export const SERVICE_ITEMS: readonly ServiceItem[] = [
   {
-    title: 'AI tools & agents',
+    title: 'RFP qualification & compliance',
     description:
-      'Custom AI assistants and agents that plug into your real workflow — email, documents, calendars, internal knowledge — with approval points before any big step, so people stay in charge.',
-    icon: 'workflow',
-  },
-  {
-    title: 'AI adoption & consulting',
-    description:
-      "Where does AI actually pay back in your operation? We find the step it should remove, the people who must trust the output, and how you'll know it worked — before you buy more seats.",
+      'Structured RFP intake, go/no-go qualification briefs, requirement-by-requirement compliance matrices, and ongoing amendment and Q&A tracking with deadline alerts.',
     icon: 'compass',
   },
   {
-    title: 'Reliability, cost & security',
+    title: 'Evidence & past-performance library',
     description:
-      'AI that behaves in production: sensible retries, cost per successful outcome, access controls, and clear red lines for what the model may never guess or decide alone.',
-    icon: 'shield',
+      'Your firm’s own past proposals, CVs, and project sheets organized into a private, searchable bid library so matching past performance surfaces with clear source references.',
+    icon: 'workflow',
   },
   {
-    title: 'Mentoring & training',
+    title: 'Proposal drafting support',
     description:
-      'Practical AI training and mentoring for students, recent graduates, and teams — matched to daily work, not slideware. Skills fade without a real task; we build around real tasks.',
-    icon: 'graduation',
+      'First-draft proposal sections grounded strictly in firm-provided materials, with sources cited and missing requirements flagged as gaps — never fabricated.',
+    icon: 'drafting',
+  },
+  {
+    title: 'Bid-process guardrails & reliability',
+    description:
+      'Private workspace setup, least-privilege access controls, agreed retention and deletion rules, and senior review checklists so people stay firmly in charge of every bid.',
+    icon: 'shield',
   },
 ];
 
@@ -238,22 +291,29 @@ export interface ProcessStep {
 export const PROCESS_STEPS: readonly ProcessStep[] = [
   {
     number: '1',
-    title: 'Tell us one workflow',
+    title: 'Baseline your bid workflow',
     description:
-      'One real process, one question: which step should disappear? If we cannot name it together, we will tell you not to buy anything yet.',
+      'Review how your firm currently handles RFP intake, compliance, evidence gathering, and drafting, agree on data and privacy rules, and baseline senior hours and cycle time.',
   },
   {
     number: '2',
-    title: 'We build with guardrails',
+    title: 'Build your private bid desk',
     description:
-      'AI tools and agents with approvals before big steps, access controls, undo where it matters, and a record of who agreed to what.',
+      'Organize your firm’s past proposals, CVs, and project sheets in a private workspace with compliance matrices, amendment tracking, source-flagged drafts, and senior review gates.',
   },
   {
     number: '3',
-    title: 'Measure the step removed',
+    title: 'Measure senior hours & decide next steps',
     description:
-      'Cost, time and quality before and after. Expand only what proves itself; stop what does not.',
+      'Run the workspace on real bid work, hand over clear playbooks to your team, and review a closing readout on senior hours and cycle time before deciding what comes next.',
   },
+];
+
+export const PILOT_PREVIEW_HIGHLIGHTS: readonly string[] = [
+  'Private workspace organized from your firm’s past proposals, CVs, and project sheets',
+  'RFP intake, go/no-go qualification, compliance matrix, and amendment / Q&A tracking',
+  'First-draft proposal sections grounded only in your materials, with sources and gaps flagged',
+  'Senior-approval review workflow and a closing readout baselined on senior hours and cycle time',
 ];
 
 export interface InsightPost {
@@ -267,7 +327,7 @@ export interface InsightPost {
 export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   {
     title: 'Treat AI like a teammate, not an oracle.',
-    topic: 'Working with AI',
+    topic: 'Review & judgment',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538677391968157697',
     imageSrc: sitePath('/assets/aistudio/post-teammate_cdc0aab7.webp'),
     imageAlt:
@@ -275,7 +335,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   },
   {
     title: 'The AI licence is rarely the expensive part.',
-    topic: 'Business adoption',
+    topic: 'Firm adoption',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7538963393374867456/?actorCompanyId=101736854',
     imageSrc: sitePath('/assets/aistudio/post-licence_aef85c33.webp'),
     imageAlt:
@@ -283,7 +343,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   },
   {
     title: 'Stop asking AI only for answers. Ask it to quiz you.',
-    topic: 'Learning habit',
+    topic: 'Quality checking',
     url: 'https://www.linkedin.com/feed/update/urn:li:share:7539297713624952833?actorCompanyId=101736854',
     imageSrc: sitePath('/assets/aistudio/post-quiz_88bd22aa.webp'),
     imageAlt:
@@ -299,33 +359,39 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    id: 'faq-start',
-    question: "We're not sure AI fits our business. Where do we start?",
+    id: 'faq-materials',
+    question: 'What materials do you need from us?',
     answer:
-      "With one workflow and one question: which step should disappear? If we can't name it together, we'll tell you not to buy anything yet.",
+      'A small, representative set of your own firm materials: recent past proposals, team CVs, project sheets or case summaries, and one active or recent government RFP to anchor the compliance matrix and review workflow. We agree up front on what is included and never fabricate missing credentials — gaps are flagged for your team.',
   },
   {
-    id: 'faq-company-size',
-    question: 'Do you only work with big companies?',
+    id: 'faq-confidentiality',
+    question: 'How is confidential bid material handled?',
     answer:
-      "No. The same practical approach works for a five-person team and a public-sector group; the scope changes, the honesty doesn't.",
+      'Your documents live in a private workspace dedicated to your firm with least-privilege access controls. Firm materials are never used to train public AI models. Retention and deletion rules are agreed in writing before pilot work starts, and a mutual NDA is available on request.',
   },
   {
-    id: 'faq-privacy',
-    question: 'What about our data and privacy?',
+    id: 'faq-auto-submit',
+    question: 'Will AI submit our bid?',
     answer:
-      "Access controls, clear red lines, and approval points are designed in from the start — not bolted on. We'll walk through exactly what the AI can and cannot see.",
+      'No. Never. The private bid desk prepares intake briefs, compliance matrices, amendment logs, evidence matches, and source-flagged first drafts. Senior staff handle judgment, pricing, legal review, final approval, and submission.',
   },
   {
-    id: 'faq-student',
-    question: "I'm a student. Can Mentra help me?",
+    id: 'faq-win-guarantee',
+    question: 'Do you guarantee wins?',
     answer:
-      'Yes — follow the daily post for usable AI habits, and reach out about mentoring. We care about judgment, not just tools.',
+      'No. No tool or consultancy can guarantee a government RFP win. Our focus is practical and measurable: tighter compliance tracking, faster first drafts grounded in your own evidence, and senior hours won back from repetitive proposal work — baselined at the start of the pilot and measured at handover.',
   },
   {
-    id: 'faq-cost',
-    question: 'How much does it cost?',
+    id: 'faq-bilingual',
+    question: 'What if the RFP is bilingual (English / French)?',
     answer:
-      'It depends on the workflow. Tell us which step AI should remove first, and we will tell you plainly whether the return justifies the spend before you commit to anything.',
+      'Ottawa-area federal, provincial, and municipal solicitations are often bilingual. The workspace can handle English and French RFP text, track requirements and amendments across languages, and flag bilingual deliverables for human translation and senior language review before submission.',
+  },
+  {
+    id: 'faq-after-pilot',
+    question: 'What happens after the pilot?',
+    answer:
+      'At the end of the 4-week pilot, you receive the working private bid desk workspace, written team playbooks, and a closing readout comparing senior hours and cycle time against your starting baseline. From there, you decide whether to run it independently, expand it, or scope ongoing support separately.',
   },
 ];

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, AlertCircle } from 'lucide-react';
 import { SITE_CONFIG, WEB3FORMS_ACCESS_KEY } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
@@ -6,26 +6,58 @@ import { SectionBackdrop } from './SectionBackdrop';
 interface FormValues {
   name: string;
   email: string;
-  company: string;
-  workflowStep: string;
+  firmName: string;
+  firmType: string;
+  rfpVolume: string;
+  upcomingDeadline: string;
+  currentProcess: string;
 }
 
 interface FormErrors {
   name?: string;
   email?: string;
-  workflowStep?: string;
+  currentProcess?: string;
 }
 
 const INITIAL_VALUES: FormValues = {
   name: '',
   email: '',
-  company: '',
-  workflowStep: '',
+  firmName: '',
+  firmType: '',
+  rfpVolume: '',
+  upcomingDeadline: '',
+  currentProcess: '',
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactSection() {
+interface ContactSectionProps {
+  id?: string;
+  heading?: string;
+  intro?: string;
+  submitLabel?: string;
+  subject?: string;
+}
+
+export function ContactSection({
+  id = 'contact',
+  heading = 'See if the Private Bid Desk Pilot fits your firm',
+  intro = 'Tell us about your firm, your upcoming government RFPs, and where senior hours go today. We will review your workflow plainly, agree on scope and fixed terms before starting, or tell you honestly if our pilot is not the right fit.',
+  submitLabel = 'Request a qualification call',
+  subject = 'Mentra Inc Private Bid Desk qualification enquiry',
+}: ContactSectionProps) {
+  const idPrefix = useId();
+  const nameId = `${idPrefix}-name`;
+  const nameErrorId = `${idPrefix}-name-error`;
+  const emailId = `${idPrefix}-email`;
+  const emailErrorId = `${idPrefix}-email-error`;
+  const firmNameId = `${idPrefix}-firm-name`;
+  const firmTypeId = `${idPrefix}-firm-type`;
+  const rfpVolumeId = `${idPrefix}-rfp-volume`;
+  const deadlineId = `${idPrefix}-deadline`;
+  const processId = `${idPrefix}-process`;
+  const processErrorId = `${idPrefix}-process-error`;
+
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -39,12 +71,13 @@ export function ContactSection() {
       nextErrors.name = 'Please enter your name.';
     }
     if (!data.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
+      nextErrors.email = 'Please enter your work email address.';
     } else if (!EMAIL_PATTERN.test(data.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!data.workflowStep.trim()) {
-      nextErrors.workflowStep = 'Tell us briefly which step in your week you want to examine.';
+    if (!data.currentProcess.trim()) {
+      nextErrors.currentProcess =
+        'Tell us briefly about your current proposal process or upcoming RFP.';
     }
     return nextErrors;
   };
@@ -69,14 +102,22 @@ export function ContactSection() {
     const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
     try {
+      const details: string[] = [];
+      if (values.firmType.trim()) details.push(`Firm type: ${values.firmType.trim()}`);
+      if (values.rfpVolume.trim()) details.push(`RFP volume: ${values.rfpVolume.trim()}`);
+      if (values.upcomingDeadline.trim()) {
+        details.push(`Upcoming RFP / deadline: ${values.upcomingDeadline.trim()}`);
+      }
+      details.push(`Current proposal process: ${values.currentProcess.trim()}`);
+
       const formData = new FormData();
       formData.append('access_key', WEB3FORMS_ACCESS_KEY);
-      formData.append('subject', 'Mentra Inc website enquiry');
+      formData.append('subject', subject);
       formData.append('from_name', 'Mentra Inc website');
       formData.append('name', values.name.trim());
       formData.append('email', values.email.trim());
-      formData.append('company', values.company.trim());
-      formData.append('message', values.workflowStep.trim());
+      formData.append('company', values.firmName.trim());
+      formData.append('message', details.join('\n'));
       formData.append('botcheck', botcheck ? 'true' : '');
 
       const response = await fetch(SITE_CONFIG.formEndpoint, {
@@ -117,13 +158,13 @@ export function ContactSection() {
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         setSubmitError(
-          'Sending timed out after 15 seconds (Error: Request timeout). Please try again or reach out on'
+          'Sending timed out after 15 seconds (Error: Request timeout). Please try again or email'
         );
       } else {
         const apiMessage =
           error instanceof Error && error.message ? error.message : 'Network error';
         setSubmitError(
-          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or reach out on`
+          `We couldn't send your message right now (Error: ${apiMessage}). Please try again or email`
         );
       }
     } finally {
@@ -134,20 +175,19 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
+      id={id}
       className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
     >
       <SectionBackdrop variant="on-white-right" />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Intro & Direct Details */}
-          <div className="lg:col-span-6">
-            <h2 className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.45rem]">
-              Tell us which step AI should remove first
+          <div className="lg:col-span-5">
+            <h2 className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.35rem]">
+              {heading}
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              One workflow, one honest conversation. Success is a real step gone from your week.
-              Failure is another subscription nobody uses. If AI is not the answer, we will say so.
+              {intro}
             </p>
 
             <dl className="space-y-4 border-t border-[#20A4E2] pt-8 text-base leading-[1.85]">
@@ -184,8 +224,8 @@ export function ContactSection() {
             </dl>
           </div>
 
-          {/* Right Column: Flat White Card with Thin Brand-Blue Outline & #EAF4FD Inputs */}
-          <div id="contact-form" className="scroll-mt-24 lg:col-span-6">
+          {/* Right Column: Qualification / Contact Form */}
+          <div id="contact-form" className="scroll-mt-24 lg:col-span-7">
             <div className="rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-6 sm:p-8">
               {submitted ? (
                 <div
@@ -199,28 +239,25 @@ export function ContactSection() {
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="mb-4 text-xl font-bold leading-[1.25] text-[#000000]">
-                        Message received — thank you
+                      <h3 className="mb-3 text-xl font-bold leading-[1.25] text-[#000000]">
+                        Qualification note received — thank you
                       </h3>
                       <p className="mb-5 text-base leading-[1.85] text-[#000000]">
-                        Thank you — your message has been sent. We will reply by email.
+                        Thank you — your details have been sent. We will review your firm&apos;s
+                        bid workflow and reply by email.
                       </p>
                       <button
                         type="button"
                         onClick={() => setSubmitted(false)}
                         className="mt-2 inline-flex min-h-[44px] items-center rounded-full bg-[#20A4E2] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
                       >
-                        Send another message
+                        Send another note
                       </button>
                     </div>
                   </div>
                 </div>
               ) : (
-                <form
-                  noValidate
-                  onSubmit={handleSubmit}
-                  className="space-y-5"
-                >
+                <form noValidate onSubmit={handleSubmit} className="space-y-5">
                   {/* Hidden Web3Forms botcheck honeypot field */}
                   <input
                     type="checkbox"
@@ -236,13 +273,13 @@ export function ContactSection() {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
-                        htmlFor="contact-name"
+                        htmlFor={nameId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
                         Name <span className="font-normal normal-case tracking-normal">(required)</span>
                       </label>
                       <input
-                        id="contact-name"
+                        id={nameId}
                         name="name"
                         type="text"
                         autoComplete="name"
@@ -253,13 +290,13 @@ export function ContactSection() {
                           if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                         }}
                         aria-invalid={Boolean(errors.name)}
-                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                        aria-describedby={errors.name ? nameErrorId : undefined}
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
                         placeholder="Your name"
                       />
                       {errors.name && (
                         <p
-                          id="contact-name-error"
+                          id={nameErrorId}
                           className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-[#000000]"
                         >
                           <AlertCircle className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -270,13 +307,13 @@ export function ContactSection() {
 
                     <div>
                       <label
-                        htmlFor="contact-email"
+                        htmlFor={emailId}
                         className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                       >
-                        Email <span className="font-normal normal-case tracking-normal">(required)</span>
+                        Work email <span className="font-normal normal-case tracking-normal">(required)</span>
                       </label>
                       <input
-                        id="contact-email"
+                        id={emailId}
                         name="email"
                         type="email"
                         autoComplete="email"
@@ -287,13 +324,13 @@ export function ContactSection() {
                           if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                         }}
                         aria-invalid={Boolean(errors.email)}
-                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                        aria-describedby={errors.email ? emailErrorId : undefined}
                         className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                        placeholder="you@example.com"
+                        placeholder="you@yourfirm.ca"
                       />
                       {errors.email && (
                         <p
-                          id="contact-email-error"
+                          id={emailErrorId}
                           className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-[#000000]"
                         >
                           <AlertCircle className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
@@ -303,59 +340,125 @@ export function ContactSection() {
                     </div>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-company"
-                      className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
-                    >
-                      Company or school <span className="font-normal normal-case tracking-normal">(optional)</span>
-                    </label>
-                    <input
-                      id="contact-company"
-                      name="company"
-                      type="text"
-                      autoComplete="organization"
-                      value={values.company}
-                      onChange={(e) =>
-                        setValues((prev) => ({ ...prev, company: e.target.value }))
-                      }
-                      className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                      placeholder="Organization name"
-                    />
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor={firmNameId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Firm name <span className="font-normal normal-case tracking-normal">(optional)</span>
+                      </label>
+                      <input
+                        id={firmNameId}
+                        name="company"
+                        type="text"
+                        autoComplete="organization"
+                        value={values.firmName}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, firmName: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+                        placeholder="Your firm"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor={firmTypeId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Firm type <span className="font-normal normal-case tracking-normal">(optional)</span>
+                      </label>
+                      <input
+                        id={firmTypeId}
+                        name="firm_type"
+                        type="text"
+                        value={values.firmType}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, firmType: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+                        placeholder="e.g., Consulting, IT, Engineering, Advisory"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor={rfpVolumeId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Government RFP volume{' '}
+                        <span className="font-normal normal-case tracking-normal">(optional)</span>
+                      </label>
+                      <input
+                        id={rfpVolumeId}
+                        name="rfp_volume"
+                        type="text"
+                        value={values.rfpVolume}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, rfpVolume: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+                        placeholder="e.g., 1–2 RFPs/month (federal, provincial, municipal)"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor={deadlineId}
+                        className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
+                      >
+                        Upcoming RFP deadline{' '}
+                        <span className="font-normal normal-case tracking-normal">(optional)</span>
+                      </label>
+                      <input
+                        id={deadlineId}
+                        name="upcoming_deadline"
+                        type="text"
+                        value={values.upcomingDeadline}
+                        onChange={(e) =>
+                          setValues((prev) => ({ ...prev, upcomingDeadline: e.target.value }))
+                        }
+                        className="mt-2 block min-h-[46px] w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-2.5 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
+                        placeholder="e.g., Next 30–60 days or ongoing"
+                      />
+                    </div>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="contact-workflow"
+                      htmlFor={processId}
                       className="block text-xs font-bold uppercase tracking-wider text-[#000000]"
                     >
-                      Which step in your week should AI remove first?{' '}
+                      Current proposal process &amp; where senior hours go{' '}
                       <span className="font-normal normal-case tracking-normal">(required)</span>
                     </label>
                     <textarea
-                      id="contact-workflow"
+                      id={processId}
                       name="message"
                       rows={4}
                       required
-                      value={values.workflowStep}
+                      value={values.currentProcess}
                       onChange={(e) => {
-                        setValues((prev) => ({ ...prev, workflowStep: e.target.value }));
-                        if (errors.workflowStep) {
-                          setErrors((prev) => ({ ...prev, workflowStep: undefined }));
+                        setValues((prev) => ({ ...prev, currentProcess: e.target.value }));
+                        if (errors.currentProcess) {
+                          setErrors((prev) => ({ ...prev, currentProcess: undefined }));
                         }
                       }}
-                      aria-invalid={Boolean(errors.workflowStep)}
-                      aria-describedby={errors.workflowStep ? 'contact-workflow-error' : undefined}
+                      aria-invalid={Boolean(errors.currentProcess)}
+                      aria-describedby={errors.currentProcess ? processErrorId : undefined}
                       className="mt-2 block w-full rounded-xl border border-transparent bg-[#EAF4FD] px-4 py-3 text-base text-[#000000] placeholder:text-[#000000]/50 transition-colors focus:border-[#20A4E2]"
-                      placeholder="Describe a recurring task, bottleneck, or question you are working through..."
+                      placeholder="Briefly describe how your team handles RFP intake, compliance matrices, past performance, and first drafts today..."
                     />
-                    {errors.workflowStep && (
+                    {errors.currentProcess && (
                       <p
-                        id="contact-workflow-error"
+                        id={processErrorId}
                         className="mt-1.5 flex items-center gap-1.5 text-sm font-bold text-[#000000]"
                       >
                         <AlertCircle className="h-4 w-4 shrink-0 text-[#20A4E2]" aria-hidden="true" />
-                        <span>{errors.workflowStep}</span>
+                        <span>{errors.currentProcess}</span>
                       </p>
                     )}
                   </div>
@@ -369,12 +472,10 @@ export function ContactSection() {
                       <span>
                         {submitError}{' '}
                         <a
-                          href={SITE_CONFIG.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={`mailto:${SITE_CONFIG.contactEmail}`}
                           className="underline decoration-[#000000] underline-offset-2 hover:text-[#20A4E2]"
                         >
-                          LinkedIn
+                          {SITE_CONFIG.contactEmail}
                         </a>
                         .
                       </span>
@@ -387,7 +488,7 @@ export function ContactSection() {
                       disabled={submitting}
                       className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#20A4E2] px-7 py-3 text-sm font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
-                      {submitting ? 'Sending...' : 'Start the conversation'}
+                      {submitting ? 'Sending...' : submitLabel}
                     </button>
                   </div>
                 </form>

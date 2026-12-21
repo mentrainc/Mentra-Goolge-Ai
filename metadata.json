@@ -1,6 +1,6 @@
 {
   "name": "Mentra Inc",
-  "description": "Practical AI, explained clearly — for business, students and professionals",
+  "description": "Private AI bid desks for Ottawa professional-services firms bidding on government RFPs",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

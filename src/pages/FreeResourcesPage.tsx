@@ -6,7 +6,6 @@ import {
   ClipboardCheck,
   Download,
   FileText,
-  GraduationCap,
   ShieldCheck,
 } from 'lucide-react';
 import { PAGE_BANNERS } from '../config/banners';
@@ -39,7 +38,6 @@ function ResourceIcon({ kind }: { kind: ResourceIconKey }) {
       {kind === 'checklist' && <ClipboardCheck className={iconClass} />}
       {kind === 'prompts' && <FileText className={iconClass} />}
       {kind === 'guardrails' && <ShieldCheck className={iconClass} />}
-      {kind === 'career' && <GraduationCap className={iconClass} />}
     </span>
   );
 }
@@ -208,10 +206,10 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
         ]}
         eyebrow="Practical checklists & guides"
         title="Free AI resources"
-        subtitle="Practical checklists and guides. Enter your email and download instantly."
+        subtitle="Practical checklists and guardrails for proposal leaders and professional-services teams. Enter your email to download."
       />
 
-      {/* 2. FOUR RESOURCE CARDS — Full-bleed Amber Yellow (#FFBF23) band, flat white cards */}
+      {/* 2. THREE RESOURCE CARDS — Full-bleed Amber Yellow (#FFBF23) band, flat white cards */}
       <section
         aria-labelledby="included-resources-heading"
         className="relative overflow-hidden bg-[#FFBF23] pt-12 pb-16 sm:pt-14 sm:pb-20"
@@ -226,11 +224,12 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
               What&apos;s included
             </h2>
             <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              Four concise PDFs you can use right away at work, in school, or with your team.
+              Three concise PDFs you can put to work with your proposal and delivery team right
+              away.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {FREE_RESOURCES.map((resource) =>
               unlocked ? (
                 <article
@@ -317,7 +316,7 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
                       Your downloads are ready
                     </h2>
                     <p className="mb-6 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                      Thank you — choose any of the four PDF guides below to download immediately.
+                      Thank you — choose any of the three PDF guides below to download immediately.
                     </p>
                   </div>
                 </div>
@@ -346,7 +345,7 @@ export function FreeResourcesPage({ onNavigateRoute }: FreeResourcesPageProps) {
                   id="download-gate-heading"
                   className="mb-2 text-2xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-3xl"
                 >
-                  Get instant access to all 4 PDFs
+                  Get instant access to all 3 PDFs
                 </h2>
                 <p className="mb-7 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
                   Enter your email below to unlock direct download links for every guide on this

@@ -18,7 +18,7 @@ export function InsightsPage({ onNavigateHome, onNavigatePrivacy }: InsightsPage
           { label: 'Insights' },
         ]}
         title="Insights"
-        subtitle="Follow Mentra Inc on LinkedIn for a short, usable AI post daily — a fix, a checklist, a business angle, a learning habit."
+        subtitle="Practical AI notes on workflow guardrails, review habits, and adoption for bid leaders and professional-services teams."
       />
 
       <InsightsSection standalone />

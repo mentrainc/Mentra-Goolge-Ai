@@ -32,23 +32,23 @@ export function AboutPage({ onNavigateHome, onNavigateRoute }: AboutPageProps) {
                 id="about-cta-heading"
                 className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-3xl"
               >
-                One workflow, one honest conversation
+                Built for firms that win on senior expertise — not RFP admin
               </h2>
               <p className="mb-7 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-                See how Mentra builds practical AI tools and agents with clear guardrails, or
-                reach out to tell us which step in your week you want to examine first.
+                Review our 4-week Private Bid Desk Pilot or tell us about your firm&apos;s
+                upcoming federal, provincial, or municipal RFP workload.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
-                  href={sitePath('/contact')}
+                  href={sitePath('/pilot')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateRoute('/contact');
+                    onNavigateRoute('/pilot');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
-                  <span>Book a conversation</span>
+                  <span>See if your firm qualifies</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
@@ -60,7 +60,7 @@ export function AboutPage({ onNavigateHome, onNavigateRoute }: AboutPageProps) {
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FFBF23] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF]"
                 >
-                  <span>Explore our services</span>
+                  <span>Explore bid desk services</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>

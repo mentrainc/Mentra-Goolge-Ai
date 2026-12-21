@@ -31,14 +31,29 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
               What information we collect
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
-              When you fill out the contact form on this site, we receive only the information you
-              choose to share: your name, your email address, your company or school (if provided),
-              and your message. When you sign up on the Free AI resources page, we receive your
-              email address, your name (if provided), and whether you opted in to practical AI tips.
-              Contact form and free-resource signup submissions are processed by Web3Forms solely
-              to deliver them to Mentra Inc. When you subscribe to our weekly newsletter (in the
-              footer, on the home page, or on the Free AI resources page), your email address and
-              optional first name are sent to Kit only with your consent.
+              When you fill out the contact or pilot qualification form on this site, we receive
+              only the information you choose to share: your name, your work email address, your
+              firm name and discipline (if provided), your RFP cadence or upcoming deadline (if
+              provided), and your message. When you sign up on the Free AI resources page, we
+              receive your email address, your name (if provided), and whether you opted in to
+              practical AI tips. Contact, qualification, and free-resource signup submissions are
+              processed by Web3Forms solely to deliver them to Mentra Inc. When you subscribe to
+              our weekly newsletter (in the footer, on the Insights page, or on the Free AI
+              resources page), your email address and optional first name are sent to Kit only with
+              your consent.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="mb-4 text-xl font-black leading-[1.25] text-[#20A4E2]">
+              Private Bid Desk Pilot materials
+            </h2>
+            <p className="mb-5 last:mb-0 leading-[1.85]">
+              For client Private Bid Desk Pilot engagements, firm proposals, CVs, project sheets,
+              and RFP documents are handled inside a private workspace dedicated to the client with
+              least-privilege access controls. Firm materials are never used to train public AI
+              models. Specific retention and deletion terms are agreed in writing before pilot work
+              begins, and a mutual NDA is available on request.
             </p>
           </div>
 
@@ -47,14 +62,14 @@ export function PrivacyPage({ onNavigateHome, onNavigateContact }: PrivacyPagePr
               How we use it
             </h2>
             <p className="mb-5 last:mb-0 leading-[1.85]">
-              We use contact form information solely to reply to your inquiry and follow up on the
-              conversation you started. Free-resource signup emails are used to send practical AI
-              tips only if you give consent by checking the opt-in box. For visitors who consent —
-              including weekly newsletter subscribers — Kit processes subscriber emails to send
-              those tips and the weekly newsletter, and every email includes an automated one-click
-              unsubscribe link so you can opt out at any time. We do not sell, rent, or trade your
-              personal information, and we do not add you to marketing mailing lists without your
-              clear permission.
+              We use contact and qualification form information solely to reply to your inquiry and
+              follow up on the conversation you started. Free-resource signup emails are used to
+              send practical AI tips only if you give consent by checking the opt-in box. For
+              visitors who consent — including weekly newsletter subscribers — Kit processes
+              subscriber emails to send those tips and the weekly newsletter, and every email
+              includes an automated one-click unsubscribe link so you can opt out at any time. We
+              do not sell, rent, or trade your personal information, and we do not add you to
+              marketing mailing lists without your clear permission.
             </p>
           </div>
 

@@ -233,16 +233,16 @@ export function Header({
         {/* Zone 3: Solid Brand Blue Pill CTA + Mobile Menu Button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={sitePath('/contact')}
+            href={sitePath('/pilot')}
             onClick={(e) => {
               e.preventDefault();
               setMobileMenuOpen(false);
               setOpenDesktopMenu(null);
-              onNavigateRoute('/contact');
+              onNavigateRoute('/pilot');
             }}
             className="hidden whitespace-nowrap shrink-0 rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] sm:inline-flex"
           >
-            Book a conversation
+            See if your firm qualifies
           </a>
 
           <button
@@ -365,15 +365,15 @@ export function Header({
             })}
 
             <a
-              href={sitePath('/contact')}
+              href={sitePath('/pilot')}
               onClick={(e) => {
                 e.preventDefault();
                 setMobileMenuOpen(false);
-                onNavigateRoute('/contact');
+                onNavigateRoute('/pilot');
               }}
               className="mt-3 flex min-h-[44px] items-center justify-center rounded-full bg-[#20A4E2] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
             >
-              Book a conversation
+              See if your firm qualifies
             </a>
           </nav>
         </div>

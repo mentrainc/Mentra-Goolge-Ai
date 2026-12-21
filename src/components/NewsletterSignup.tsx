@@ -123,9 +123,9 @@ export function NewsletterSignup({
             Practical AI, explained clearly
           </h2>
           <p className="text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-            One clear, usable AI idea each week — a workflow step you can remove, a prompt that
-            works, and a guardrail that keeps you in control. For business, students and
-            professionals. No hype, no spam.
+            One practical AI note each week — workflow guardrails, document-review prompts, and
+            human approval habits for bid leaders, partners, and professional-services teams. No
+            spam.
           </p>
         </div>
 

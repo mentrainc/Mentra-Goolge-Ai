@@ -1,9 +1,12 @@
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Lock, Minus, ShieldCheck } from 'lucide-react';
 import {
   DAILY_INSIGHT_POSTS,
+  PRIVACY_GUARDRAILS,
   PROCESS_STEPS,
+  QUALIFICATION_FIT,
   SERVICE_ITEMS,
   SITE_CONFIG,
+  sitePath,
 } from '../config/site';
 import { AboutIllustration } from './AboutIllustration';
 import { FaqAccordion } from './FaqAccordion';
@@ -17,7 +20,7 @@ interface StandaloneSectionProps {
 }
 
 /**
- * Shared Services cards section — reused on Home (/#services) and /services.
+ * Shared Services cards section — used on /services.
  */
 export function ServicesSection({ standalone = false }: StandaloneSectionProps) {
   return (
@@ -35,20 +38,13 @@ export function ServicesSection({ standalone = false }: StandaloneSectionProps) 
               id="services-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
             >
-              {standalone ? 'Four ways Mentra guides you' : 'Services'}
+              {standalone ? 'Four pillars of a private AI bid desk' : 'Services'}
             </h2>
-            {!standalone && (
-              <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                We understand the hype because we build through it. Four ways Mentra guides you:
-                build the tool, adopt it safely, keep it reliable, learn to use it.
-              </p>
-            )}
-            {standalone && (
-              <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                Build the tool, adopt it safely, keep it reliable, and learn to use it well at
-                work.
-              </p>
-            )}
+            <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
+              Built for consulting, IT, engineering, and advisory firms bidding on federal,
+              provincial, and municipal RFPs — keeping senior judgment, pricing, and final
+              approval firmly in human hands.
+            </p>
           </div>
         </Reveal>
 
@@ -73,7 +69,7 @@ export function ServicesSection({ standalone = false }: StandaloneSectionProps) 
 }
 
 /**
- * Shared How We Work section — reused on Home (/#how-we-work) and /services (#how-we-work).
+ * Shared How We Work section — used on /services (#how-we-work).
  */
 export function HowWeWorkSection() {
   return (
@@ -94,7 +90,7 @@ export function HowWeWorkSection() {
               How we work
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-              A simple plan, with people in control at every step.
+              A disciplined, private rollout with senior reviewers in control at every step.
             </p>
           </div>
         </Reveal>
@@ -149,7 +145,181 @@ export function HowWeWorkSection() {
 }
 
 /**
- * Shared Daily AI Insights section — reused on Home (/#insights) and /insights.
+ * Shared Privacy & Confidentiality section — used on Home and /pilot.
+ */
+interface PrivacyStripProps {
+  id?: string;
+  headingId?: string;
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+}
+
+export function PrivacyConfidentialitySection({
+  id = 'privacy-strip',
+  headingId = 'privacy-strip-heading',
+  eyebrow = 'Privacy & confidentiality',
+  heading = 'Built for confidential government bid work',
+  intro = 'Every pilot runs inside a private workspace with written data rules agreed before work starts. No public model training, no automatic submission, and a mutual NDA is available on request.',
+}: PrivacyStripProps) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="relative scroll-mt-24 overflow-hidden bg-[#0B1F3A] pt-12 pb-16 text-[#FFFFFF] sm:pt-14 sm:pb-20"
+    >
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-10 max-w-4xl">
+            <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#56C2F0]">
+              <Lock className="h-3.5 w-3.5 shrink-0 text-[#FFBF23]" aria-hidden="true" />
+              <span>{eyebrow}</span>
+            </p>
+            <h2
+              id={headingId}
+              className="mb-3 text-3xl font-black leading-[1.25] tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-[2.45rem]"
+            >
+              {heading}
+            </h2>
+            <p className="text-base leading-[1.8] text-[#EAF4FD] sm:text-[17px]">{intro}</p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {PRIVACY_GUARDRAILS.map((item, index) => (
+            <Reveal key={item.title} delayMs={index * 45}>
+              <div className="flex h-full flex-col rounded-2xl border border-[#20A4E2]/35 bg-[#122B4D] p-5">
+                <span
+                  className="mb-3 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFBF23]/15 text-[#FFBF23]"
+                  aria-hidden="true"
+                >
+                  <ShieldCheck className="h-5 w-5" />
+                </span>
+                <h3 className="mb-2 text-base font-bold leading-[1.3] text-[#FFFFFF]">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-[1.7] text-[#EAF4FD]/90">{item.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Shared Qualification (Good fit / Not a fit) section — used on Home and /pilot.
+ */
+interface QualificationFitSectionProps {
+  id?: string;
+  headingId?: string;
+  heading?: string;
+  intro?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  onCtaClick?: () => void;
+}
+
+export function QualificationFitSection({
+  id = 'qualification',
+  headingId = 'qualification-heading',
+  heading = 'Is the Private Bid Desk Pilot right for your firm?',
+  intro = 'We keep qualification straightforward. If our pilot is not a clear match for how your firm bids, we will say so plainly on our first call.',
+  ctaLabel,
+  ctaHref,
+  onCtaClick,
+}: QualificationFitSectionProps) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="relative scroll-mt-24 overflow-hidden bg-[#FFFFFF] pt-12 pb-16 sm:pt-14 sm:pb-20"
+    >
+      <SectionBackdrop variant="on-white-right" />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mb-8 max-w-4xl">
+            <h2
+              id={headingId}
+              className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-4xl lg:text-[2.5rem]"
+            >
+              {heading}
+            </h2>
+            <p className="text-base leading-[1.8] text-[#000000] sm:text-[17px]">{intro}</p>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <Reveal>
+            <div className="flex h-full flex-col rounded-[24px] border border-[#20A4E2] bg-[#FFFFFF] p-7 sm:p-8">
+              <h3 className="mb-5 text-xl font-bold leading-[1.25] tracking-tight text-[#20A4E2]">
+                Good fit
+              </h3>
+              <ul className="space-y-3.5 text-base font-normal leading-[1.8] text-[#000000] sm:text-[17px]">
+                {QUALIFICATION_FIT.goodFit.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#20A4E2] text-[#FFFFFF]"
+                      aria-hidden="true"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={60}>
+            <div className="flex h-full flex-col rounded-[24px] bg-[#EAF4FD] p-7 sm:p-8">
+              <h3 className="mb-5 text-xl font-bold leading-[1.25] tracking-tight text-[#000000]">
+                Not a fit
+              </h3>
+              <ul className="space-y-3.5 text-base font-normal leading-[1.8] text-[#000000] sm:text-[17px]">
+                {QUALIFICATION_FIT.notFit.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span
+                      className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#000000] text-[#FFFFFF]"
+                      aria-hidden="true"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+
+        {ctaLabel && ctaHref && (
+          <Reveal delayMs={100}>
+            <div className="mt-8">
+              <a
+                href={sitePath(ctaHref)}
+                onClick={(e) => {
+                  if (onCtaClick) {
+                    e.preventDefault();
+                    onCtaClick();
+                  }
+                }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Shared Insights section — used on /insights.
  */
 export function InsightsSection({ standalone = false }: StandaloneSectionProps) {
   return (
@@ -167,12 +337,12 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
               id="insights-heading"
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
             >
-              Not ready to talk? Start with one idea a day
+              Practical AI notes for bid and delivery leaders
             </h2>
             <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
               {standalone
-                ? 'Start with these three daily LinkedIn posts — each focused on a practical habit or business angle you can apply right away.'
-                : 'Follow Mentra Inc on LinkedIn for a short, usable AI post daily — a fix, a checklist, a business angle, a learning habit. Start with these three.'}
+                ? 'Short, practical notes from Mentra Inc on LinkedIn — covering human review habits, real adoption costs, and quality-checking AI drafts.'
+                : 'Follow Mentra Inc on LinkedIn for short, practical posts on workflow guardrails, review habits, and adoption for professional-services teams.'}
             </p>
           </div>
         </Reveal>
@@ -186,7 +356,6 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
                 rel="noopener noreferrer"
                 className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[#FFFFFF] text-left transition-transform duration-200 hover:-translate-y-0.5"
               >
-                {/* Full-bleed real LinkedIn post image */}
                 <div className="overflow-hidden bg-[#FFFFFF]">
                   <img
                     src={post.imageSrc}
@@ -199,7 +368,7 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
-                      Daily post{' '}
+                      LinkedIn post{' '}
                       <span aria-hidden="true" className="mx-1 text-[#000000]">
                         ·
                       </span>{' '}
@@ -246,7 +415,7 @@ interface NewsletterSectionProps {
 }
 
 /**
- * Shared Newsletter band — reused on Home (/#newsletter) and /insights (#newsletter).
+ * Shared Newsletter band — used on /insights (#newsletter).
  */
 export function NewsletterSection({ onNavigatePrivacy }: NewsletterSectionProps) {
   return (
@@ -264,7 +433,7 @@ export function NewsletterSection({ onNavigatePrivacy }: NewsletterSectionProps)
 }
 
 /**
- * Shared About section — reused on Home (/#about) and /about.
+ * Shared About section — used on /about.
  */
 export function AboutSection({ standalone = false }: StandaloneSectionProps) {
   return (
@@ -296,7 +465,7 @@ export function AboutSection({ standalone = false }: StandaloneSectionProps) {
                 {SITE_CONFIG.aboutCopy}
               </p>
 
-              {/* Specialties line (exact LinkedIn wording) */}
+              {/* Specialties line */}
               <div className="mt-7 border-t border-[#20A4E2] pt-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
                   Specialties
@@ -325,7 +494,7 @@ export function AboutSection({ standalone = false }: StandaloneSectionProps) {
                 <span aria-hidden="true" className="mx-2.5 text-[#20A4E2]">
                   ·
                 </span>
-                <span>AI tools, agents &amp; consulting</span>
+                <span>Private AI bid desks for government RFP teams</span>
               </div>
             </div>
           </Reveal>
@@ -340,13 +509,26 @@ export function AboutSection({ standalone = false }: StandaloneSectionProps) {
 }
 
 /**
- * Shared FAQ section — reused on Home (/#faq) and /faq.
+ * Shared FAQ section — reused on Home (/#faq), /pilot (#pilot-faq), and /faq.
  */
-export function FaqSection({ standalone = false }: StandaloneSectionProps) {
+interface FaqSectionProps extends StandaloneSectionProps {
+  id?: string;
+  headingId?: string;
+  heading?: string;
+  intro?: string;
+}
+
+export function FaqSection({
+  standalone = false,
+  id = 'faq',
+  headingId = 'faq-heading',
+  heading = 'Frequently asked questions',
+  intro = 'Answers about materials, confidential bid handling, human approval, bilingual RFPs, and what happens after the pilot.',
+}: FaqSectionProps) {
   return (
     <section
-      id="faq"
-      aria-labelledby="faq-heading"
+      id={id}
+      aria-labelledby={headingId}
       className="relative scroll-mt-24 overflow-hidden bg-[#FFBF23] pt-12 pb-16 sm:pt-14 sm:pb-20"
     >
       <SectionBackdrop variant="on-yellow" />
@@ -355,15 +537,13 @@ export function FaqSection({ standalone = false }: StandaloneSectionProps) {
         <Reveal>
           <div className="max-w-4xl">
             <h2
-              id="faq-heading"
+              id={headingId}
               className="mb-2 text-3xl font-black leading-[1.25] tracking-tight text-[#000000] sm:text-4xl lg:text-[2.6rem]"
             >
-              Frequently asked questions
+              {heading}
             </h2>
             {!standalone && (
-              <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">
-                Answers about the plan, the guardrails, and what happens if AI is not the answer.
-              </p>
+              <p className="mb-8 text-base leading-[1.8] text-[#000000] sm:text-[17px]">{intro}</p>
             )}
             {standalone && <div className="mb-6" aria-hidden="true" />}
           </div>

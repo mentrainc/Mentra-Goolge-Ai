@@ -19,14 +19,14 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
           { label: 'Services' },
         ]}
         title="Services"
-        subtitle="We understand the hype because we build through it. Four ways Mentra guides you: build the tool, adopt it safely, keep it reliable, learn to use it."
+        subtitle="A private AI bid desk for Ottawa professional-services firms bidding on federal, provincial, and municipal RFPs."
       />
 
       <ServicesSection standalone />
 
       <HowWeWorkSection />
 
-      {/* Next-step Pilot & Demos CTAs */}
+      {/* Next-step Pilot & Qualification CTAs */}
       <section
         aria-labelledby="services-next-steps-heading"
         className="bg-[#EAF4FD] py-14 sm:py-16"
@@ -38,12 +38,12 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
                 id="services-next-steps-heading"
                 className="mb-3 text-2xl font-black leading-[1.25] tracking-tight text-[#20A4E2] sm:text-3xl"
               >
-                Start with one workflow — or see how it looks first
+                Start with the Private Bid Desk Pilot
               </h2>
               <p className="mb-7 text-base font-normal leading-[1.85] text-[#000000] sm:text-[17px]">
-                Explore our 4-week, fixed-price One-Workflow AI Pilot, inspect four industry
-                workflow demos with human review built in, or tell us which step in your week
-                should disappear first.
+                Review what our 4-week, fixed-price Private Bid Desk Pilot includes, explore how
+                human-approved workflow demos operate, or request a brief qualification call for
+                your firm&apos;s upcoming government RFPs.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -55,7 +55,7 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
-                  <span>Explore the 4-week pilot</span>
+                  <span>See if your firm qualifies</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
@@ -79,7 +79,7 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#20A4E2] bg-[#FFFFFF] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors duration-150 hover:bg-[#000000] hover:text-[#FFFFFF] hover:border-[#000000]"
                 >
-                  <span>Book a conversation</span>
+                  <span>Contact our Ottawa team</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>

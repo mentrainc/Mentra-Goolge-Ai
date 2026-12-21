@@ -28,45 +28,45 @@ import { ServicesPage } from './pages/ServicesPage';
 
 const ROUTE_SEO = {
   home: {
-    title: 'Mentra Inc — Practical AI, Explained Clearly',
+    title: 'Mentra Inc — Private AI Bid Desk for Ottawa Government RFP Teams',
     description:
-      'Mentra Inc in Ottawa builds practical AI tools and agents, helps businesses adopt AI with clear guardrails, and mentors students and professionals.',
+      'Mentra Inc builds private AI bid desks for Ottawa professional-services firms bidding on federal, provincial, and municipal RFPs — handling compliance matrices, amendments, past performance, and grounded first drafts with senior approval.',
     canonical: 'https://www.mentrainc.ca/',
   },
   services: {
-    title: 'Services | Mentra Inc',
+    title: 'Private AI Bid Desk Services | Mentra Inc',
     description:
-      'Custom AI tools and agents, AI adoption and consulting, reliability and security guardrails, and practical mentoring and training — built around one real workflow at a time.',
+      'RFP qualification and compliance matrices, past-performance evidence libraries, grounded proposal drafting support, and private bid-process guardrails for Ottawa professional-services firms.',
     canonical: 'https://www.mentrainc.ca/services',
   },
   insights: {
     title: 'Insights | Mentra Inc',
     description:
-      'One practical AI idea each day on LinkedIn and a weekly newsletter from Mentra Inc — fixes, checklists, business angles, and learning habits.',
+      'Practical AI notes on workflow guardrails, document-review prompts, and adoption for bid leaders, partners, and professional-services teams from Mentra Inc in Ottawa.',
     canonical: 'https://www.mentrainc.ca/insights',
   },
   about: {
     title: 'About | Mentra Inc',
     description:
-      'About Mentra Inc in Ottawa, Canada — founded in 2023 to build practical AI tools and agents, guide safe AI adoption, and mentor students and professionals.',
+      'About Mentra Inc in Ottawa, Canada — founded in 2023 to help professional-services firms win back senior hours on government RFP responses with private AI bid desks.',
     canonical: 'https://www.mentrainc.ca/about',
   },
   faq: {
     title: 'FAQ | Mentra Inc',
     description:
-      'Frequently asked questions about working with Mentra Inc — where to start, company sizes, data privacy and guardrails, student mentoring, and pricing.',
+      'Frequently asked questions about Mentra Inc’s Private Bid Desk Pilot — required firm materials, confidential bid handling, human approval, win guarantees, bilingual EN/FR RFPs, and post-pilot options.',
     canonical: 'https://www.mentrainc.ca/faq',
   },
   contact: {
     title: 'Contact | Mentra Inc',
     description:
-      'Tell Mentra Inc in Ottawa which step in your week AI should remove first. One workflow, one honest conversation — reach us via our contact form or hello@mentrainc.ca.',
+      'Request a qualification call with Mentra Inc in Ottawa for your firm’s government RFP workflow — reach us via our qualification form or hello@mentrainc.ca.',
     canonical: 'https://www.mentrainc.ca/contact',
   },
   pilot: {
-    title: 'One-Workflow AI Pilot | Mentra Inc',
+    title: 'Private Bid Desk Pilot | Mentra Inc',
     description:
-      'A 4-week, fixed-price AI pilot focused on one real workflow — mapping, building with human approval points, testing, handover, and measuring the step removed.',
+      'A 4-week, fixed-price Private Bid Desk Pilot for Ottawa professional-services firms bidding on government RFPs — compliance matrix, amendment tracking, past-performance library, grounded first drafts, and senior approval.',
     canonical: 'https://www.mentrainc.ca/pilot',
   },
   demos: {
@@ -78,13 +78,13 @@ const ROUTE_SEO = {
   freeResources: {
     title: 'Free AI Resources | Mentra Inc',
     description:
-      'Download free practical AI checklists and guides from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, AI Guardrails One-Pager, and AI Study & Career Guide.',
+      'Download free practical AI checklists and guides from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, and AI Guardrails One-Pager.',
     canonical: 'https://www.mentrainc.ca/free-resources',
   },
   privacy: {
     title: 'Privacy — Mentra Inc',
     description:
-      'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle contact form messages, email inquiries, and external links.',
+      'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle qualification inquiries, private bid desk engagement materials, and external links.',
     canonical: 'https://www.mentrainc.ca/privacy',
   },
   notFound: {
