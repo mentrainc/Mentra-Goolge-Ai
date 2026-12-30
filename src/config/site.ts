@@ -479,9 +479,24 @@ export interface InsightPost {
   imageSrc: string;
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
+  imageBg?: 'white' | 'tint' | 'cream';
 }
 
 export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
+  {
+    title: 'The agent kept asking. The server slowed it down.',
+    category: 'Rate limits',
+    date: '2026-12-30',
+    displayDate: 'Dec 30, 2026',
+    excerpt:
+      'An AI agent in a retry loop can send rapid bursts of tool calls against your SaaS API. Enforcing per-tenant rate limits and returning clear retry guidance keeps both your backend and the agent steady.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7544069862503981056?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-30-rate-limit.jpg'),
+    imageAlt:
+      'Editorial illustration of a long queue of blue search request cards approaching an amber turnstile under a raised stop-hand sign, letting one card pass at a time',
+    imageFit: 'contain',
+    imageBg: 'cream',
+  },
   {
     title: 'Five checks before an agent uses your API',
     category: 'Tool design',
@@ -494,6 +509,7 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageAlt:
       'Tuesday Checklist cover titled "Five checks before an agent uses your API" with Mentra Inc blue and amber geometric header and five checkmark icons',
     imageFit: 'contain',
+    imageBg: 'tint',
   },
   {
     title: "The wrong customer's record should not exist.",
@@ -506,7 +522,8 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageSrc: sitePath('/assets/post-2026-12-28-tenant-isolation.jpg'),
     imageAlt:
       'Illustration of a blue filing cabinet holding amber customer folders beside an empty dashed outline cabinet, representing strict tenant isolation',
-    imageFit: 'cover',
+    imageFit: 'contain',
+    imageBg: 'white',
   },
   {
     title: 'This week in one line: agents should ask first.',
@@ -519,7 +536,8 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageSrc: sitePath('/assets/post-2026-12-27-agents-ask-first.jpg'),
     imageAlt:
       'Illustration of a path through three blue and amber security arches — a verified shield gate, a padlocked gate with a key, and an arch holding a sealed scroll',
-    imageFit: 'cover',
+    imageFit: 'contain',
+    imageBg: 'white',
   },
   {
     title: 'The same write arrived twice. It applied once.',
@@ -532,7 +550,8 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageSrc: sitePath('/assets/post-2026-12-24-duplicate-write.jpg'),
     imageAlt:
       'Faceted editorial illustration of an amber receipt entering a blue vault guarded by a checkmark shield while a duplicate receipt is blocked by a striped barrier gate',
-    imageFit: 'cover',
+    imageFit: 'contain',
+    imageBg: 'white',
   },
   {
     title: 'The agent tried to write. The server said no.',
@@ -545,20 +564,8 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageSrc: sitePath('/assets/post-2026-12-23-confirmation-gate.jpg'),
     imageAlt:
       'Illustration of a raised hand halting an amber cursor before it reaches a blue customer profile card, accompanied by a gold checkmark shield',
-    imageFit: 'cover',
-  },
-  {
-    title: 'Is your SaaS ready for agents?',
-    category: 'Agent readiness',
-    date: '2026-12-22',
-    displayDate: 'Dec 22, 2026',
-    excerpt:
-      'Five practical checks to run before letting Claude, ChatGPT, or Cursor act inside your product — covering clean API docs, sandbox data, scoped auth, and safe write boundaries.',
-    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7541170218950230017/?actorCompanyId=101736854',
-    imageSrc: sitePath('/assets/post-2026-12-22-agent-ready.png'),
-    imageAlt:
-      'Tuesday Checklist cover titled "Is your SaaS ready for agents?" with subtitle "5 checks before Claude, ChatGPT or Cursor acts inside your product" and a five-item checklist graphic',
     imageFit: 'contain',
+    imageBg: 'white',
   },
 ];
 

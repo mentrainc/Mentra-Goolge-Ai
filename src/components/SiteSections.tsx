@@ -651,7 +651,13 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {DAILY_INSIGHT_POSTS.map((post, index) => {
-            const isContain = post.imageFit === 'contain';
+            const isContain = post.imageFit !== 'cover';
+            const mediaBgClass =
+              post.imageBg === 'tint'
+                ? 'bg-[#EAF4FD] p-2'
+                : post.imageBg === 'cream'
+                  ? 'bg-[#FAF3E3] px-1'
+                  : 'bg-[#FFFFFF]';
             return (
               <Reveal key={post.url} delayMs={(index % 3) * 60}>
                 <a
@@ -660,11 +666,7 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
                   rel="noopener noreferrer"
                   className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[#FFFFFF] text-left transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <div
-                    className={`overflow-hidden ${
-                      isContain ? 'bg-[#EAF4FD] p-2' : 'bg-[#FFFFFF]'
-                    }`}
-                  >
+                  <div className={`overflow-hidden ${mediaBgClass}`}>
                     <img
                       src={post.imageSrc}
                       alt={post.imageAlt}
