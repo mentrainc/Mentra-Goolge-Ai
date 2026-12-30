@@ -33,8 +33,8 @@ export function PageBanner({
       {/* Full-bleed decorative editorial banner image (alt="" + aria-hidden) */}
       <img
         src={banner.src}
-        alt=""
-        aria-hidden="true"
+        alt={banner.alt ?? ''}
+        aria-hidden={banner.alt ? undefined : true}
         width={banner.width}
         height={banner.height}
         loading="eager"

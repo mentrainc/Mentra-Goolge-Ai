@@ -4,6 +4,7 @@ export interface BannerAsset {
   readonly src: string;
   readonly width: 1600;
   readonly height: 686;
+  readonly alt?: string;
   readonly objectPosition?: string;
 }
 
@@ -17,6 +18,13 @@ export const PAGE_BANNERS = {
     width: 1600,
     height: 686,
     objectPosition: 'object-[78%_25%] sm:object-center',
+  },
+  mcpDevelopment: {
+    src: sitePath('/assets/banners/banner-mcp-development.svg'),
+    width: 1600,
+    height: 686,
+    alt: 'Illustration of a SaaS API connected to a permission-aware MCP server and AI assistant',
+    objectPosition: 'object-center',
   },
   pilot: {
     src: sitePath('/assets/banners/banner-pilot.webp'),

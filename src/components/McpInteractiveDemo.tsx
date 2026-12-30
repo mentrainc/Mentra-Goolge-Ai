@@ -18,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { trackEvent } from '../lib/analytics';
 
 type ClientId = 'claude' | 'chatgpt' | 'cursor';
 type WriteDecision = 'pending' | 'approved' | 'declined';
@@ -240,36 +241,59 @@ export function McpInteractiveDemo() {
   const effectiveDecision: 'approved' | 'declined' =
     writeDecision === 'declined' ? 'declined' : 'approved';
 
+  const recordDemoRun = (action: string, step = stepIndex) => {
+    trackEvent('demo_tool_run', {
+      source: 'mcp_interactive_demo',
+      action,
+      step: step + 1,
+      page: window.location.pathname,
+      page_path: window.location.pathname,
+    });
+  };
+
+  const selectStep = (step: number, action = 'step_select') => {
+    if (step !== stepIndex) recordDemoRun(action, step);
+    setStepIndex(step);
+  };
+
+  const selectClient = (clientId: ClientId) => {
+    if (clientId !== selectedClient) recordDemoRun('client_select');
+    setSelectedClient(clientId);
+  };
+
   const handleClientTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const currentIndex = CLIENTS.findIndex((c) => c.id === selectedClient);
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setSelectedClient(CLIENTS[(currentIndex + 1) % CLIENTS.length].id);
+      selectClient(CLIENTS[(currentIndex + 1) % CLIENTS.length].id);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setSelectedClient(CLIENTS[(currentIndex - 1 + CLIENTS.length) % CLIENTS.length].id);
+      selectClient(CLIENTS[(currentIndex - 1 + CLIENTS.length) % CLIENTS.length].id);
     }
   };
 
   const handleStepKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setStepIndex((prev) => Math.min(STEPS.length - 1, prev + 1));
+      selectStep(Math.min(STEPS.length - 1, stepIndex + 1), 'step_keyboard');
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setStepIndex((prev) => Math.max(0, prev - 1));
+      selectStep(Math.max(0, stepIndex - 1), 'step_keyboard');
     }
   };
 
   const handleApprove = () => {
+    recordDemoRun('write_approved', 3);
     setWriteDecision('approved');
   };
 
   const handleDecline = () => {
+    recordDemoRun('write_declined', 3);
     setWriteDecision('declined');
   };
 
   const handleReset = () => {
+    recordDemoRun('replay', 0);
     setStepIndex(0);
     setWriteDecision('pending');
   };
@@ -377,7 +401,7 @@ export function McpInteractiveDemo() {
                       role="tab"
                       aria-selected={active}
                       aria-controls="mcp-demo-panel"
-                      onClick={() => setSelectedClient(client.id)}
+                      onClick={() => selectClient(client.id)}
                       className={`min-h-[40px] cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBF23] ${
                         active
                           ? 'bg-[#FFBF23] text-[#000000]'
@@ -417,7 +441,7 @@ export function McpInteractiveDemo() {
                 <li key={step.shortLabel}>
                   <button
                     type="button"
-                    onClick={() => setStepIndex(step.index)}
+                    onClick={() => selectStep(step.index)}
                     aria-current={isCurrent ? 'step' : undefined}
                     className={`flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-center text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3A] ${
                       isCurrent
@@ -780,7 +804,7 @@ export function McpInteractiveDemo() {
                     <div className="mt-5">
                       <button
                         type="button"
-                        onClick={() => setStepIndex(4)}
+                        onClick={() => selectStep(4, 'view_audit_log')}
                         className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#20A4E2] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
                       >
                         <span>View final answer &amp; audit log</span>
@@ -891,7 +915,7 @@ export function McpInteractiveDemo() {
           <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#EAF4FD] pt-5">
             <button
               type="button"
-              onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+              onClick={() => selectStep(Math.max(0, stepIndex - 1), 'step_previous')}
               disabled={stepIndex === 0}
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#20A4E2] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] transition-colors hover:bg-[#EAF4FD] disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -906,7 +930,7 @@ export function McpInteractiveDemo() {
             {stepIndex < STEPS.length - 1 ? (
               <button
                 type="button"
-                onClick={() => setStepIndex((prev) => Math.min(STEPS.length - 1, prev + 1))}
+                onClick={() => selectStep(Math.min(STEPS.length - 1, stepIndex + 1), 'step_next')}
                 className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-[#20A4E2] px-6 py-2 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#000000]"
               >
                 <span>Next: {STEPS[stepIndex + 1].shortLabel}</span>

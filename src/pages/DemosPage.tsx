@@ -4,6 +4,7 @@ import { MCP_PACKAGES, SITE_CONFIG, sitePath } from '../config/site';
 import { McpInteractiveDemo } from '../components/McpInteractiveDemo';
 import { PageBanner } from '../components/PageBanner';
 import { SectionBackdrop } from '../components/SectionBackdrop';
+import { trackDemoClick } from '../lib/analytics';
 
 interface DemosPageProps {
   onNavigateHome: () => void;
@@ -16,29 +17,29 @@ const PACKAGE_DEMO_MAP: Record<
 > = {
   starter: {
     demoMapping:
-      'Ships this exact core loop — focused read tools plus safe, confirmation-gated writes wired to your existing auth and tested in Claude, ChatGPT, and Cursor in 7 days.',
+      'A focused 7-day build with up to 8 read-only tools, API-key authentication, tests, and install guidance.',
     highlights: [
-      'Core read + safe write tools on one API surface',
-      'OAuth or API-key permission reuse + confirmation gate',
-      'Client testing, deployment, README & async handover',
+      'Up to 8 read-only tools',
+      'API-key authentication',
+      'Sandbox tests and install guidance',
     ],
   },
   standard: {
     demoMapping:
-      'Expands this pattern across multiple product workflows, MCP resources and prompts, finer tenant scopes, staging + production setups, and team enablement docs.',
+      'Up to 12 tools with OAuth 2.1, human confirmation for writes, audit logging, rate-limit handling, and a marketplace/listing kit.',
     highlights: [
-      'Multi-workflow tools, resources & prompt templates',
-      'Granular permission tiers & rich audit observability',
-      'Staging + production setup on a fixed written timeline',
+      'Human confirmation for write actions',
+      'Audit logging and rate-limit handling',
+      'Marketplace/listing kit; approval not guaranteed',
     ],
   },
   care: {
     demoMapping:
-      'Keeps your production MCP server working smoothly after launch as Claude, ChatGPT, Cursor, the MCP specification, and your SaaS API evolve.',
+      'Maintenance and compatibility updates for your MCP server, month-to-month. Cancel anytime, with no lock-in.',
     highlights: [
-      'Client-compatibility & MCP spec updates',
-      'New tools as your product API expands',
-      'Log review, priority async support & monthly report',
+      'MCP and AI-client compatibility maintenance',
+      'Month-to-month; cancel anytime',
+      'No lock-in',
     ],
   },
 };
@@ -90,6 +91,7 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open full interactive demo (opens in a new tab)"
+                onClick={() => trackDemoClick('demos_full_interactive_demo')}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1F3A] sm:w-auto"
               >
                 <span>Open full interactive demo</span>
@@ -129,7 +131,7 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {MCP_PACKAGES.map((pkg) => {
               const mapped = PACKAGE_DEMO_MAP[pkg.id];
-              const targetHref = `/pilot?package=${pkg.id}#intake-form`;
+              const targetHref = `/pilot/?package=${pkg.id}&utm_source=demo&utm_medium=cta&utm_campaign=mcp_demo#intake-form`;
               return (
                 <article
                   key={pkg.id}
@@ -148,6 +150,13 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
                     <h3 className="mb-2 text-2xl font-black leading-[1.2] text-[#000000]">
                       {pkg.name}
                     </h3>
+                    <p className="mb-4 text-2xl font-black text-[#20A4E2]">
+                      ${pkg.price.toLocaleString('en-CA')}
+                      <span className="ml-1 text-sm font-bold text-[#000000]">
+                        {' '}
+                        CAD {pkg.priceUnit === 'monthly' ? 'per month' : 'one-time'}
+                      </span>
+                    </p>
                     <p className="mb-5 text-sm leading-[1.75] text-[#000000] sm:text-[15px]">
                       {mapped.demoMapping}
                     </p>
@@ -214,10 +223,10 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
-                  href={sitePath('/pilot#intake-form')}
+                  href={sitePath('/pilot/?utm_source=demo&utm_medium=cta&utm_campaign=mcp_demo#intake-form')}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateRoute('/pilot#intake-form');
+                    onNavigateRoute('/pilot/?utm_source=demo&utm_medium=cta&utm_campaign=mcp_demo#intake-form');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#20A4E2] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors duration-150 hover:bg-[#000000]"
                 >
