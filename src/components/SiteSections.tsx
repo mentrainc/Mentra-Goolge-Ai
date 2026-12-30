@@ -129,6 +129,14 @@ export function McpPackagesSection({
                       {pkg.name}
                     </h3>
 
+                    <p className="mb-3 text-2xl font-black leading-tight text-[#20A4E2]">
+                      ${pkg.price.toLocaleString('en-CA')}
+                      <span className="ml-1 text-sm font-bold text-[#000000]">
+                        {' '}
+                        CAD {pkg.priceUnit === 'monthly' ? 'per month' : 'one-time'}
+                      </span>
+                    </p>
+
                     <p className="mb-4 flex items-start gap-2 text-xs font-bold leading-[1.5] text-[#20A4E2]">
                       <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{pkg.timeline}</span>

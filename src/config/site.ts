@@ -261,6 +261,8 @@ export const TIMELINE_CLOCK_NOTE =
 export interface McpPackage {
   id: McpPackageId;
   name: string;
+  price: number;
+  priceUnit: 'one-time' | 'monthly';
   badge: string;
   timeline: string;
   summary: string;
@@ -276,61 +278,65 @@ export const MCP_PACKAGES: readonly McpPackage[] = [
   {
     id: 'starter',
     name: 'Starter',
+    price: 1500,
+    priceUnit: 'one-time',
     badge: '7-day MCP sprint',
     timeline: '7 days (starts once intake, sandbox access & scope are agreed)',
     summary:
-      'Get your product working inside Claude, ChatGPT, and Cursor quickly with a clean, production-ready MCP server covering your highest-value customer actions.',
+      'A 7-day MCP server build with up to 8 read-only tools, API-key authentication, tests, and install guidance. Delivery starts once intake, sandbox, and written scope are agreed.',
     whoItsFor:
       'B2B SaaS teams with a documented REST or GraphQL API and sandbox account who want a focused, production MCP server shipped fast.',
     included: [
-      'One product / API surface with a focused set of core tools (read + safe write actions)',
-      'Your existing OAuth or API-key auth and permission scopes wired in',
-      'Human confirmation guardrails on state-changing or destructive actions',
-      'Structured errors, input validation, and call logging',
-      'End-to-end testing in Claude, ChatGPT, and Cursor against your sandbox',
-      'Deployed to your environment or a hosted endpoint you own, with README, setup docs, and async handover',
+      'Up to 8 read-only tools for one product / API surface',
+      'API-key authentication using your existing permissions',
+      'Automated tests against your sandbox',
+      'Install guidance, README, and async handover in your repo',
+      '7-day delivery once intake, sandbox, and written scope are agreed',
     ],
     notIncluded: [
       'Rebuilding or redesigning your underlying SaaS product or core API',
       'Unconfirmed destructive actions without explicit human review',
       'Standing meetings — delivered async with crisp written updates',
     ],
-    pricingNote: 'Fixed price confirmed in writing after intake, before work starts.',
+    pricingNote: 'Fixed price agreed in writing before work starts. HST not included.',
     ctaLabel: 'Start Starter intake',
     featured: true,
   },
   {
     id: 'standard',
     name: 'Standard',
+    price: 2900,
+    priceUnit: 'one-time',
     badge: 'Broader MCP build',
     timeline: 'Fixed timeline agreed in writing at intake',
     summary:
-      'A multi-workflow MCP server for products with richer domain models, granular permission tiers, staging and production environments, and team enablement.',
+      'A broader MCP server build with up to 12 tools, OAuth 2.1, human confirmation for writes, audit logging, rate-limit handling, and a marketplace/listing kit. Marketplace approval is not guaranteed.',
     whoItsFor:
       'B2B SaaS teams exposing multiple product workflows, resources, and prompt templates with tighter governance and multi-environment deployment.',
     included: [
-      'Broader set of MCP tools, resources, and prompts across multiple workflows',
-      'Finer permission scopes, tenant isolation checks, and confirmation flows',
-      'Richer error recovery, structured audit logging, and observability hooks',
-      'Staging and production deployment setup in your cloud or client-owned endpoint',
-      'Tested across Claude, ChatGPT, and Cursor with scenario test checklists',
-      'Async team enablement docs, architecture notes, and customer onboarding guide',
+      'Up to 12 MCP tools across your product workflows',
+      'OAuth 2.1 authentication with your existing permissions',
+      'Human confirmation before write actions execute',
+      'Audit logging and rate-limit handling',
+      'Marketplace/listing kit; listing approval is not guaranteed',
     ],
     notIncluded: [
       'Building a net-new backend API from scratch where no API exists yet',
       'Ongoing post-launch maintenance (covered under the Care plan)',
       'Standing status calls — all progress tracked in written async updates',
     ],
-    pricingNote: 'Fixed price confirmed in writing after intake, before work starts.',
+    pricingNote: 'Fixed price agreed in writing before work starts. HST not included.',
     ctaLabel: 'Scope a Standard build',
   },
   {
     id: 'care',
     name: 'Care',
+    price: 249,
+    priceUnit: 'monthly',
     badge: 'Ongoing MCP care plan',
     timeline: 'Monthly ongoing support after launch (terms agreed in writing)',
     summary:
-      'Keep your MCP server reliable after launch as Claude, ChatGPT, Cursor, the MCP specification, and your own SaaS API evolve.',
+      'Maintenance and compatibility updates for your MCP server, month-to-month. Cancel anytime, with no lock-in.',
     whoItsFor:
       'B2B SaaS teams running an MCP server in production who want dependable async maintenance without pulling core product engineers off roadmap work.',
     included: [
@@ -345,7 +351,7 @@ export const MCP_PACKAGES: readonly McpPackage[] = [
       '24/7 pager / on-call SRE coverage unless separately agreed in writing',
       'Mandatory recurring calls — handled asynchronously with written reports',
     ],
-    pricingNote: 'Fixed monthly price confirmed in writing before work starts.',
+    pricingNote: 'Month-to-month, cancel anytime, no lock-in. HST not included.',
     ctaLabel: 'Request Care plan',
   },
 ];

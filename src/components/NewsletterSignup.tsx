@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG, sitePath } from '../config/site';
+import { trackEvent } from '../lib/analytics';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const KIT_SUBSCRIPTION_ENDPOINT = 'https://app.kit.com/forms/10353023/subscriptions';
@@ -85,6 +86,11 @@ export function NewsletterSignup({
       });
 
       setSubscribed(true);
+      trackEvent('newsletter_signup', {
+        source: variant === 'footer' ? 'footer_newsletter' : 'section_newsletter',
+        page: window.location.pathname,
+        page_path: window.location.pathname,
+      });
       setFirstName('');
       setEmail('');
       setConsent(false);

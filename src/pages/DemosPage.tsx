@@ -44,8 +44,6 @@ const PACKAGE_DEMO_MAP: Record<
   },
 };
 
-const PACKAGE_PRICES = { starter: '$1,500', standard: '$2,900', care: '$249/mo' } as const;
-
 export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
   return (
     <>
@@ -153,13 +151,11 @@ export function DemosPage({ onNavigateHome, onNavigateRoute }: DemosPageProps) {
                       {pkg.name}
                     </h3>
                     <p className="mb-4 text-2xl font-black text-[#20A4E2]">
-                      {PACKAGE_PRICES[pkg.id]}
-                      {pkg.id === 'care' && (
-                        <span className="text-sm font-bold text-[#000000]"> CAD per month</span>
-                      )}
-                      {pkg.id !== 'care' && (
-                        <span className="text-sm font-bold text-[#000000]"> CAD</span>
-                      )}
+                      ${pkg.price.toLocaleString('en-CA')}
+                      <span className="ml-1 text-sm font-bold text-[#000000]">
+                        {' '}
+                        CAD {pkg.priceUnit === 'monthly' ? 'per month' : 'one-time'}
+                      </span>
                     </p>
                     <p className="mb-5 text-sm leading-[1.75] text-[#000000] sm:text-[15px]">
                       {mapped.demoMapping}
