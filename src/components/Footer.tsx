@@ -82,6 +82,21 @@ export function Footer({ currentPath, onNavigateSection, onNavigateRoute }: Foot
                   </a>
                 );
               })}
+              <a
+                href={sitePath('/mcp-server-development/')}
+                aria-current={currentPath === '/mcp-server-development' ? 'page' : undefined}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigateRoute('/mcp-server-development/');
+                }}
+                className={`text-sm underline-offset-4 transition-colors hover:text-[#20A4E2] hover:underline decoration-[#20A4E2] ${
+                  currentPath === '/mcp-server-development'
+                    ? 'font-bold text-[#20A4E2]'
+                    : 'font-normal text-[#000000]'
+                }`}
+              >
+                MCP pricing
+              </a>
             </nav>
           </div>
 

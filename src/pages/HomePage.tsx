@@ -6,6 +6,7 @@ import {
 } from '../config/site';
 import { ContactSection } from '../components/ContactSection';
 import { ProblemFacetMotif } from '../components/GraphicIcons';
+import { trackDemoClick } from '../lib/analytics';
 import { Reveal } from '../components/Reveal';
 import { SectionBackdrop } from '../components/SectionBackdrop';
 import {
@@ -82,6 +83,7 @@ export function HomePage({ onNavigateRoute }: HomePageProps) {
                   href={sitePath('/demos')}
                   onClick={(e) => {
                     e.preventDefault();
+                    trackDemoClick('home_hero_demo');
                     goTo('/demos');
                   }}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#20A4E2] bg-[#FFFFFF] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] transition-colors duration-150 hover:border-[#000000] hover:bg-[#000000] hover:text-[#FFFFFF]"

@@ -38,6 +38,22 @@ export function ServicesPage({ onNavigateHome, onNavigateRoute }: ServicesPagePr
         onNavigateRoute={onNavigateRoute}
       />
 
+      <section className="bg-[#EAF4FD] py-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <a
+            href={sitePath('/mcp-server-development/')}
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateRoute('/mcp-server-development/');
+            }}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FFBF23] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#000000] transition-colors hover:bg-[#000000] hover:text-[#FFFFFF]"
+          >
+            View MCP pricing
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       <HowWeWorkSection />
 
       <SecurityPrivacySection

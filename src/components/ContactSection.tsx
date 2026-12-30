@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import {
   type PackageOptionValue,
 } from '../config/site';
 import { SectionBackdrop } from './SectionBackdrop';
+import { trackEvent } from '../lib/analytics';
 
 const TARGET_CLIENTS = ['Claude', 'ChatGPT', 'Cursor'] as const;
 type TargetClient = (typeof TARGET_CLIENTS)[number];
@@ -96,6 +97,7 @@ export function ContactSection({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const intakeStarted = useRef(false);
 
   useEffect(() => {
     if (initialPackage) {
@@ -214,6 +216,11 @@ export function ContactSection({
       }
 
       setSubmitted(true);
+      trackEvent('intake_submit', {
+        source: id,
+        page: window.location.pathname,
+        page_path: window.location.pathname,
+      });
       setValues(createInitialValues(initialPackage));
       setBotcheck(false);
     } catch (error) {
@@ -347,7 +354,21 @@ export function ContactSection({
                   </div>
                 </div>
               ) : (
-                <form noValidate onSubmit={handleSubmit} className="space-y-5">
+                <form
+                  noValidate
+                  onChangeCapture={() => {
+                    if (!intakeStarted.current) {
+                      intakeStarted.current = true;
+                      trackEvent('intake_start', {
+                        source: id,
+                        page: window.location.pathname,
+                        page_path: window.location.pathname,
+                      });
+                    }
+                  }}
+                  onSubmit={handleSubmit}
+                  className="space-y-5"
+                >
                   {/* Hidden Web3Forms botcheck honeypot field */}
                   <input
                     type="checkbox"

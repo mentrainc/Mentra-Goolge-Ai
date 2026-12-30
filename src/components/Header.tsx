@@ -3,6 +3,11 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { HEADER_NAV_ITEMS, sitePath, type HeaderNavItem, type NavItem } from '../config/site';
 import { MentraLogo } from './MentraLogo';
 
+const MCP_PRICING_NAV_ITEM: NavItem = {
+  label: 'MCP pricing',
+  routePath: '/mcp-server-development/',
+};
+
 interface HeaderProps {
   currentPath: string;
   activeSection: string;
@@ -55,15 +60,16 @@ export function Header({
     if (item.routePath) {
       const [itemPathWithQuery, itemHash] = item.routePath.split('#');
       const [itemPath] = itemPathWithQuery.split('?');
-      if (itemPath === '/pilot' && currentPath === '/pilot') {
+      const normalizedItemPath = itemPath.replace(/\/+$/, '') || '/';
+      if (normalizedItemPath === '/pilot' && currentPath === '/pilot') {
         return true;
       }
       if (itemHash) {
-        return currentPath === itemPath && activeHash === itemHash;
+        return currentPath === normalizedItemPath && activeHash === itemHash;
       }
       return (
-        currentPath === itemPath ||
-        (itemPath === '/demos' && currentPath.startsWith('/demos/'))
+        currentPath === normalizedItemPath ||
+        (normalizedItemPath === '/demos' && currentPath.startsWith('/demos/'))
       );
     }
     return currentPath === '/' && activeSection === item.sectionId;
@@ -71,6 +77,7 @@ export function Header({
 
   const isParentOrChildActive = (item: HeaderNavItem): boolean => {
     if (isItemActive(item)) return true;
+    if (item.label === 'Services' && currentPath === '/mcp-server-development') return true;
     return Boolean(item.children?.some((child) => isItemActive(child)));
   };
 
@@ -205,7 +212,7 @@ export function Header({
                       id={submenuId}
                       className="min-w-[180px] rounded-2xl border border-[#20A4E2] bg-[#FFFFFF] py-2"
                     >
-                      {item.children?.map((child) => {
+                      {[...(item.children ?? []), ...(item.label === 'Services' ? [MCP_PRICING_NAV_ITEM] : [])].map((child) => {
                         const childKey = child.routePath ?? child.sectionId ?? child.label;
                         const childActive = isItemActive(child);
                         return (
@@ -341,7 +348,7 @@ export function Header({
                       id={mobileSubmenuId}
                       className="ml-4 mt-1 flex flex-col gap-1 border-l-2 border-[#20A4E2] pl-3"
                     >
-                      {item.children?.map((child) => {
+                      {[...(item.children ?? []), ...(item.label === 'Services' ? [MCP_PRICING_NAV_ITEM] : [])].map((child) => {
                         const childKey = child.routePath ?? child.sectionId ?? child.label;
                         const childActive = isItemActive(child);
                         return (

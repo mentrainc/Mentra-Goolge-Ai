@@ -23,6 +23,14 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PilotPage } from './pages/PilotPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { ServicesPage } from './pages/ServicesPage';
+import {
+  MCP_SERVER_DEVELOPMENT_FAQS,
+  McpServerDevelopmentPage,
+} from './pages/McpServerDevelopmentPage';
+
+const MCP_SERVER_DEVELOPMENT_URL = 'https://www.mentrainc.ca/mcp-server-development/';
+const MCP_SERVER_DEVELOPMENT_DESCRIPTION =
+  'Fixed-price MCP server development for B2B SaaS APIs, delivered in 7 days. Public packages and prices; async, no sales call required.';
 
 const ROUTE_SEO = {
   home: {
@@ -35,55 +43,60 @@ const ROUTE_SEO = {
     title: 'MCP Server Packages & Services | Mentra Inc',
     description:
       'Starter (7-day sprint), Standard, and Care MCP server packages for B2B SaaS APIs — fixed price confirmed in writing after intake, fully async delivery, your repo and cloud.',
-    canonical: 'https://www.mentrainc.ca/services',
+    canonical: 'https://www.mentrainc.ca/services/',
   },
   insights: {
     title: 'Insights | Mentra Inc',
     description:
       'Practical notes on AI tool design, guardrails, product adoption, and verification habits for B2B SaaS product and API leaders from Mentra Inc.',
-    canonical: 'https://www.mentrainc.ca/insights',
+    canonical: 'https://www.mentrainc.ca/insights/',
   },
   about: {
     title: 'About | Mentra Inc',
     description:
       'About Mentra Inc — founded in 2023 in Ottawa, Canada, building production-ready MCP servers for B2B SaaS APIs with fixed-price async delivery.',
-    canonical: 'https://www.mentrainc.ca/about',
+    canonical: 'https://www.mentrainc.ca/about/',
   },
   faq: {
     title: 'MCP Server FAQ | Mentra Inc',
     description:
       'Frequently asked questions about Mentra Inc’s MCP server builds — supported AI clients, auth and permissions, 7-day timeline, fixed pricing, code ownership, destructive actions, and Care plans.',
-    canonical: 'https://www.mentrainc.ca/faq',
+    canonical: 'https://www.mentrainc.ca/faq/',
   },
   contact: {
     title: 'Contact & Intake | Mentra Inc',
     description:
       'Start an async MCP server intake or message Mentra Inc at hello@mentrainc.ca — share your API docs URL, auth type, target AI clients, and top use cases for a written fixed-price scope.',
-    canonical: 'https://www.mentrainc.ca/contact',
+    canonical: 'https://www.mentrainc.ca/contact/',
   },
   pilot: {
     title: 'MCP Server Intake | Mentra Inc',
     description:
       'Start your 7-day Starter MCP server sprint or scope a Standard build or Care plan — fixed price confirmed in writing after intake, fully async delivery, no meetings required.',
-    canonical: 'https://www.mentrainc.ca/pilot',
+    canonical: 'https://www.mentrainc.ca/pilot/',
   },
   demos: {
     title: 'MCP Demo — See a B2B SaaS API Work Inside AI Assistants | Mentra Inc',
     description:
       'Interactive sample-data MCP walkthrough showing how a Mentra-built MCP server exposes a B2B SaaS API inside Claude, ChatGPT, and Cursor with scoped auth, human confirmation, and audit logging.',
-    canonical: 'https://www.mentrainc.ca/demos',
+    canonical: 'https://www.mentrainc.ca/demos/',
   },
   freeResources: {
     title: 'Free AI Resources | Mentra Inc',
     description:
       'Download practical AI checklists and guardrails from Mentra Inc: AI Workflow Audit Checklist, 25 Practical AI Prompts for Work, and AI Guardrails One-Pager.',
-    canonical: 'https://www.mentrainc.ca/free-resources',
+    canonical: 'https://www.mentrainc.ca/free-resources/',
   },
   privacy: {
     title: 'Privacy — Mentra Inc',
     description:
       'Privacy policy for Mentra Inc in Ottawa, Canada — how we handle MCP intake submissions, credentials, least-privilege tokens, client-owned repos, and analytics.',
-    canonical: 'https://www.mentrainc.ca/privacy',
+    canonical: 'https://www.mentrainc.ca/privacy/',
+  },
+  mcpServerDevelopment: {
+    title: 'MCP Server Development for B2B SaaS APIs | Mentra Inc',
+    description: MCP_SERVER_DEVELOPMENT_DESCRIPTION,
+    canonical: MCP_SERVER_DEVELOPMENT_URL,
   },
   notFound: {
     title: 'Page not found — Mentra Inc',
@@ -274,6 +287,8 @@ export default function App() {
                         ? ROUTE_SEO.freeResources
                         : pathname === '/privacy'
                           ? ROUTE_SEO.privacy
+                          : pathname === '/mcp-server-development'
+                            ? ROUTE_SEO.mcpServerDevelopment
                           : ROUTE_SEO.notFound;
 
     document.title = meta.title;
@@ -316,6 +331,84 @@ export default function App() {
     if (twitterDescriptionTag) {
       twitterDescriptionTag.setAttribute('content', meta.description);
     }
+
+    const ogImage =
+      pathname === '/mcp-server-development'
+        ? 'https://www.mentrainc.ca/assets/banners/banner-mcp-development.svg'
+        : 'https://www.mentrainc.ca/assets/aistudio/mentra-hero-photo-unsplash_525ba9a0.jpg';
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:image"]')
+      ?.setAttribute('content', ogImage);
+    document
+      .querySelector<HTMLMetaElement>('meta[name="twitter:image"]')
+      ?.setAttribute('content', ogImage);
+  }, [pathname]);
+
+  useEffect(() => {
+    const schemaId = 'mcp-server-development-structured-data';
+    const existingScript = document.getElementById(schemaId);
+    if (pathname !== '/mcp-server-development') {
+      existingScript?.remove();
+      return;
+    }
+    if (existingScript) return;
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: 'MCP Server Development for B2B SaaS APIs',
+          provider: { '@type': 'Organization', name: 'Mentra Inc', url: 'https://www.mentrainc.ca/' },
+          url: MCP_SERVER_DEVELOPMENT_URL,
+          description: MCP_SERVER_DEVELOPMENT_DESCRIPTION,
+          offers: [
+            {
+              '@type': 'Offer',
+              name: 'Starter',
+              price: '1500',
+              priceCurrency: 'CAD',
+              description:
+                'Up to 8 read-only tools, API-key authentication, tests, install guidance, and 7-day delivery once intake, sandbox, and scope are agreed. HST not included.',
+            },
+            {
+              '@type': 'Offer',
+              name: 'Standard',
+              price: '2900',
+              priceCurrency: 'CAD',
+              description:
+                'Up to 12 tools, OAuth 2.1, human confirmation for writes, audit logging, rate-limit handling, and marketplace/listing kit. Listing approval is not guaranteed. HST not included.',
+            },
+            {
+              '@type': 'Offer',
+              name: 'Care',
+              price: '249',
+              priceCurrency: 'CAD',
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: '249',
+                priceCurrency: 'CAD',
+                unitText: 'MONTH',
+              },
+              description: 'Monthly maintenance and compatibility, month-to-month, cancel anytime, no lock-in. HST not included.',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: MCP_SERVER_DEVELOPMENT_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: { '@type': 'Answer', text: item.answer },
+          })),
+        },
+      ],
+    };
+    const script = document.createElement('script');
+    script.id = schemaId;
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
   }, [pathname]);
 
   // Execute hash scroll strictly AFTER React has committed the target page DOM
@@ -343,9 +436,11 @@ export default function App() {
     if (normalized.startsWith('/demos/')) {
       normalized = '/demos';
     }
+    const urlPath =
+      normalized === '/' || !rawPath.endsWith('/') ? normalized : `${normalized}/`;
     const queryPart = queryString ? `?${queryString}` : '';
     const hashPart = hashFragment ? `#${hashFragment}` : '';
-    const nextUrl = sitePath(`${normalized}${queryPart}${hashPart}`);
+    const nextUrl = sitePath(`${urlPath}${queryPart}${hashPart}`);
 
     if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
@@ -409,6 +504,7 @@ export default function App() {
   const isDemos = pathname === '/demos' || pathname.startsWith('/demos/');
   const isFreeResources = pathname === '/free-resources';
   const isPrivacy = pathname === '/privacy';
+  const isMcpServerDevelopment = pathname === '/mcp-server-development';
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#000000]">
@@ -471,6 +567,8 @@ export default function App() {
             onNavigateHome={() => handleNavigateRoute('/')}
             onNavigateContact={() => handleNavigateRoute('/contact')}
           />
+        ) : isMcpServerDevelopment ? (
+          <McpServerDevelopmentPage onNavigateRoute={handleNavigateRoute} />
         ) : (
           <NotFoundPage
             onNavigateHome={() => handleNavigateRoute('/')}
