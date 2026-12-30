@@ -641,49 +641,65 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {DAILY_INSIGHT_POSTS.map((post, index) => (
-            <Reveal key={post.title} delayMs={index * 60}>
-              <a
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[#FFFFFF] text-left transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="overflow-hidden bg-[#FFFFFF]">
-                  <img
-                    src={post.imageSrc}
-                    alt={post.imageAlt}
-                    loading="lazy"
-                    className="block aspect-[16/10] w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#20A4E2]">
-                      LinkedIn post{' '}
-                      <span aria-hidden="true" className="mx-1 text-[#000000]">
-                        ·
-                      </span>{' '}
-                      {post.topic}
-                    </p>
-                    <h3 className="mt-2.5 mb-4 text-xl font-bold leading-[1.25] tracking-tight text-[#000000] group-hover:text-[#20A4E2]">
-                      &ldquo;{post.title}&rdquo;
-                    </h3>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {DAILY_INSIGHT_POSTS.map((post, index) => {
+            const isContain = post.imageFit === 'contain';
+            return (
+              <Reveal key={post.url} delayMs={(index % 3) * 60}>
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-[#FFFFFF] text-left transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <div
+                    className={`overflow-hidden ${
+                      isContain ? 'bg-[#EAF4FD] p-2' : 'bg-[#FFFFFF]'
+                    }`}
+                  >
+                    <img
+                      src={post.imageSrc}
+                      alt={post.imageAlt}
+                      loading="lazy"
+                      className={`block aspect-[16/10] w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+                        isContain
+                          ? 'object-contain object-center'
+                          : 'object-cover object-center'
+                      }`}
+                    />
                   </div>
 
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#20A4E2] group-hover:text-[#000000]">
-                    <span>Read on LinkedIn</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </div>
-              </a>
-            </Reveal>
-          ))}
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+                        <span className="text-[#20A4E2]">{post.category}</span>
+                        <time
+                          dateTime={post.date}
+                          className="tabular-nums text-[#000000]/65"
+                        >
+                          {post.displayDate}
+                        </time>
+                      </div>
+                      <h3 className="mt-2.5 mb-2.5 text-xl font-bold leading-[1.25] tracking-tight text-[#000000] group-hover:text-[#20A4E2]">
+                        {post.title}
+                      </h3>
+                      <p className="mb-4 text-sm leading-[1.7] text-[#000000]/85">
+                        {post.excerpt}
+                      </p>
+                    </div>
+
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#20A4E2] group-hover:text-[#000000]">
+                      <span>Read on LinkedIn</span>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </a>
+              </Reveal>
+            );
+          })}
         </div>
 
         <Reveal delayMs={120}>

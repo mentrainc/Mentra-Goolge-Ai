@@ -465,36 +465,94 @@ export const PROCESS_STEPS: readonly ProcessStep[] = [
 
 export interface InsightPost {
   title: string;
-  topic: string;
+  category: string;
+  date: string;
+  displayDate: string;
+  excerpt: string;
   url: string;
   imageSrc: string;
   imageAlt: string;
+  imageFit?: 'cover' | 'contain';
 }
 
 export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
   {
-    title: 'Treat AI like a teammate, not an oracle.',
-    topic: 'Tool design & guardrails',
-    url: 'https://www.linkedin.com/feed/update/urn:li:share:7538677391968157697',
-    imageSrc: sitePath('/assets/aistudio/post-teammate_cdc0aab7.webp'),
+    title: 'Five checks before an agent uses your API',
+    category: 'Tool design',
+    date: '2026-12-29',
+    displayDate: 'Dec 29, 2026',
+    excerpt:
+      'An API built for human developers is not automatically safe or clear for an AI agent. A five-point checklist for reviewing tool boundaries, schemas, and guardrails before exposing your API.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7543706814694043648/?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-29-api-checks.png'),
     imageAlt:
-      'Faceted low-poly illustration of a person in a burgundy jacket and a turquoise robot exchanging a glowing gold crystal cube across a crystal table',
+      'Tuesday Checklist cover titled "Five checks before an agent uses your API" with Mentra Inc blue and amber geometric header and five checkmark icons',
+    imageFit: 'contain',
   },
   {
-    title: 'The AI licence is rarely the expensive part.',
-    topic: 'Product adoption',
-    url: 'https://www.linkedin.com/feed/update/urn:li:share:7538963393374867456/?actorCompanyId=101736854',
-    imageSrc: sitePath('/assets/aistudio/post-licence_aef85c33.webp'),
+    title: "The wrong customer's record should not exist.",
+    category: 'Tenant isolation',
+    date: '2026-12-28',
+    displayDate: 'Dec 28, 2026',
+    excerpt:
+      "In a multi-tenant SaaS product, MCP tools should derive tenant boundaries from the authenticated session itself. Records outside the caller's tenant should never be queryable or leak through error messages.",
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7543344780274126849/?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-28-tenant-isolation.jpg'),
     imageAlt:
-      'Faceted low-poly illustration of a person walking across stepping stones over turquoise water toward a crystalline city with glowing gold facets rising in the center',
+      'Illustration of a blue filing cabinet holding amber customer folders beside an empty dashed outline cabinet, representing strict tenant isolation',
+    imageFit: 'cover',
   },
   {
-    title: 'Stop asking AI only for answers. Ask it to quiz you.',
-    topic: 'Verification habits',
-    url: 'https://www.linkedin.com/feed/update/urn:li:share:7539297713624952833?actorCompanyId=101736854',
-    imageSrc: sitePath('/assets/aistudio/post-quiz_88bd22aa.webp'),
+    title: 'This week in one line: agents should ask first.',
+    category: 'Permission & proof',
+    date: '2026-12-27',
+    displayDate: 'Dec 27, 2026',
+    excerpt:
+      'Fast read access and cautious write access belong together in production MCP servers. Before changing live customer data, an agent should ask for explicit confirmation and leave a clear audit trail.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7542983178760835072/',
+    imageSrc: sitePath('/assets/post-2026-12-27-agents-ask-first.jpg'),
     imageAlt:
-      'Faceted low-poly illustration of two hands tending a glowing gold seedling inside a terracotta pot surrounded by deep teal foliage',
+      'Illustration of a path through three blue and amber security arches — a verified shield gate, a padlocked gate with a key, and an arch holding a sealed scroll',
+    imageFit: 'cover',
+  },
+  {
+    title: 'The same write arrived twice. It applied once.',
+    category: 'Retry safety',
+    date: '2026-12-24',
+    displayDate: 'Dec 24, 2026',
+    excerpt:
+      'AI clients and networks retry tool calls when timeouts or interruptions occur. Designing write tools with idempotency prevents a repeated request from creating duplicate records or double actions.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7541895110536417280/?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-24-duplicate-write.jpg'),
+    imageAlt:
+      'Faceted editorial illustration of an amber receipt entering a blue vault guarded by a checkmark shield while a duplicate receipt is blocked by a striped barrier gate',
+    imageFit: 'cover',
+  },
+  {
+    title: 'The agent tried to write. The server said no.',
+    category: 'Confirmation gates',
+    date: '2026-12-23',
+    displayDate: 'Dec 23, 2026',
+    excerpt:
+      'Prompt instructions alone are not a dependable guardrail for state-changing actions. Server-side confirmation gates enforce approval rules even when an agent attempts a direct write.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7541532408328888320?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-23-confirmation-gate.jpg'),
+    imageAlt:
+      'Illustration of a raised hand halting an amber cursor before it reaches a blue customer profile card, accompanied by a gold checkmark shield',
+    imageFit: 'cover',
+  },
+  {
+    title: 'Is your SaaS ready for agents?',
+    category: 'Agent readiness',
+    date: '2026-12-22',
+    displayDate: 'Dec 22, 2026',
+    excerpt:
+      'Five practical checks to run before letting Claude, ChatGPT, or Cursor act inside your product — covering clean API docs, sandbox data, scoped auth, and safe write boundaries.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7541170218950230017/?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2026-12-22-agent-ready.png'),
+    imageAlt:
+      'Tuesday Checklist cover titled "Is your SaaS ready for agents?" with subtitle "5 checks before Claude, ChatGPT or Cursor acts inside your product" and a five-item checklist graphic',
+    imageFit: 'contain',
   },
 ];
 
