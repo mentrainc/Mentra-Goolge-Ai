@@ -655,9 +655,11 @@ export function InsightsSection({ standalone = false }: StandaloneSectionProps) 
             const mediaBgClass =
               post.imageBg === 'tint'
                 ? 'bg-[#EAF4FD] p-2'
-                : post.imageBg === 'cream'
-                  ? 'bg-[#FAF3E3] px-1'
-                  : 'bg-[#FFFFFF]';
+                : post.imageBg === 'sky'
+                  ? 'bg-[#EAF4FD]'
+                  : post.imageBg === 'cream'
+                    ? 'bg-[#FAF3E3] px-1'
+                    : 'bg-[#FFFFFF]';
             return (
               <Reveal key={post.url} delayMs={(index % 3) * 60}>
                 <a

@@ -479,10 +479,24 @@ export interface InsightPost {
   imageSrc: string;
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
-  imageBg?: 'white' | 'tint' | 'cream';
+  imageBg?: 'white' | 'tint' | 'cream' | 'sky';
 }
 
 export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
+  {
+    title: 'A good error is a signpost, not a wall.',
+    category: 'Error design',
+    date: '2027-01-02',
+    displayDate: 'Jan 2, 2027',
+    excerpt:
+      'A useful MCP error says what failed, whether retrying could help, and what a person must decide before anything moves.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:share:7545156324951736320/?actorCompanyId=101736854',
+    imageSrc: sitePath('/assets/post-2027-01-02-error-signpost.jpg'),
+    imageAlt:
+      'Faceted low-poly illustration of a signpost with three blank amber arrows standing at a fork between a dark stone wall blocking one path and a sunlit sky-blue mountain road on the other',
+    imageFit: 'contain',
+    imageBg: 'sky',
+  },
   {
     title: 'The agent kept asking. The server slowed it down.',
     category: 'Rate limits',
@@ -550,20 +564,6 @@ export const DAILY_INSIGHT_POSTS: readonly InsightPost[] = [
     imageSrc: sitePath('/assets/post-2026-12-24-duplicate-write.jpg'),
     imageAlt:
       'Faceted editorial illustration of an amber receipt entering a blue vault guarded by a checkmark shield while a duplicate receipt is blocked by a striped barrier gate',
-    imageFit: 'contain',
-    imageBg: 'white',
-  },
-  {
-    title: 'The agent tried to write. The server said no.',
-    category: 'Confirmation gates',
-    date: '2026-12-23',
-    displayDate: 'Dec 23, 2026',
-    excerpt:
-      'Prompt instructions alone are not a dependable guardrail for state-changing actions. Server-side confirmation gates enforce approval rules even when an agent attempts a direct write.',
-    url: 'https://www.linkedin.com/feed/update/urn:li:share:7541532408328888320?actorCompanyId=101736854',
-    imageSrc: sitePath('/assets/post-2026-12-23-confirmation-gate.jpg'),
-    imageAlt:
-      'Illustration of a raised hand halting an amber cursor before it reaches a blue customer profile card, accompanied by a gold checkmark shield',
     imageFit: 'contain',
     imageBg: 'white',
   },
